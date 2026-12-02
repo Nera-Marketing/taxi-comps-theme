@@ -19,6 +19,24 @@ function taxi_comps_setting_defaults(): array
         'tc_entry_list_hours'   => 2,
         'tc_closing_soon_hours' => 24,
         'tc_company_number'     => '17483790',
+        'tc_badge_live'         => 'For hire',
+        'tc_badge_closing'      => 'Closing soon',
+        'tc_badge_instant'      => 'Instant wins',
+        'tc_badge_sold_out'     => 'Sold out',
+        'tc_badge_drawn'        => 'Drawn',
+        'tc_badge_unmet'        => 'Minimum not met',
+        'tc_card_price_note'    => 'per entry, max {per_person} each',
+        'tc_card_price_note_no_limit' => 'per entry',
+        'tc_card_closed_note'   => 'entries closed',
+        'tc_card_enter'         => 'Enter',
+        'tc_card_entry_list'    => 'Entry list',
+        'tc_card_instant_line'  => '{iw_left} of {iw_total} instant wins left.',
+        'tc_card_tonight'       => 'Draws tonight, {time}',
+        'tc_card_sold_out_line' => 'Draw {draw_number}. Every ticket has gone and the entry list is up.',
+        'tc_card_drawn_line'    => 'Draw {draw_number}. Drawn live, the result and recording are up.',
+        'tc_card_unmet_line'    => 'Draw {draw_number}. The minimum was not met.',
+        'tc_progress_label'     => '{sold} of {max} entries sold',
+        'tc_progress_label_pct' => '{pct}% sold',
     ];
 }
 
@@ -145,6 +163,10 @@ function taxi_comps_product_placeholder(string $name, $product, int $now)
             return (string) get_post_meta($id, 'tc_draw_number', true);
         case 'cash_alternative':
             return (string) get_post_meta($id, 'tc_cash_alternative', true);
+        case 'iw_total':
+            return (string) taxi_comps_instant_counts($id)['total'];
+        case 'iw_left':
+            return (string) taxi_comps_instant_counts($id)['left'];
     }
 
     if (!$end) {

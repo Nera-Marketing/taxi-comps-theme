@@ -755,3 +755,276 @@ h2.tc-banner__title {
     gap: 10px;
   }
 }
+
+/* Competition card */
+.tc-card {
+  --tc-card-s3: #272723;
+  --ncs-product-card-bg: var(--color-surface);
+  --ncs-product-card-border: var(--color-gray-200);
+  --ncs-product-card-border-hover: var(--color-gray-200);
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+/* Outranks WooCommerce's `.woocommerce img` rules on shop and product pages. */
+.tc-card .tc-card__img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tc-card__img--empty {
+  background: var(--color-gray-100);
+}
+
+.tc-card__flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 9px 5px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tc-card__body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.tc-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  margin-bottom: 12px;
+}
+
+.tc-badge {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  border-radius: 8px 8px 2px 2px;
+  white-space: nowrap;
+}
+
+.tc-badge--live {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 6px 9px 5px;
+}
+
+.tc-badge--closing {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  padding: 5px 8px 4px;
+}
+
+.tc-badge--instant {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: 5px 8px 4px;
+}
+
+.tc-badge--sold_out,
+.tc-badge--drawn {
+  background: var(--tc-card-s3);
+  color: var(--color-text-secondary);
+  padding: 6px 9px 5px;
+}
+
+.tc-badge--unmet {
+  border: 1px solid var(--color-gray-500);
+  color: var(--color-text-secondary);
+  padding: 5px 8px 4px;
+}
+
+.tc-card__date {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card .tc-card__title {
+  margin: 0 0 2px;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.tc-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tc-card:hover .tc-card__title a {
+  color: var(--color-gray-900);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tc-card__line {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card__prog {
+  margin-top: auto;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tc-card__track {
+  height: 4px;
+  background: var(--tc-card-s3);
+}
+
+.tc-card__fill {
+  height: 4px;
+  background: var(--color-primary);
+}
+
+.tc-card__pct {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card__buy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tc-card__price {
+  display: flex;
+  flex-direction: column;
+}
+
+.tc-card__amount {
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.tc-card__note {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card__btn {
+  height: 44px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tc-card a:focus-visible,
+.tc-card button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.tc-card--closed .tc-card__img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.tc-card--closed .tc-card__title,
+.tc-card--closed .tc-card__amount {
+  color: var(--color-text-secondary);
+}
+
+.tc-card--closed .tc-card__fill {
+  background: var(--color-gray-500);
+}
+
+/* Compact two-up phone card. */
+@media (max-width: 599px) {
+  .tc-draws__grid .tc-card__body {
+    padding: 10px 10px 12px;
+  }
+
+  .tc-draws__grid .tc-card__top {
+    margin-bottom: 8px;
+  }
+
+  .tc-draws__grid .tc-badge,
+  .tc-draws__grid .tc-card__date,
+  .tc-draws__grid .tc-card__pct {
+    font-size: 10px;
+  }
+
+  .tc-draws__grid .tc-card .tc-card__title {
+    font-size: 15px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .tc-draws__grid .tc-card__line {
+    display: none;
+  }
+
+  .tc-draws__grid .tc-card__prog {
+    margin-bottom: 10px;
+  }
+
+  .tc-draws__grid .tc-card__buy {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .tc-draws__grid .tc-card__amount {
+    font-size: 20px;
+  }
+
+  .tc-draws__grid .tc-card__note {
+    font-size: 11px;
+  }
+
+  .tc-draws__grid .tc-card__btn {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+}
