@@ -219,3 +219,104 @@
     animation: none;
   }
 }
+
+/* Site footer */
+.tc-footer {
+  --ncs-footer-bg: var(--color-background-light);
+  --ncs-footer-text: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tc-footer__main {
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.tc-footer__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px clamp(16px, 4vw, 40px) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 72px;
+}
+
+.tc-footer__brand {
+  flex: 1.3 1 320px;
+  min-width: 0;
+}
+
+/* Outranks WooCommerce's `.woocommerce img` height/object-fit on shop, product, cart and account pages. */
+.tc-footer .tc-footer__logo {
+  display: block;
+  height: 120px;
+  width: auto;
+  max-width: none;
+  margin: 0 0 20px -8px;
+}
+
+.tc-footer__company {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--color-text-secondary);
+}
+
+.tc-footer__nav {
+  flex: 1 1 380px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 4px 24px;
+  align-content: start;
+}
+
+/* The menu's links are the grid's cells, like the email after them. */
+.tc-footer__menu,
+.tc-footer__menu li {
+  display: contents;
+}
+
+.tc-footer__nav a,
+.tc-footer__email {
+  padding: 8px 0;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tc-footer__legal {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-gray-200);
+  color: var(--color-text-secondary);
+}
+
+.tc-footer__legal a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tc-footer a:hover {
+  color: var(--color-primary-dark);
+}
+
+.tc-footer__bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.tc-footer__bar a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

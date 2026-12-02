@@ -4,18 +4,19 @@
  *
  * FORKED FROM nera-competitions-standard/template-parts/footer.php @ v1.3.71
  *
- * The parent brand column is only dynamic_sidebar('footer-1') and the file has no hooks, so the
- * brand and contact content can only come from fields by replacing that markup here.
+ * The parent footer is four widget areas plus a copyright strip and the file has no hooks, so the
+ * design's layout (logo and company line, link list, responsible-play line) needs this fork.
  *
  * DIVERGENCE FROM PARENT:
- * - Brand column: when any "Footer Brand & Contact" field (brand text or a social URL) is set, it
- *   renders the Customizer logo, the brand text and the social icons that have a URL instead of the
- *   footer-1 widget area. With none set, the footer-1 widget renders as in the parent.
- * - Support column: after the footer-3 widget area, a contact block (heading, phone, email) renders
- *   when a phone or an email is set; nothing is added when both are empty.
- * - The parent's unused get_theme_mod('nera_*_url') social variables are kept unchanged; the
- *   rendered icons read the ACF social fields only.
- * Everything else is unchanged from the parent.
+ * - No widget areas (footer-1 to footer-4) render; the layout is the logo, the brand text from
+ *   "Footer Brand" (placeholders filled from Theme Settings and the Legal placeholders), the
+ *   footer-menu location with the Legal placeholders contact email as its last item, and the
+ *   footer_legal_disclaimer line with "BeGambleAware.org" linked.
+ * - #site-footer marks that design area; the copyright strip sits after it inside the same
+ *   <footer>, in the footer's small muted text. Its right-hand slot prints footer_bottom_right
+ *   only when set (no payment-methods fallback).
+ * - The parent's unused get_theme_mod('nera_*_url') social variables are dropped.
+ * The scroll-to-top button is unchanged from the parent.
  *
  * @package Taxi_Comps
  */
@@ -25,147 +26,73 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
-// Get site info
 $site_name = get_bloginfo('name');
-$site_url = home_url('/');
-$current_year = date('Y');
 
-// Social URLs (get_theme_mod defaults; no Customizer UI)
-$facebook_url = get_theme_mod('nera_facebook_url', '#');
-$instagram_url = get_theme_mod('nera_instagram_url', '#');
-$twitter_url = get_theme_mod('nera_twitter_url', '#');
-$youtube_url = get_theme_mod('nera_youtube_url', '#');
+$brand_text = function_exists('get_field') ? trim((string) get_field('taxi_comps_footer_brand_text', 'option', false)) : '';
+$brand_text = $brand_text !== '' ? taxi_comps_fill($brand_text) : '';
 
-$footer_field = function (string $name): string {
-  return function_exists('get_field') ? trim((string) get_field($name, 'option')) : '';
-};
+$contact_email = trim((string) taxi_comps_setting('legal_contact_email', ''));
 
-$brand_text = $footer_field('taxi_comps_footer_brand_text');
-$brand_socials = [];
-$social_networks = [
-  'facebook' => ['Facebook', 'M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14C11.93 2 10 3.66 10 6.7v2.8H7v4h3V22h4z'],
-  'instagram' => ['Instagram', 'M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 6.86a5.14 5.14 0 1 0 0 10.28 5.14 5.14 0 0 0 0-10.28zm0 8.47a3.33 3.33 0 1 1 0-6.66 3.33 3.33 0 0 1 0 6.66zm5.34-9.87a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z'],
-  'twitter' => ['X', 'M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z'],
-  'youtube' => ['YouTube', 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z'],
-];
-foreach ($social_networks as $network => [$social_label, $social_path]) {
-  $social_url = $footer_field('taxi_comps_footer_' . $network);
-  if ($social_url !== '') {
-    $brand_socials[$network] = ['url' => $social_url, 'label' => $social_label, 'path' => $social_path];
-  }
+$legal_line = wp_kses_post(trim((string) taxi_comps_setting('footer_legal_disclaimer', '')));
+if ($legal_line !== '' && stripos($legal_line, '<a') === false) {
+  $legal_line = preg_replace('/BeGambleAware\.org/', '<a href="https://www.begambleaware.org">BeGambleAware.org</a>', $legal_line, 1);
 }
 
-$contact_phone = $footer_field('taxi_comps_footer_contact_phone');
-$contact_email = sanitize_email($footer_field('taxi_comps_footer_contact_email'));
-$contact_heading = $footer_field('taxi_comps_footer_contact_heading') ?: __('Contact Us', 'taxi-comps');
+$copyright_text = function_exists('get_field') ? get_field('footer_copyright', 'option') : '';
+$bottom_right = function_exists('get_field') ? get_field('footer_bottom_right', 'option') : '';
 ?>
 
-<footer class="ncs-site-footer bg-surface border-t border-gray-200" id="site-footer">
+<footer class="ncs-site-footer tc-footer">
 
-  <!-- Main Footer -->
-  <div class="max-w-7xl mx-auto px-4 lg:px-0 py-12 lg:py-16 text-text-secondary">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
+  <div class="tc-footer__main" id="site-footer">
+    <div class="tc-footer__inner">
 
-      <!-- Brand Column (Spans 2) -->
-      <div class="lg:col-span-2">
-        <?php if ($brand_text !== '' || $brand_socials): ?>
-          <div class="footer-widget">
-            <?php the_custom_logo(); ?>
-            <?php if ($brand_text !== ''): ?>
-              <div class="mt-4 text-sm"><?php echo wp_kses_post($brand_text); ?></div>
-            <?php endif; ?>
-            <?php if ($brand_socials): ?>
-              <ul class="mt-4 flex items-center gap-3">
-                <?php foreach ($brand_socials as $network => $social): ?>
-                  <li>
-                    <a href="<?php echo esc_url($social['url']); ?>" class="block text-text-secondary hover:text-primary" target="_blank" rel="noopener" aria-label="<?php echo esc_attr($social['label']); ?>">
-                      <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="<?php echo esc_attr($social['path']); ?>" /></svg>
-                    </a>
-                  </li>
-                <?php endforeach; ?>
-              </ul>
-            <?php endif; ?>
-          </div>
-        <?php elseif (is_active_sidebar('footer-1')): ?>
-          <?php dynamic_sidebar('footer-1'); ?>
+      <div class="tc-footer__brand">
+        <img class="tc-footer__logo" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/taxi-comps-logo.svg'); ?>"
+          alt="<?php echo esc_attr($site_name); ?>" width="202" height="120">
+        <?php if ($brand_text !== ''): ?>
+          <p class="tc-footer__company"><?php echo wp_kses_post($brand_text); ?></p>
         <?php endif; ?>
       </div>
 
-      <!-- Quick Links -->
-      <div>
-        <?php if (is_active_sidebar('footer-2')): ?>
-          <?php dynamic_sidebar('footer-2'); ?>
+      <nav class="tc-footer__nav" aria-label="<?php esc_attr_e('Footer', 'taxi-comps'); ?>">
+        <?php
+        wp_nav_menu([
+          'theme_location' => 'footer-menu',
+          'container'      => false,
+          'menu_class'     => 'tc-footer__menu',
+          'depth'          => 1,
+          'fallback_cb'    => false,
+        ]);
+        ?>
+        <?php if (is_email($contact_email)): ?>
+          <?php // antispambot() returns entity-encoded ASCII that is already safe; escaping it again would print the entities literally. ?>
+          <a class="tc-footer__email" href="mailto:<?php echo antispambot($contact_email); ?>"><?php echo antispambot($contact_email); ?></a>
+        <?php elseif ($contact_email !== ''): ?>
+          <span class="tc-footer__email"><?php echo esc_html($contact_email); ?></span>
         <?php endif; ?>
-      </div>
+      </nav>
 
-      <!-- Support -->
-      <div>
-        <?php if (is_active_sidebar('footer-3')): ?>
-          <?php dynamic_sidebar('footer-3'); ?>
-        <?php endif; ?>
-        <?php if ($contact_phone !== '' || $contact_email !== ''): ?>
-          <div class="footer-widget">
-            <h4 class="font-semibold text-text-primary mb-4 text-sm uppercase tracking-wide"><?php echo esc_html($contact_heading); ?></h4>
-            <ul class="space-y-2 text-sm">
-              <?php if ($contact_phone !== ''): ?>
-                <li><a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $contact_phone)); ?>" class="hover:text-primary"><?php echo esc_html($contact_phone); ?></a></li>
-              <?php endif; ?>
-              <?php if ($contact_email !== ''): ?>
-                <?php // antispambot() returns entity-encoded ASCII that is already safe; escaping it again would print the entities literally. ?>
-                <li><a href="mailto:<?php echo antispambot($contact_email); ?>" class="hover:text-primary"><?php echo antispambot($contact_email); ?></a></li>
-              <?php endif; ?>
-            </ul>
-          </div>
-        <?php endif; ?>
-      </div>
-
-      <!-- Legal -->
-      <div>
-        <?php if (is_active_sidebar('footer-4')): ?>
-          <?php dynamic_sidebar('footer-4'); ?>
-        <?php endif; ?>
-      </div>
+      <?php if ($legal_line !== ''): ?>
+        <p class="tc-footer__legal"><?php echo $legal_line; ?></p>
+      <?php endif; ?>
 
     </div>
   </div>
 
-  <!-- Dark Bottom Bar -->
-  <div class="bg-background-dark">
-    <div class="max-w-7xl mx-auto px-4 lg:px-0 py-4">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-
-        <!-- Copyright -->
-        <div class="text-text-secondary text-sm">
-          <?php
-          $copyright_text = get_field('footer_copyright', 'option');
-          if ($copyright_text) {
-            echo str_replace('{year}', date('Y'), $copyright_text);
-          } else {
-            echo '&copy; ' . date('Y') . ' ' . get_bloginfo('name') . '. ' . __('All rights reserved.', 'nera-competitions');
-          }
-          ?>
-        </div>
-
-        <!-- Payment Methods / Bottom Right -->
-        <div class="flex items-center gap-4">
-          <?php
-          $bottom_right = get_field('footer_bottom_right', 'option');
-          if ($bottom_right) {
-            echo $bottom_right;
-          } else {
-            // Default content if field is empty (matching original design as fallback)
-            ?>
-            <span class="text-text-secondary text-xs"><?php _e('Secure payments:', 'nera-competitions'); ?></span>
-            <div class="text-gray-400 text-xs font-medium flex gap-2">
-              <span>Visa</span> <span>Mastercard</span> <span>PayPal</span> <span>Apple Pay</span>
-            </div>
-            <?php
-          }
-          ?>
-        </div>
-
-      </div>
+  <div class="tc-footer__bar">
+    <div>
+      <?php
+      if ($copyright_text) {
+        echo wp_kses_post(str_replace('{year}', date('Y'), $copyright_text));
+      } else {
+        echo '&copy; ' . esc_html(date('Y') . ' ' . $site_name) . '. ' . esc_html__('All rights reserved.', 'nera-competitions');
+      }
+      ?>
     </div>
+    <?php if ($bottom_right): ?>
+      <div><?php echo wp_kses_post($bottom_right); ?></div>
+    <?php endif; ?>
   </div>
 
   <!-- Scroll to Top Button -->
