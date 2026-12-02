@@ -1392,3 +1392,57 @@ body .nera-lucky-dip-inline__btn:is(:disabled, [disabled], [aria-disabled='true'
   background: var(--color-gray-50) !important;
   color: var(--color-gray-500) !important;
 }
+
+/* Cart and checkout (dark pass) */
+/* Primary fills in the basket, checkout and the guest login it hands off to carry text-white; the amber needs the dark on-primary ink. */
+body.woocommerce-cart main :is(.btn-checkout, .bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]),
+body.woocommerce-checkout main :is(.btn-checkout, .bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]),
+body.woocommerce-account:not(.logged-in) main :is(.bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]) {
+  color: var(--color-on-primary);
+}
+
+/* Links: the parent forces a.text-white to white with !important, so the ink needs it too. */
+body.woocommerce-cart main a:is(.btn-checkout, [class~="from-primary"][class~="text-white"]),
+body.woocommerce-checkout main a.btn-checkout {
+  color: var(--color-on-primary) !important;
+}
+
+/* The parent's danger red is a light-theme value; on the dark surface errors and required marks use the danger text token. */
+body:is(.woocommerce-cart, .woocommerce-checkout, .woocommerce-account:not(.logged-in)) main :is([class~="text-danger"], .form-row .required, .form-row.woocommerce-invalid label) {
+  color: var(--color-danger-text);
+}
+
+body.woocommerce-checkout main .form-row.woocommerce-validated :is(input, select) {
+  border-color: var(--color-success-border);
+}
+
+/* Checkout progress: done step in the success tint, pending step lifted off the flipped gray scale. */
+body.woocommerce-checkout main .bg-success[class~="text-white"] {
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+body.woocommerce-checkout main .bg-gray-200[class~="text-gray-400"],
+body.woocommerce-checkout main span[class~="text-gray-400"] {
+  color: var(--color-gray-500);
+}
+
+/* Payment methods: the parent paints the list, rows and boxes #fff with !important, so these need it too. */
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_methods {
+  background: transparent !important;
+}
+
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_methods li,
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_method,
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_method:is(:hover, .active) {
+  background: var(--color-surface) !important;
+}
+
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .payment_box {
+  background-color: var(--color-secondary) !important;
+}
+
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .payment_box .nera-wallet-gateway-description {
+  background-color: var(--color-surface) !important;
+}
