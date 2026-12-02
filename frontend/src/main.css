@@ -610,3 +610,94 @@ h2.tc-banner__title {
     transition: none;
   }
 }
+
+/* Trust bar */
+.tc-trust {
+  background: var(--color-surface);
+  border-bottom: 3px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.tc-trust ul {
+  box-sizing: border-box;
+  list-style: none;
+  margin: 0 auto;
+  max-width: 1240px;
+  padding: 12px clamp(10px, 4vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px 12px;
+}
+
+.tc-trust li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.tc-trust svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.tc-trust strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+  /* Gradient held in a custom property so the minifier keeps the explicit 0% and 100% stops. */
+  --tc-silver: linear-gradient(180deg, #ffffff 0%, #e6e8eb 46%, #aeb3b9 100%);
+  background: var(--tc-silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tc-trust small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 599px) {
+  .tc-trust.n4 ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 600px) {
+  .tc-trust ul {
+    padding: 20px 40px;
+  }
+
+  .tc-trust li {
+    flex-direction: row;
+    justify-content: center;
+    text-align: left;
+    gap: 12px;
+  }
+
+  .tc-trust svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tc-trust strong {
+    font-size: 20px;
+  }
+
+  .tc-trust small {
+    font-size: 14px;
+  }
+}
