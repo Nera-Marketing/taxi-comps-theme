@@ -1397,18 +1397,19 @@ body .nera-lucky-dip-inline__btn:is(:disabled, [disabled], [aria-disabled='true'
 /* Primary fills in the basket, checkout and the guest login it hands off to carry text-white; the amber needs the dark on-primary ink. */
 body.woocommerce-cart main :is(.btn-checkout, .bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]),
 body.woocommerce-checkout main :is(.btn-checkout, .bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]),
-body.woocommerce-account:not(.logged-in) main :is(.bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]) {
+body.woocommerce-account main :is(.bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]):not(.ncs-order-status, .ncs-order-status *) {
   color: var(--color-on-primary);
 }
 
 /* Links: the parent forces a.text-white to white with !important, so the ink needs it too. */
 body.woocommerce-cart main a:is(.btn-checkout, [class~="from-primary"][class~="text-white"]),
-body.woocommerce-checkout main a.btn-checkout {
+body.woocommerce-checkout main a.btn-checkout,
+body.woocommerce-account main a[class~="from-primary"][class~="text-white"] {
   color: var(--color-on-primary) !important;
 }
 
 /* The parent's danger red is a light-theme value; on the dark surface errors and required marks use the danger text token. */
-body:is(.woocommerce-cart, .woocommerce-checkout, .woocommerce-account:not(.logged-in)) main :is([class~="text-danger"], .form-row .required, .form-row.woocommerce-invalid label) {
+body:is(.woocommerce-cart, .woocommerce-checkout, .woocommerce-account) main :is([class~="text-danger"], .form-row .required, .form-row.woocommerce-invalid label) {
   color: var(--color-danger-text);
 }
 
@@ -1445,4 +1446,103 @@ body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout
 
 body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .payment_box .nera-wallet-gateway-description {
   background-color: var(--color-surface) !important;
+}
+
+/* Account and login (dark pass) */
+/* Account headers and icon tiles are bright fills with text-white inside; they need the dark on-primary ink. Status chips inside them keep their own status colours. */
+body.woocommerce-account.logged-in main :is(.bg-primary, [class~="from-primary"], [class~="from-warning"], [class~="from-success"], [class~="from-accent"]) [class~="text-white"]:not(.ncs-order-status, .ncs-order-status *) {
+  color: var(--color-on-primary);
+}
+
+/* TeraWallet's My Wallet screen paints its cards, tabs and text with literal light-theme colours. */
+body.woocommerce-account .woo-wallet-my-wallet-container {
+  --wallet-primary-color: var(--color-primary);
+  --wallet-text-color: var(--color-text-primary);
+  --wallet-bg-color: var(--color-background-dark);
+  --wallet-border-color: var(--color-gray-200);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-header h2,
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-section-title, .woo-wallet-stat-card__value, .woo-wallet-form-wrapper label, .woo-wallet-referral-link-card h3) {
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-header p,
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card__label, .ww-txn-empty, .ww-txn-table .ww-txn-cell)::before,
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card__label, .ww-txn-empty) {
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-top-section, .woo-wallet-content-area, .woo-wallet-stat-card, .woo-wallet-section-title, .woo-wallet-transactions-list, .woo-wallet-referral-link-card, .ww-txn-table .ww-txn-row, .ww-txn-table .ww-txn-row:not(.ww-txn-row--head):hover) {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-balance-card, .woo-wallet-balance-card h3, .woo-wallet-balance-card .woo-wallet-price, .woo-wallet-form-wrapper input[type=submit], .woo-wallet-copy-btn) {
+  color: var(--color-on-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-nav-tabs, .woo-wallet-nav-tab, .woo-wallet-submenu) {
+  border-color: var(--color-gray-200);
+  background: var(--color-gray-100);
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-nav-tab:hover, .woo-wallet-nav-tab:focus, .woo-wallet-nav-tab:active, .woo-wallet-nav-tab.active, .woo-wallet-submenu .woo-wallet-submenu-item:hover) {
+  background: var(--color-gray-200);
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-submenu .woo-wallet-submenu-item {
+  border-color: var(--color-gray-200);
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-form-wrapper :is(input[type=number], input[type=text], select, textarea, .select2-container .select2-selection--single) {
+  border-color: var(--color-gray-200);
+  background-color: var(--color-gray-50);
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-stat-card .woo-wallet-stat-card__icon,
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-badge {
+  border-color: var(--color-gray-200);
+  background: var(--color-gray-100);
+  color: var(--color-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--success .woo-wallet-stat-card__icon, .woo-wallet-stat-card--teal .woo-wallet-stat-card__icon, .ww-txn-badge--success, .ww-txn-badge--teal) {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--danger .woo-wallet-stat-card__icon, .ww-txn-badge--danger) {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--info .woo-wallet-stat-card__icon, .ww-txn-badge--info) {
+  border-color: var(--color-info-border);
+  background: var(--color-info-bg);
+  color: var(--color-info-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--warning .woo-wallet-stat-card__icon, .ww-txn-badge--warning) {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-head {
+  border-color: var(--color-gray-200);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-head .ww-txn-title {
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-cell--amount.debit {
+  color: var(--color-danger-text);
 }
