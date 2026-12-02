@@ -1,0 +1,44 @@
+{#
+  TcBannerCarousel: one full-width slide per competition. Scroll snap carries the swipe, so it works
+  without JS; script.js (bundled from frontend/src/main.js) only moves the scroll and ticks the clocks.
+#}
+{% if slides|length %}
+<section class="tc-banner" aria-label="Featured draw" data-seconds="{{ seconds }}">
+  <div class="tc-banner__track">
+    {% for s in slides %}
+      <article class="tc-banner__slide">
+        {% if s.image_url %}
+          <img class="tc-banner__img" src="{{ s.image_url|e('html_attr') }}" alt="{{ s.image_alt|e('html_attr') }}" fetchpriority="{{ loop.first ? 'high' : 'low' }}" decoding="async">
+        {% endif %}
+        <div class="tc-banner__in">
+          {% if s.end_ms %}
+            <div class="tc-banner__clock">
+              <span class="tc-fm tc-banner__clock-label">{{ clock_label|e }}</span>
+              {% if s.close_text %}<span class="sr-only">{{ s.close_text|e }}</span>{% endif %}
+              <div class="tc-cd" aria-hidden="true" data-tc-countdown data-end="{{ s.end_ms }}">
+                {%- for value in s.clock -%}
+                  <span class="tc-cd__u"><b class="tc-fm">{{ value }}</b><small>{{ units[loop.index0]|e }}</small></span>
+                {%- endfor -%}
+              </div>
+            </div>
+          {% endif %}
+          {% set tag = loop.first ? 'h1' : 'h2' %}
+          <{{ tag }} class="tc-fd tc-banner__title"><a class="tc-silver" href="{{ s.permalink|e('html_attr') }}">{{ s.title|e }}</a></{{ tag }}>
+          {% if s.line %}<p class="tc-banner__line">{{ s.line|e }}</p>{% endif %}
+          <a class="tc-go tc-banner__go" href="{{ s.permalink|e('html_attr') }}">{{ enter_text|e }}</a>
+          <a class="tc-banner__post" href="{{ post_url|e('html_attr') }}">{{ post_text|e }}</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% if slides|length > 1 %}
+    <button class="tc-banner__arrow tc-banner__prev" type="button" aria-label="Previous"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" stroke="currentColor" stroke-width="2.4" fill="none"></path></svg></button>
+    <button class="tc-banner__arrow tc-banner__next" type="button" aria-label="Next"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20"><path d="m2 2 8 8-8 8" stroke="currentColor" stroke-width="2.4" fill="none"></path></svg></button>
+    <div class="tc-banner__dots">
+      {% for s in slides %}
+        <button class="tc-banner__dot" type="button" aria-label="{{ s.title|e('html_attr') }}" aria-current="{{ loop.first ? 'true' : 'false' }}"></button>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endif %}

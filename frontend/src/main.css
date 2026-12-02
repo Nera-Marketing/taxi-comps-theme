@@ -320,3 +320,293 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Banner carousel */
+.tc-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-background-dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.tc-banner *,
+.tc-banner *::before,
+.tc-banner *::after {
+  box-sizing: border-box;
+}
+
+.tc-banner__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.tc-banner__track::-webkit-scrollbar {
+  display: none;
+}
+
+.tc-banner__slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  height: min(520px, calc(100svh - 172px));
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tc-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* Scrim held in a custom property so the minifier keeps every stop. */
+.tc-banner__slide::after {
+  --tc-banner-scrim: linear-gradient(0deg, rgba(12, 12, 11, 0.96) 0%, rgba(12, 12, 11, 0.8) 34%, rgba(12, 12, 11, 0.15) 64%, rgba(12, 12, 11, 0) 80%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tc-banner-scrim);
+}
+
+.tc-banner__in {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  padding: 0 20px 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tc-banner__clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tc-banner__clock-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.tc-cd {
+  display: flex;
+  gap: 6px;
+}
+
+.tc-cd__u {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+  padding: 6px 6px 5px;
+  background: rgba(12, 12, 11, 0.88);
+  border: 1px solid rgba(242, 241, 236, 0.2);
+  border-radius: 4px;
+}
+
+.tc-cd__u b {
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.tc-cd__u small {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.tc-banner__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 3.6vw + 0.6rem, 3.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--color-text-primary);
+}
+
+.tc-banner__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Later slides show the silver gradient through a transparent heading; the first slide's h1 keeps solid text. */
+h2.tc-banner__title {
+  color: transparent;
+}
+
+.tc-banner__line {
+  margin: 0 0 18px;
+  font-size: clamp(15px, 0.6vw + 13px, 20px);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.tc-banner__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  width: min(100%, 340px);
+  border-radius: 3px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.tc-banner__post {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tc-banner__post:hover {
+  color: var(--color-primary-dark);
+}
+
+.tc-banner__arrow {
+  position: absolute;
+  top: 26%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(12, 12, 11, 0.5);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tc-banner__arrow:hover {
+  background: rgba(12, 12, 11, 0.8);
+}
+
+.tc-banner__prev {
+  left: 10px;
+}
+
+.tc-banner__next {
+  right: 10px;
+}
+
+.tc-banner__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.tc-banner__dot {
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.tc-banner__dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(242, 241, 236, 0.4);
+  transition: width 0.2s ease-out;
+}
+
+.tc-banner__dot[aria-current="true"]::before {
+  width: 22px;
+  background: var(--color-primary);
+}
+
+.tc-banner a:focus-visible,
+.tc-banner button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (min-width: 860px) {
+  .tc-banner__slide {
+    height: clamp(480px, 38vw, 580px);
+  }
+
+  .tc-banner__in {
+    padding-bottom: 58px;
+  }
+
+  .tc-banner__arrow {
+    top: 40%;
+    width: 52px;
+    height: 52px;
+  }
+
+  .tc-banner__prev {
+    left: 24px;
+  }
+
+  .tc-banner__next {
+    right: 24px;
+  }
+
+  .tc-banner__slide::after {
+    --tc-banner-scrim: linear-gradient(0deg, rgba(12, 12, 11, 0.95) 0%, rgba(12, 12, 11, 0.8) 38%, rgba(12, 12, 11, 0.3) 62%, rgba(12, 12, 11, 0) 80%);
+  }
+
+  .tc-cd__u {
+    min-width: 68px;
+    padding: 8px 8px 6px;
+  }
+
+  .tc-cd__u b {
+    font-size: 30px;
+  }
+
+  .tc-cd__u small {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-banner__track {
+    scroll-behavior: auto;
+  }
+
+  .tc-banner__dot::before {
+    transition: none;
+  }
+}
