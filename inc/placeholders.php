@@ -1,0 +1,194 @@
+<?php
+/**
+ * Site-wide draw schedule settings and the placeholder filler shared by every component.
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Defaults for the Taxi Comps options, also used as the ACF field defaults.
+ */
+function taxi_comps_setting_defaults(): array
+{
+    return [
+        'tc_draw_day'           => 'Fridays',
+        'tc_draw_time'          => '9pm',
+        'tc_draw_channel'       => '[live draw channel]',
+        'tc_entry_list_hours'   => 2,
+        'tc_closing_soon_hours' => 24,
+        'tc_company_number'     => '17483790',
+    ];
+}
+
+/**
+ * Raw option read: a never-saved option returns the default, a saved blank stays blank.
+ * get_field() cannot tell the two apart once ACF has stored an empty value.
+ */
+function taxi_comps_setting(string $key, $default = null)
+{
+    if ($default === null) {
+        $default = taxi_comps_setting_defaults()[$key] ?? '';
+    }
+    $value = get_option('options_' . $key, null);
+    return $value === null ? $default : $value;
+}
+
+function taxi_comps_format_time(int $ts, bool $utc = false): string
+{
+    $format = ((int) ($utc ? gmdate('i', $ts) : wp_date('i', $ts))) === 0 ? 'ga' : 'g:ia';
+    return $utc ? gmdate($format, $ts) : wp_date($format, $ts);
+}
+
+function taxi_comps_format_price($price): string
+{
+    return '£' . number_format((float) $price, 2);
+}
+
+/**
+ * Lowest price among published, started competitions.
+ */
+function taxi_comps_min_price(): string
+{
+    static $cache = null;
+    if ($cache !== null) {
+        return $cache;
+    }
+    global $wpdb;
+    $min = $wpdb->get_var(
+        "SELECT MIN(CAST(pm.meta_value AS DECIMAL(10,2))) FROM {$wpdb->postmeta} pm
+         JOIN {$wpdb->postmeta} s ON s.post_id = pm.post_id AND s.meta_key = '_lty_lottery_status' AND s.meta_value = 'lty_lottery_started'
+         JOIN {$wpdb->posts} p ON p.ID = pm.post_id AND p.post_status = 'publish'
+         WHERE pm.meta_key = '_price' AND pm.meta_value <> ''"
+    );
+    $cache = $min === null ? '' : taxi_comps_format_price($min);
+    return $cache;
+}
+
+/**
+ * Entry lists go up tc_entry_list_hours before the (free text) draw time.
+ */
+function taxi_comps_entry_list_time(): string
+{
+    $draw  = trim((string) taxi_comps_setting('tc_draw_time'));
+    $hours = taxi_comps_setting('tc_entry_list_hours');
+    if ($draw === '' || $hours === '' || !is_numeric($hours)) {
+        return '';
+    }
+    $ts = strtotime('1970-01-02 ' . $draw . ' UTC');
+    if ($ts === false) {
+        return '';
+    }
+    return taxi_comps_format_time($ts - (int) round((float) $hours * HOUR_IN_SECONDS), true);
+}
+
+function taxi_comps_site_placeholder(string $name)
+{
+    switch ($name) {
+        case 'draw_day':
+            return taxi_comps_setting('tc_draw_day');
+        case 'draw_time':
+            return taxi_comps_setting('tc_draw_time');
+        case 'draw_channel':
+            return taxi_comps_setting('tc_draw_channel');
+        case 'entry_list_hours':
+            return taxi_comps_setting('tc_entry_list_hours');
+        case 'entry_list_time':
+            return taxi_comps_entry_list_time();
+        case 'company_number':
+            return taxi_comps_setting('tc_company_number');
+        case 'min_price':
+            return taxi_comps_min_price();
+        case 'business_name':
+            return taxi_comps_setting('legal_business_name', '');
+        case 'business_address':
+            return taxi_comps_setting('legal_business_address', '');
+        case 'website_name':
+            return taxi_comps_setting('legal_website_name', '');
+    }
+    return null;
+}
+
+/**
+ * Per-competition values. Closing times come from _lty_end_date_gmt (UTC), shown in the site timezone.
+ */
+function taxi_comps_product_placeholder(string $name, $product, int $now)
+{
+    $id = $product->get_id();
+    $max = method_exists($product, 'get_lty_maximum_tickets')
+        ? (int) $product->get_lty_maximum_tickets()
+        : (int) get_post_meta($id, '_lty_maximum_tickets', true);
+    $sold = method_exists($product, 'get_purchased_ticket_count') ? (int) $product->get_purchased_ticket_count() : 0;
+    $end_gmt = method_exists($product, 'get_lty_end_date_gmt')
+        ? $product->get_lty_end_date_gmt()
+        : get_post_meta($id, '_lty_end_date_gmt', true);
+    $end = $end_gmt ? strtotime($end_gmt . ' UTC') : false;
+
+    switch ($name) {
+        case 'price':
+            return taxi_comps_format_price($product->get_price());
+        case 'sold':
+            return number_format($sold);
+        case 'max':
+            return number_format($max);
+        case 'left':
+            return number_format(max(0, $max - $sold));
+        case 'pct':
+            return (string) ($max ? min(100, round(($sold / $max) * 100)) : 0);
+        case 'per_person':
+            $per = method_exists($product, 'get_lty_user_maximum_tickets')
+                ? $product->get_lty_user_maximum_tickets()
+                : get_post_meta($id, '_lty_user_maximum_tickets', true);
+            return (string) $per;
+        case 'draw_number':
+            return (string) get_post_meta($id, 'tc_draw_number', true);
+        case 'cash_alternative':
+            return (string) get_post_meta($id, 'tc_cash_alternative', true);
+    }
+
+    if (!$end) {
+        return in_array($name, ['end_long', 'end_short', 'time', 'closes_relative'], true) ? '' : null;
+    }
+    switch ($name) {
+        case 'time':
+            return taxi_comps_format_time($end);
+        case 'end_long':
+            return wp_date('l j F', $end) . ', ' . taxi_comps_format_time($end);
+        case 'end_short':
+            return wp_date('D j M', $end) . ', ' . taxi_comps_format_time($end);
+        case 'closes_relative':
+            $day = wp_date('Y-m-d', $end);
+            if ($day === wp_date('Y-m-d', $now)) {
+                return (int) wp_date('G', $end) >= 17 ? 'tonight' : 'today';
+            }
+            if ($day === wp_date('Y-m-d', $now + DAY_IN_SECONDS)) {
+                return 'tomorrow';
+            }
+            return wp_date('l', $end);
+    }
+    return null;
+}
+
+/**
+ * Replaces {placeholders} in editor text. Unknown placeholders are left as typed.
+ *
+ * @param int|null $now Timestamp "now" for {closes_relative}; defaults to the current time.
+ */
+function taxi_comps_fill($text, $product_id = null, $now = null): string
+{
+    $text = (string) $text;
+    if (strpos($text, '{') === false) {
+        return $text;
+    }
+    $product = $product_id && function_exists('wc_get_product') ? wc_get_product($product_id) : null;
+    $now = $now === null ? time() : (int) $now;
+
+    return preg_replace_callback('/\{([a-z_]+)\}/', function ($m) use ($product, $now) {
+        $value = taxi_comps_site_placeholder($m[1]);
+        if ($value === null && $product) {
+            $value = taxi_comps_product_placeholder($m[1], $product, $now);
+        }
+        return $value === null ? $m[0] : (string) $value;
+    }, $text);
+}
