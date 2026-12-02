@@ -5,6 +5,35 @@ if (!defined('ABSPATH')) {
 
 define('TAXI_COMPS_VERSION', '1.0.0');
 
+// *-cli.php files are WP-CLI entry points that exit outside the CLI: including one would stop the page load.
+foreach (['/inc/*.php', '/inc/*/*.php', '/inc/acf/*/acf-*.php'] as $taxi_comps_glob) {
+    $taxi_comps_files = glob(get_stylesheet_directory() . $taxi_comps_glob) ?: [];
+    sort($taxi_comps_files);
+    foreach ($taxi_comps_files as $taxi_comps_file) {
+        if (substr($taxi_comps_file, -8) === '-cli.php') {
+            continue;
+        }
+        require_once $taxi_comps_file;
+    }
+}
+unset($taxi_comps_glob, $taxi_comps_files, $taxi_comps_file);
+
+add_action('wp_enqueue_scripts', function () {
+    if (!is_admin_bar_showing()) {
+        return;
+    }
+    $path = get_stylesheet_directory() . '/assets/js/adminbar-scroll.js';
+    if (is_readable($path)) {
+        wp_enqueue_script(
+            'taxi-comps-adminbar-scroll',
+            get_stylesheet_directory_uri() . '/assets/js/adminbar-scroll.js',
+            [],
+            (string) filemtime($path),
+            true
+        );
+    }
+});
+
 function taxi_comps_category_colors(): array {
     return [];
 }

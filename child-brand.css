@@ -63,3 +63,8 @@
   --nera-surface: var(--color-surface);
   --nera-border: var(--color-gray-200);
 }
+
+/* The html margin-top bump sits above the document, so moving the bar with a transform causes no reflow. */
+#wpadminbar { transition: transform .25s ease; }
+#wpadminbar.nera-adminbar--hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { #wpadminbar { transition: none; } }

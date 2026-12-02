@@ -3,6 +3,7 @@
 @source "../../**/*.php";
 @source "../../../nera-competitions-standard/**/*.php";
 @source "../assets/**/*.js";
+@source "../../Components/**/*.twig";
 
 .tc-fd {
   font-family: var(--font-heading);
