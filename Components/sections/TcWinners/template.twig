@@ -1,0 +1,21 @@
+{#
+  TcWinners: heading, intro and numbered bays. Won bays carry the winner's name and prize; upcoming bays the competition.
+#}
+<section id="winners" class="tc-winners">
+  <div class="tc-winners__in">
+    {% if title %}<h2 class="tc-fd tc-silver">{{ title|e }}</h2>{% endif %}
+    {% if intro %}<p class="tc-winners__intro">{{ intro|e }}</p>{% endif %}
+    {% if bays|length %}
+    <div class="tc-winners__grid">
+      {% for bay in bays %}
+      <div class="tc-winners__bay{{ bay.won ? ' tc-winners__bay--won' : '' }}">
+        <span class="tc-winners__num tc-fm">{{ bay.number|e }}</span>
+        {% if bay.won %}<span class="tc-winners__name">{{ bay.name|e }}</span>{% endif %}
+        <span class="tc-winners__prize">{{ bay.prize|e }}</span>
+        {% if bay.line %}<span class="tc-winners__line">{{ bay.line|e }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

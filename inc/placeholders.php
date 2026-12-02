@@ -124,6 +124,10 @@ function taxi_comps_site_placeholder(string $name)
             return taxi_comps_setting('legal_business_address', '');
         case 'website_name':
             return taxi_comps_setting('legal_website_name', '');
+        case 'next_draw_relative':
+            $next = taxi_comps_live_ids(1);
+            $end = $next ? strtotime(get_post_meta($next[0], '_lty_end_date_gmt', true) . ' UTC') : false;
+            return $end ? taxi_comps_relative_day($end) : '';
     }
     return null;
 }
@@ -170,7 +174,7 @@ function taxi_comps_product_placeholder(string $name, $product, int $now)
     }
 
     if (!$end) {
-        return in_array($name, ['end_long', 'end_short', 'time', 'closes_relative'], true) ? '' : null;
+        return in_array($name, ['end_long', 'end_short', 'end_day', 'time', 'closes_relative'], true) ? '' : null;
     }
     switch ($name) {
         case 'time':
@@ -179,6 +183,8 @@ function taxi_comps_product_placeholder(string $name, $product, int $now)
             return wp_date('l j F', $end) . ', ' . taxi_comps_format_time($end);
         case 'end_short':
             return wp_date('D j M', $end) . ', ' . taxi_comps_format_time($end);
+        case 'end_day':
+            return taxi_comps_end_day($end, $now);
         case 'closes_relative':
             $day = wp_date('Y-m-d', $end);
             if ($day === wp_date('Y-m-d', $now)) {
@@ -190,6 +196,51 @@ function taxi_comps_product_placeholder(string $name, $product, int $now)
             return wp_date('l', $end);
     }
     return null;
+}
+
+/**
+ * Leaves out the sentence that holds {$placeholder}, for when its value is empty.
+ */
+function taxi_comps_drop_sentence(string $text, string $placeholder): string
+{
+    return (string) preg_replace('/[^.!?]*\{' . preg_quote($placeholder, '/') . '\}[^.!?]*[.!?]?\s*/', '', $text);
+}
+
+/**
+ * Calendar days from now to $ts, counted in the site timezone.
+ */
+function taxi_comps_day_diff(int $ts, ?int $now = null): int
+{
+    $tz = wp_timezone();
+    $day = fn(int $t) => (new DateTimeImmutable('@' . $t))->setTimezone($tz)->setTime(0, 0);
+    return (int) $day($now ?? time())->diff($day($ts))->format('%r%a');
+}
+
+/**
+ * "Tonight", "Tomorrow" or "Thursday 3 December".
+ */
+function taxi_comps_end_day(int $ts, ?int $now = null): string
+{
+    $days = taxi_comps_day_diff($ts, $now);
+    if ($days <= 0) {
+        return 'Tonight';
+    }
+    return $days === 1 ? 'Tomorrow' : wp_date('l j F', $ts);
+}
+
+/**
+ * "tonight", "tomorrow", "this week" or "on Thursday 3 December".
+ */
+function taxi_comps_relative_day(int $ts, ?int $now = null): string
+{
+    $days = taxi_comps_day_diff($ts, $now);
+    if ($days <= 0) {
+        return 'tonight';
+    }
+    if ($days === 1) {
+        return 'tomorrow';
+    }
+    return $days < 7 ? 'this week' : 'on ' . wp_date('l j F', $ts);
 }
 
 /**

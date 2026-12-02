@@ -97,7 +97,7 @@ add_filter('nera_component_data_CompetitionCard', function (array $data, array $
     $closed_line = function (string $key) use ($id, $now): string {
         $text = (string) taxi_comps_setting($key);
         if (trim((string) get_post_meta($id, 'tc_draw_number', true)) === '') {
-            $text = (string) preg_replace('/[^.!?]*\{draw_number\}[^.!?]*[.!?]?\s*/', '', $text);
+            $text = taxi_comps_drop_sentence($text, 'draw_number');
         }
         return trim(taxi_comps_fill($text, $id, $now));
     };

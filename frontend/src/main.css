@@ -1111,3 +1111,83 @@ h2.tc-banner__title {
   margin: 0;
   color: var(--color-text-secondary);
 }
+
+/* Winners */
+.tc-winners {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-gray-200);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.tc-winners__in {
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 88px) clamp(16px, 4vw, 40px) 96px;
+}
+
+.tc-winners h2 {
+  display: inline-block;
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tc-winners__intro {
+  margin: 0 0 36px;
+  max-width: 56ch;
+  color: var(--color-text-secondary);
+}
+
+.tc-winners__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+
+.tc-winners__bay {
+  border: 2px dashed var(--color-gray-500);
+  border-radius: 2px;
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tc-winners__bay--won {
+  border: 2px solid var(--color-primary);
+}
+
+.tc-winners__num {
+  margin-bottom: 14px;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--color-gray-500);
+}
+
+.tc-winners__bay--won .tc-winners__num {
+  color: var(--color-primary);
+}
+
+.tc-winners__name,
+.tc-winners__prize {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tc-winners__bay--won .tc-winners__prize {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.tc-winners__line {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
