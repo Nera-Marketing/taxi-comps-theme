@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap');
+
+/**
+ * Taxi Comps — child theme token bridge. Loaded after parent Vite bundle.
+ * Dark shell, amber primary. Source: handover prototype (see docs/colors-concept.md).
+ */
+:root {
+  /* Brand */
+  --color-primary: #ffb81c;
+  --color-primary-dark: #ffc94d; /* hover: lighter on a dark shell */
+  --color-primary-gradient-end: #ffc94d;
+  --color-primary-gradient-end-light: #ffb81c;
+  --color-accent: #ff5a3c;
+  --color-accent-dark: #e0472b;
+  --color-on-primary: #0c0c0b;
+  --color-secondary: #1d1d1a;
+  --shadow-primary: 0 10px 20px -10px rgba(255, 184, 28, 0.3);
+
+  /* Canvas + surface */
+  --color-background-light: #0c0c0b;
+  --color-background-dark: #0c0c0b;
+  --color-surface: #151513;
+
+  /* Text */
+  --color-text-primary: #dcdee0;
+  --color-text-secondary: #a8aaad;
+
+  /* Gray scale, flipped for the dark shell: 50 = darkest surface, 900 = lightest text */
+  --color-gray-50: #151513;
+  --color-gray-100: #1d1d1a;
+  --color-gray-200: #34342f;
+  --color-gray-300: #44443e;
+  --color-gray-400: #6b6961;
+  --color-gray-500: #8c8a80;
+  --color-gray-600: #a8aaad;
+  --color-gray-700: #b5b3a8;
+  --color-gray-800: #dcdee0;
+  --color-gray-900: #f0f1f2;
+
+  /* Status triplets: dark tints, never light backgrounds */
+  --color-success-bg: #10261c;
+  --color-success-border: #1f5c40;
+  --color-success-text: #6ee7b7;
+  --color-danger-bg: #2a1511;
+  --color-danger-border: #7a2e22;
+  --color-danger-text: #ff8a73;
+  --color-warning-bg: #2b2008;
+  --color-warning-border: #7a5a10;
+  --color-warning-text: #ffc94d;
+  --color-info-bg: #12202e;
+  --color-info-border: #28527a;
+  --color-info-text: #8ec1f0;
+
+  /* Typography */
+  --font-heading: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+
+  /* Plugin bridge (Nera Core / Fluent / Woo) */
+  --nera-primary: var(--color-primary);
+  --nera-text: var(--color-text-primary);
+  --nera-text-secondary: var(--color-text-secondary);
+  --nera-bg: var(--color-background-light);
+  --nera-surface: var(--color-surface);
+  --nera-border: var(--color-gray-200);
+}
