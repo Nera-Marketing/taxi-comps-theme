@@ -1,0 +1,26 @@
+{#
+  TcPostalEntry: free entry by post. Left: heading, intro, rules button. Right: address, then optional points.
+#}
+<section id="postal-entry" class="tc-postal">
+  <div class="tc-postal__in">
+    <div class="tc-postal__lead">
+      {% if title %}<h2 class="tc-fd tc-silver">{{ title|e }}</h2>{% endif %}
+      {% if intro %}<p>{{ intro|e }}</p>{% endif %}
+      {% if button_text %}<a class="tc-alt tc-postal__btn" href="{{ button_link|e('html_attr') }}">{{ button_text|e }}</a>{% endif %}
+    </div>
+    <div class="tc-postal__side">
+      {% if address|length %}
+      <div class="tc-postal__address">
+        {% if address_title %}<h3>{{ address_title|e }}</h3>{% endif %}
+        <p class="tc-fm">{% for line in address %}{{ line|e }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+      </div>
+      {% endif %}
+      {% for point in points %}
+      <div class="tc-postal__point">
+        {% if point.title %}<h3>{{ point.title|e }}</h3>{% endif %}
+        {% if point.text %}<p>{{ point.text|e }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
