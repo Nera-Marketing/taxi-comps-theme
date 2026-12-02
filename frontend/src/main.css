@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+
+@source "../../**/*.php";
+@source "../../../nera-competitions-standard/**/*.php";
+@source "../assets/**/*.js";
