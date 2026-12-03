@@ -4,15 +4,17 @@ namespace Nera\Components\NeraPageHero;
 if (!defined('ABSPATH')) exit;
 
 /**
- * Inner-page gradient banner: optional eyebrow pill, title, description.
+ * Inner-page title block: optional mono label, title, one intro line.
+ *
+ * variant and eyebrow_icon stay in the data and the editor; the template does not render them.
  *
  * @param array $args
  * @return array{
  *   variant: string,       // 'default' | 'compact'
- *   eyebrow_label: string, // '' hides the pill
- *   eyebrow_icon: string,  // Material Symbols name inside the pill
+ *   eyebrow_label: string, // '' hides the label
+ *   eyebrow_icon: string,  // not rendered
  *   title: string,         // default the page title
- *   description: string,   // '' hides the paragraph
+ *   description: string,   // '' hides the intro
  * }
  */
 function get_data(array $args = []): array
