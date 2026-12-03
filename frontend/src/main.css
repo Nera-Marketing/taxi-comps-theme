@@ -1809,3 +1809,47 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
   color: var(--color-danger-text);
   background: var(--color-danger-bg);
 }
+
+/* Content pages (dark pass): About Us, How It Works, Contact, Blog and the text pages */
+/* White ink on the amber, accent and warning fills fails contrast; text-white reads --color-white, so these fills re-point it to the dark on-primary ink. */
+.nera-about-us-page section[class~="from-primary"],
+.nera-about-us-page a.bg-primary[class~="text-white"],
+.how-it-works-page :is([class~="from-primary"], [class~="from-accent"], [class~="from-warning"])[class~="text-white"] {
+  --color-white: var(--color-on-primary);
+}
+
+/* With dark ink the link's currentColor focus ring vanishes on the dark page, so it takes the amber ring. */
+.nera-about-us-page a.bg-primary[class~="text-white"]:focus-visible,
+.how-it-works-page a[class~="from-primary"][class~="text-white"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* The success step badge is the literal light green; the dark success triplet keeps the meaning. */
+.how-it-works-page [class~="from-success"][class~="text-white"] {
+  background-image: none;
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+/* Blog card category chip: bg-gray-900/80 assumes a light gray scale, so it turns near white behind white ink. */
+.nera-blog-home [class~="bg-gray-900/80"] {
+  background-color: color-mix(in oklab, var(--color-gray-50) 85%, transparent);
+}
+
+/* Fluent Forms paints its fields from its own light-theme variables and a white focus fill. */
+.nera-contact-page .fluentform {
+  --fluentform-primary: var(--color-primary);
+  --fluentform-secondary: var(--color-text-primary);
+  --fluentform-border-color: var(--color-gray-300);
+}
+.nera-contact-page .fluentform .ff-el-form-control:focus {
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/* Gutenberg separators draw in currentColor, which is the light body text. */
+body.page-template-text-page-template main#primary hr.wp-block-separator {
+  border-color: var(--color-gray-300);
+}
