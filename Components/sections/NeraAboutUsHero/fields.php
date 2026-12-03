@@ -41,14 +41,6 @@ function get_acf_layout(): array {
                 'return_format' => 'array',
                 'preview_size'  => 'medium',
             ],
-            [
-                'key'           => 'field_nera_about_us_hero_image_placeholder',
-                'label'         => __('Image placeholder text', 'taxi-comps'),
-                'name'          => 'image_placeholder',
-                'type'          => 'text',
-                'instructions'  => __('Shown in the image frame while no image is set.', 'taxi-comps'),
-                'default_value' => __('Image placeholder', 'taxi-comps'),
-            ],
         ],
     ];
 }

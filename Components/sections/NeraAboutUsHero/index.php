@@ -4,16 +4,15 @@ namespace Nera\Components\NeraAboutUsHero;
 if (!defined('ABSPATH')) exit;
 
 /**
- * About Us hero: eyebrow, title, tagline and an image (or a placeholder frame).
+ * About Us header: eyebrow, title, tagline and an optional image.
  *
  * @param array $args
  * @return array{
  *   hero_eyebrow: string,      // eyebrow above the title
  *   title: string,             // hero heading, default the page title
- *   hero_tagline: string,      // italic line under the title
- *   hero_image_url: string,    // '' shows the placeholder frame
+ *   hero_tagline: string,      // intro line under the title
+ *   hero_image_url: string,    // '' renders no image
  *   hero_image_alt: string,
- *   image_placeholder: string, // text inside the placeholder frame
  * }
  */
 function get_data(array $args = []): array
@@ -38,6 +37,5 @@ function get_data(array $args = []): array
                                    __('Building a community rooted in transparency, trust, and exciting opportunities for everyone.', 'taxi-comps')),
         'hero_image_url'    => esc_url_raw($url),
         'hero_image_alt'    => $alt,
-        'image_placeholder' => (string) taxi_comps_row_field($args, 'image_placeholder', __('Image placeholder', 'taxi-comps')),
     ];
 }
