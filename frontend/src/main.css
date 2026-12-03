@@ -1546,3 +1546,14 @@ body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-head .ww-txn-ti
 body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-cell--amount.debit {
   color: var(--color-danger-text);
 }
+
+/* How It Works */
+/* The page renders through the parent's HowItWorks* components, which set these headings bold and fade the hero
+   gradient to the canvas; the page keeps the regular-weight headings and the flat gray-50 hero ground. */
+.how-it-works-page :is(#hiw-draw-heading, #hiw-postal-heading, #hiw-trans-heading) {
+  @apply font-normal;
+}
+.how-it-works-page #how-it-works > .bg-gradient-to-b {
+  --tw-gradient-from: var(--color-gray-50);
+  --tw-gradient-to: var(--color-gray-50);
+}
