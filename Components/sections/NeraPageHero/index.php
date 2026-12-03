@@ -21,7 +21,7 @@ function get_data(array $args = []): array
         'variant'       => taxi_comps_row_field($args, 'variant') === 'compact' ? 'compact' : 'default',
         'eyebrow_label' => (string) taxi_comps_row_field($args, 'eyebrow_label', ''),
         'eyebrow_icon'  => (string) taxi_comps_row_field($args, 'eyebrow_icon', ''),
-        'title'         => (string) taxi_comps_row_field($args, 'title', get_the_title(nera_component_context_post_id() ?: 0)),
+        'title'         => (string) taxi_comps_row_field($args, 'title', html_entity_decode(get_the_title(nera_component_context_post_id() ?: 0), ENT_QUOTES, 'UTF-8')),
         'description'   => (string) taxi_comps_row_field($args, 'description', ''),
     ];
 }

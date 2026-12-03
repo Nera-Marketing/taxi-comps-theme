@@ -33,7 +33,7 @@ function get_data(array $args = []): array
 
     return [
         'hero_eyebrow'      => (string) taxi_comps_row_field($args, 'hero_eyebrow', __('About us', 'taxi-comps')),
-        'title'             => (string) taxi_comps_row_field($args, 'title', get_the_title()),
+        'title'             => (string) taxi_comps_row_field($args, 'title', html_entity_decode(get_the_title(), ENT_QUOTES, 'UTF-8')),
         'hero_tagline'      => (string) taxi_comps_row_field($args, 'hero_tagline',
                                    __('Building a community rooted in transparency, trust, and exciting opportunities for everyone.', 'taxi-comps')),
         'hero_image_url'    => esc_url_raw($url),
