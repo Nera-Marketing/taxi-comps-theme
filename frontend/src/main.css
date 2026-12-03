@@ -1557,3 +1557,77 @@ body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-c
   --tw-gradient-from: var(--color-gray-50);
   --tw-gradient-to: var(--color-gray-50);
 }
+
+/* Listing and results pages (dark pass) */
+/* Parent listing and winners templates put text-white on primary fills and on the active filter tab; the amber needs the dark on-primary ink. */
+:is(body.post-type-archive-product main, body.tax-product_cat main, body.page-template-winners-template main, body.page-template-winners-dynamic-template main, main.nera-closed-prizes-page, main.nera-entry-list-listing) :is(.bg-primary, .bg-accent, [class~="from-primary"], [data-filter-item])[class~="text-white"],
+:is(body.post-type-archive-product main, body.tax-product_cat main, body.page-template-winners-template main, body.page-template-winners-dynamic-template main, main.nera-closed-prizes-page, main.nera-entry-list-listing) :is(.bg-primary, .bg-accent, [class~="from-primary"], [data-filter-item][class~="text-white"]) [class~="text-white"] {
+  color: var(--color-on-primary);
+}
+
+/* The parent forces a.text-white to white with !important, so link buttons need it too. */
+:is(body.post-type-archive-product main, body.tax-product_cat main, body.page-template-winners-template main, body.page-template-winners-dynamic-template main, main.nera-closed-prizes-page, main.nera-entry-list-listing) a:is(.bg-primary, [class~="from-primary"])[class~="text-white"] {
+  color: var(--color-on-primary) !important;
+}
+
+/* The active desktop winners tab sits over a sliding indicator sibling; it paints its own amber ground so the dark ink always has one. */
+body.page-template-winners-template main [data-filter-item][class~="text-white"] {
+  background-color: var(--color-primary);
+}
+
+/* Active winners chip and desktop tab indicator: the parent glow is a hard-coded blue (the indicator's comes from an Alpine inline style). */
+body.page-template-winners-template main [data-filter-chip][class~="from-primary"] {
+  box-shadow: var(--shadow-primary);
+}
+
+body.page-template-winners-template main [x-ref="desktopTabs"] > div.absolute {
+  box-shadow: var(--shadow-primary) !important;
+}
+
+/* Closed, finished and failed badges use bg-gray-500, which the flipped gray scale turns light. */
+:is(main.nera-closed-prizes-page, main.nera-entry-list-listing) .bg-gray-500[class~="text-white"] {
+  background-color: var(--color-gray-300);
+}
+
+/* Started badges use the literal success green with white text; the dark success triplet keeps the meaning. */
+:is(main.nera-closed-prizes-page, main.nera-entry-list-listing) .bg-success[class~="text-white"] {
+  color: var(--color-success-text);
+  background-color: var(--color-success-bg);
+}
+
+/* Winner tiles without a photo: the gray-300 trophy on gray-100 assumes a light gray scale. */
+main.nera-winners-dynamic-page .bg-gray-100 > .material-symbols-outlined[class~="text-gray-300"] {
+  color: var(--color-gray-500);
+}
+
+/* Category archive: the default WooCommerce loop carries LTY's light timer box and status chips. */
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper {
+  background: var(--color-gray-100);
+}
+
+/* LTY prints the timer digits black with !important on ID selectors. */
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper,
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper *,
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper :is(#lty_lottery_days, #lty_lottery_hours, #lty_lottery_minutes, #lty_lottery_seconds) {
+  color: var(--color-text-primary) !important;
+}
+
+body.tax-product_cat main.site-main .lty_lottery_started_status span {
+  color: var(--color-success-text);
+  background: var(--color-success-bg);
+}
+
+body.tax-product_cat main.site-main .lty_lottery_closed_status span {
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+}
+
+body.tax-product_cat main.site-main .lty_lottery_finished_status span {
+  color: var(--color-info-text);
+  background: var(--color-info-bg);
+}
+
+body.tax-product_cat main.site-main .lty_lottery_failed_status span {
+  color: var(--color-danger-text);
+  background: var(--color-danger-bg);
+}
