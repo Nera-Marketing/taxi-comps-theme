@@ -2614,3 +2614,57 @@ body .lty-rs-overlay .lty-rs-close-x:hover {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
+
+
+/* 404 page: the inner page header, centred, with the site logo and buttons. */
+.tc-404 {
+  padding-bottom: 64px;
+}
+
+.tc-pagehead.tc-404__head {
+  padding-block: 56px 48px;
+  text-align: center;
+}
+
+.tc-404__logo {
+  display: block;
+  height: 76px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 28px;
+  object-fit: contain;
+}
+
+.tc-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.tc-404__btn {
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tc-404__btn.tc-alt {
+  background-color: transparent;
+}
+
+.tc-404__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
