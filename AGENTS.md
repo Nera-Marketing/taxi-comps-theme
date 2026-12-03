@@ -97,6 +97,7 @@ Each fork starts with a `FORKED FROM nera-competitions-standard/<path> @ <versio
 - `page-templates/entry-list-listing-template.php`: reads the rows from the entry-list page, because the template serves a product archive.
 - `home.php`: renders the posts page's rows on the blog index.
 - `page-templates/text-page-template.php` (template "Text Page", forked from the parent `page.php`): rows render inside the default page's article box.
+- `template-parts/winners-dynamic/winner-card.php`: the winner card on the automatic winners grid (first page, tabs and Load More) in the competition card's shell (image, type badge and draw date, competition title, prize, ticket and winner lines); data, tabs and Load More stay the parent's.
 - `Components/cards/CompetitionCard`: child view of the competition card in the design's layout; data from the parent's `get_data()` plus the `nera_component_data_CompetitionCard` filter in `inc/cards.php`.
 
 ## Applying a Claude Design homepage (the standard reskin job)

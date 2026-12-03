@@ -1090,6 +1090,50 @@ h2.tc-banner__title {
   color: var(--color-text-secondary);
 }
 
+/* Automatic winners card: product link around the image, ticket and winner lines, participants button. */
+.tc-winner__media {
+  display: block;
+}
+
+.tc-winner__meta {
+  margin: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tc-winner__meta > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tc-winner__meta dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.tc-winner__meta dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+.tc-winner__cta {
+  margin-top: 16px;
+}
+
+.tc-winner__cta .tc-card__btn {
+  width: 100%;
+}
+
 /* Free entry by post */
 .tc-postal {
   border-top: 1px solid var(--color-gray-200);
@@ -1832,11 +1876,6 @@ body.page-template-winners-template main [x-ref="desktopTabs"] > div.absolute {
 :is(main.nera-closed-prizes-page, main.nera-entry-list-listing) .bg-success[class~="text-white"] {
   color: var(--color-success-text);
   background-color: var(--color-success-bg);
-}
-
-/* Winner tiles without a photo: the gray-300 trophy on gray-100 assumes a light gray scale. */
-main.nera-winners-dynamic-page .bg-gray-100 > .material-symbols-outlined[class~="text-gray-300"] {
-  color: var(--color-gray-500);
 }
 
 /* Category archive: the default WooCommerce loop carries LTY's light timer box and status chips. */
