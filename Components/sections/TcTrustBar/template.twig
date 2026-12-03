@@ -3,7 +3,7 @@
 #}
 {% macro icon(name) %}
 <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#FFB81C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-{%- if name == 'live' -%}<circle cx="16" cy="16" r="3.2" fill="#FFB81C" stroke="none"></circle><path d="M10.3 10.3a8 8 0 0 0 0 11.4M21.7 10.3a8 8 0 0 1 0 11.4M6.1 6.1a14 14 0 0 0 0 19.8M25.9 6.1a14 14 0 0 1 0 19.8"></path>
+{%- if name == 'live' -%}<circle class="tc-trust__dot" cx="16" cy="16" r="3.2" fill="#FFB81C" stroke="none"></circle><path d="M10.3 10.3a8 8 0 0 0 0 11.4M21.7 10.3a8 8 0 0 1 0 11.4M6.1 6.1a14 14 0 0 0 0 19.8M25.9 6.1a14 14 0 0 1 0 19.8"></path>
 {%- elseif name == 'list' -%}<path d="M9 5h14v22H9z"></path><path d="M13 11h6M13 16h6M13 21h4"></path>
 {%- elseif name == 'company' -%}<path d="M5 27h22M7 27V13M25 27V13M16 4 4 11h24z"></path><path d="M12 27v-9M16 27v-9M20 27v-9"></path>
 {%- elseif name == 'post' -%}<path d="M4 8h24v17H4z"></path><path d="m4 9 12 9 12-9"></path>
