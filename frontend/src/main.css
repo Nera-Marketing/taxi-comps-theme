@@ -1853,3 +1853,37 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
 body.page-template-text-page-template main#primary hr.wp-block-separator {
   border-color: var(--color-gray-300);
 }
+
+/* Order received (dark pass). The result-screens bundle loads only on this page and ships unlayered
+   Tailwind v3 utilities and preflight (literal grays, *{border-color:#e5e7eb}), which beat the layered
+   v4 utilities: re-point the ones the thank-you templates use. The overlay keeps its own rules below. */
+body.woocommerce-order-received :is([class~="border"], [class~="border-t"], [class~="border-b"], [class~="border-2"]):not(.lty-rs-overlay *) {
+  border-color: var(--color-gray-200);
+}
+body.woocommerce-order-received [class~="border-gray-100"]:not(.lty-rs-overlay *) { border-color: var(--color-gray-100); }
+body.woocommerce-order-received [class~="border-gray-200"]:not(.lty-rs-overlay *) { border-color: var(--color-gray-200); }
+body.woocommerce-order-received [class~="border-primary"]:not(.lty-rs-overlay *) { border-color: var(--color-primary); }
+body.woocommerce-order-received [class~="border-primary/25"]:not(.lty-rs-overlay *) { border-color: color-mix(in srgb, var(--color-primary) 25%, transparent); }
+body.woocommerce-order-received [class~="border-primary/20"]:not(.lty-rs-overlay *) { border-color: color-mix(in srgb, var(--color-primary) 20%, transparent); }
+body.woocommerce-order-received [class~="border-info-bg"]:not(.lty-rs-overlay *) { border-color: var(--color-info-bg); }
+body.woocommerce-order-received [class~="text-gray-500"]:not(.lty-rs-overlay *) { color: var(--color-gray-500); }
+body.woocommerce-order-received [class~="text-gray-600"]:not(.lty-rs-overlay *) { color: var(--color-gray-600); }
+body.woocommerce-order-received [class~="text-gray-700"]:not(.lty-rs-overlay *) { color: var(--color-gray-700); }
+body.woocommerce-order-received [class~="text-gray-900"]:not(.lty-rs-overlay *) { color: var(--color-gray-900); }
+body.woocommerce-order-received [class~="bg-success"]:not([class~="h-px"], .lty-rs-overlay *) {
+  background-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+body.woocommerce-order-received [class~="bg-success"] [class~="text-white"]:not(.lty-rs-overlay *) { color: var(--color-success-text); }
+
+body .lty-rs-overlay :is([class~="text-gray-900"], [class~="text-gray-800"]) { color: var(--color-text-primary); }
+body .lty-rs-overlay :is([class~="text-gray-400"], [class~="text-[#5a5a6a]"]) { color: var(--color-text-secondary); }
+body .lty-rs-overlay .lty-rs-btn:is(.lty-rs-btn-win, .lty-rs-btn-draw, .lty-rs-btn-no-win) { color: var(--color-on-primary); }
+body .lty-rs-overlay .lty-rs-copy-code { background: var(--color-surface); color: var(--color-text-primary); }
+body .lty-rs-overlay .lty-rs-pager__btn { color: var(--color-text-secondary); }
+body .lty-rs-overlay .lty-rs-pager__dot:not(.lty-rs-pager__dot--active) { background: var(--color-gray-500); }
+/* !important only to beat the parent's !important hover colours, which are dark-on-light. */
+body .lty-rs-overlay .lty-rs-close-x:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--color-text-primary) !important;
+}
