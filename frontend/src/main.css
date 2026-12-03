@@ -1064,6 +1064,32 @@ h2.tc-banner__title {
   }
 }
 
+/* Winner card: the competition card's shell on the winners grid. */
+.tc-winner {
+  height: 100%;
+}
+
+.tc-winner .tc-winner__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.tc-winner__empty svg {
+  width: 40px;
+  height: 40px;
+}
+
+.tc-winner__quote {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-gray-200);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
 /* Free entry by post */
 .tc-postal {
   border-top: 1px solid var(--color-gray-200);
