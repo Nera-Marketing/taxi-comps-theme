@@ -1956,10 +1956,11 @@ body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-c
 }
 
 /* How It Works */
-/* The page renders through the parent's HowItWorks* components, which set these headings bold and fade the hero
-   gradient to the canvas; the page keeps the regular-weight headings and the flat gray-50 hero ground. */
-.how-it-works-page :is(#hiw-draw-heading, #hiw-postal-heading, #hiw-trans-heading) {
-  @apply font-normal;
+/* The page renders through the parent's HowItWorks* components: its headings take the homepage display weight and
+   width, and the hero keeps a flat gray-50 ground instead of fading to the canvas. */
+.how-it-works-page :is(#how-it-works h2, #hiw-draw-heading, #hiw-postal-heading, #hiw-trans-heading) {
+  font-stretch: 112%;
+  font-weight: 800;
 }
 .how-it-works-page #how-it-works > .bg-gradient-to-b {
   --tw-gradient-from: var(--color-gray-50);
@@ -2350,11 +2351,20 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
   box-shadow: none;
 }
 
+.nera-contact-page h2 {
+  font-stretch: 112%;
+  font-weight: 800;
+}
+
 /* Fluent Forms paints its fields from its own light-theme variables and a white focus fill. */
 .nera-contact-page .fluentform {
   --fluentform-primary: var(--color-primary);
   --fluentform-secondary: var(--color-text-primary);
   --fluentform-border-color: var(--color-gray-300);
+}
+/* The plugin sets a system font stack on its fields. */
+.nera-contact-page .fluentform :is(input, textarea, select) {
+  font-family: var(--font-body);
 }
 .nera-contact-page .fluentform .ff-el-form-control:focus {
   background-color: var(--color-surface);
