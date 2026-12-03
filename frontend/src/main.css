@@ -2111,3 +2111,97 @@ body .lty-rs-overlay .lty-rs-close-x:hover {
   background: rgba(255, 255, 255, 0.08) !important;
   color: var(--color-text-primary) !important;
 }
+
+/* FAQ: the parent accordion in the card language, aligned with the inner page header. */
+.tc-faq {
+  box-sizing: border-box;
+  width: min(100% - 2 * clamp(12px, 4vw, 40px), 1240px - 2 * clamp(12px, 4vw, 40px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+  font-family: var(--font-body);
+  text-align: left;
+}
+
+.tc-faq__title {
+  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.tc-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 880px;
+}
+
+.tc-faq__item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+}
+
+.tc-faq__item .faq-item__question {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--color-text-primary);
+}
+
+.tc-faq__item .faq-item__question:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.tc-faq__q {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.tc-faq__item .faq-item__icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.tc-faq__a {
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.tc-faq__more {
+  margin: 32px 0 0;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.tc-faq__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.tc-faq__more a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

@@ -1,0 +1,55 @@
+{#
+  FORKED FROM nera-competitions-standard/Components/sections/Faq/template.twig @ 1.3.71
+  DIVERGENCE FROM PARENT:
+  - The section sits on the page ground at the inner page header's width, left aligned (no bg-surface band,
+    no centred max-w-7xl box, no scroll fade-in, which left rows hidden until scrolled into view).
+  - The heading renders only when the title is not empty, so a page header can hold the page's only title.
+  - Each question is a card-style row box (.tc-faq__item); the question button keeps a visible focus ring.
+  - The answer opens with x-show alone (x-collapse is not loaded on this site).
+  - Texts and the contact URL are escaped.
+  Data contract unchanged: parent index.php get_data(), adjusted by the nera_component_data_Faq filter in inc/faq.php.
+#}
+<section class="faq-section tc-faq" id="faq">
+
+  {% if title %}
+    <h2 class="tc-faq__title">
+      {{ title|e('html') }}{% if heading_highlight %} <span style="{{ heading_accent_style|raw }}">{{ heading_highlight|e('html') }}</span>{% endif %}
+    </h2>
+  {% endif %}
+
+  <div class="tc-faq__list" x-data="{ activeAccordion: null }">
+    {% for faq in faqs %}
+      <div class="faq-item tc-faq__item">
+        <button type="button"
+          class="faq-item__question"
+          @click="activeAccordion = activeAccordion === {{ loop.index0 }} ? null : {{ loop.index0 }}"
+          aria-expanded="false"
+          :aria-expanded="activeAccordion === {{ loop.index0 }}"
+          aria-controls="faq-answer-{{ loop.index0 }}">
+          <span class="tc-faq__q">{{ faq.question|e('html') }}</span>
+          <span class="faq-item__icon transition-transform duration-300"
+            :class="{ 'rotate-180': activeAccordion === {{ loop.index0 }} }" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-item__answer" id="faq-answer-{{ loop.index0 }}"
+          x-show="activeAccordion === {{ loop.index0 }}" x-cloak>
+          <p class="tc-faq__a">{{ faq.answer|e('html') }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <p class="tc-faq__more">
+    Still have questions?
+    <a href="{{ contact_url|e('html_attr') }}">
+      Contact our support team
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+</section>
