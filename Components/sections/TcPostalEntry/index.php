@@ -25,7 +25,7 @@ function get_data(array $args = []): array
         $link = get_permalink((int) $link);
     }
     if (!is_string($link) || $link === '') {
-        $link = home_url('/terms-and-conditions/');
+        $link = taxi_comps_page_url((int) wc_terms_and_conditions_page_id(), '/terms-and-conditions/');
     }
 
     // Read raw so the address matches the product-page postal dialog, which reads the same options.

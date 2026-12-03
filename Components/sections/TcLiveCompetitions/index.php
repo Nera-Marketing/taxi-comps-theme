@@ -33,7 +33,7 @@ function get_data(array $args = []): array
     return [
         'title'     => $text('tc_draws_title', 'Live competitions'),
         'link_text' => $text('tc_draws_link_text', 'All competitions'),
-        'link_url'  => home_url('/all-competitions/'),
+        'link_url'  => taxi_comps_page_url((int) wc_get_page_id('shop'), '/all-competitions/'),
         'ids'       => $ids,
     ];
 }

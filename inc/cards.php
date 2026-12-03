@@ -84,6 +84,13 @@ function taxi_comps_card_date(int $product_id, int $now): string
     return taxi_comps_fill('{end_short}', $product_id, $now);
 }
 
+/** Permalink of a page by ID, or the slug path when the page is not set. */
+function taxi_comps_page_url(int $page_id, string $fallback_path): string
+{
+    $url = $page_id > 0 ? get_permalink($page_id) : false;
+    return $url ?: home_url($fallback_path);
+}
+
 add_filter('nera_component_data_CompetitionCard', function (array $data, array $args): array {
     if (empty($data) || empty($data['product_id'])) {
         return $data;
@@ -139,7 +146,7 @@ add_filter('nera_component_data_CompetitionCard', function (array $data, array $
         'note'     => $closed ? $fill('tc_card_closed_note')
             : ((int) taxi_comps_fill('{per_person}', $id, $now) > 0 ? $fill('tc_card_price_note') : $fill('tc_card_price_note_no_limit')),
         'button'   => $closed ? $fill('tc_card_entry_list') : $fill('tc_card_enter'),
-        'url'      => $closed ? home_url('/giveaway-entry-list/') : $data['permalink'],
+        'url'      => $closed ? taxi_comps_page_url((int) wc_get_page_id('lty_lottery_entry_list'), '/giveaway-entry-list/') : $data['permalink'],
         'image_alt' => $plain(trim((string) get_post_meta((int) get_post_thumbnail_id($id), '_wp_attachment_image_alt', true))) ?: $data['title'],
     ];
     return $data;
