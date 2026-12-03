@@ -792,8 +792,12 @@ h2.tc-banner__title {
 }
 
 /* Competition card */
-.tc-card {
+.tc-card,
+.nera-blog-home article.post {
   --tc-card-s3: #272723;
+}
+
+.tc-card {
   --ncs-product-card-bg: var(--color-surface);
   --ncs-product-card-border: var(--color-gray-200);
   --ncs-product-card-border-hover: var(--color-gray-200);
@@ -2207,9 +2211,110 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
   outline-offset: 2px;
 }
 
-/* Blog card category chip: bg-gray-900/80 assumes a light gray scale, so it turns near white behind white ink. */
-.nera-blog-home [class~="bg-gray-900/80"] {
-  background-color: color-mix(in oklab, var(--color-gray-50) 85%, transparent);
+/* Blog cards in the competition card's shell: the parent post card markup stays, the rules re-dress it. */
+.nera-blog-home article.post {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+/* The competition card has no image zoom on hover. */
+.nera-blog-home article.post .wp-post-image {
+  scale: none;
+}
+
+.nera-blog-home article.post a[href*="/category/"] {
+  top: 10px;
+  left: 10px;
+  padding: 6px 9px 5px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--tc-card-s3);
+  /* The parent forces a.text-white to white with !important. */
+  color: var(--color-text-secondary) !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Phone size of the competition card badge. */
+@media (max-width: 599px) {
+  .nera-blog-home article.post a[href*="/category/"] {
+    font-size: 10px;
+  }
+}
+
+/* The author row and the date line are block siblings; a two-column grid puts them on one line. */
+.nera-blog-home article.post > div:last-child {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 8px;
+  padding: 16px 16px 18px;
+}
+
+.nera-blog-home article.post > div:last-child > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child,
+.nera-blog-home article.post > div:last-child > p {
+  margin: 0 0 12px;
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child img {
+  display: none;
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child span,
+.nera-blog-home article.post > div:last-child > p {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child span::after {
+  content: "\2022" / "";
+  margin-left: 8px;
+}
+
+.nera-blog-home article.post h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.nera-blog-home article.post:hover h2 a {
+  color: var(--color-gray-900);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Sits at the top of the stretching row so the clamp box never grows past three lines. */
+.nera-blog-home article.post > div:last-child > div.line-clamp-3 {
+  align-self: start;
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.nera-blog-home article.post a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
 /* Fluent Forms paints its fields from its own light-theme variables and a white focus fill. */
