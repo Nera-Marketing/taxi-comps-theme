@@ -66,7 +66,7 @@
   /* Order-received result overlay (lty-result-screens) */
   --lty-rs-win-accent: var(--color-primary);
   --lty-rs-win-accent-light: var(--color-primary-dark);
-  --lty-rs-win-accent-glow: rgba(255, 184, 28, 0.3);
+  --lty-rs-win-accent-glow: color-mix(in srgb, var(--color-primary) 30%, transparent);
   --lty-rs-win-bg: var(--color-gray-100);
   --lty-rs-win-stripe: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
   --lty-rs-no-win-accent: var(--color-accent);
