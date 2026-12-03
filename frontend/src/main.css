@@ -1134,6 +1134,19 @@ h2.tc-banner__title {
   width: 100%;
 }
 
+/* Entry list card: the competition card's shell on the Giveaway Entry List grid. */
+.tc-entry__media {
+  display: block;
+}
+
+.tc-entry .tc-card__title {
+  margin-bottom: 18px;
+}
+
+.tc-entry__cta .tc-card__btn {
+  width: 100%;
+}
+
 /* Free entry by post */
 .tc-postal {
   border-top: 1px solid var(--color-gray-200);
