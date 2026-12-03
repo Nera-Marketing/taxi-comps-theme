@@ -25,14 +25,20 @@ function taxi_comps_live_ids(int $limit = 12): array
         'meta_type'      => 'DATETIME',
         'orderby'        => 'meta_value',
         'order'          => 'ASC',
-        'meta_query'     => [
-            'relation' => 'AND',
-            ['key' => '_lty_lottery_status', 'value' => 'lty_lottery_started'],
-            ['key' => '_lty_end_date_gmt', 'value' => gmdate('Y-m-d H:i:s'), 'compare' => '>', 'type' => 'DATETIME'],
-            ['key' => '_stock_status', 'value' => 'instock'],
-        ],
+        'meta_query'     => taxi_comps_live_meta_query(),
     ]);
     return array_map('intval', $ids);
+}
+
+/** Meta conditions of a live competition: started, not past its end, tickets left. */
+function taxi_comps_live_meta_query(): array
+{
+    return [
+        'relation' => 'AND',
+        ['key' => '_lty_lottery_status', 'value' => 'lty_lottery_started'],
+        ['key' => '_lty_end_date_gmt', 'value' => gmdate('Y-m-d H:i:s'), 'compare' => '>', 'type' => 'DATETIME'],
+        ['key' => '_stock_status', 'value' => 'instock'],
+    ];
 }
 
 /**

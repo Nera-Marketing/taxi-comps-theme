@@ -50,7 +50,7 @@ function auto_ids(int $count): array
         'meta_type'      => 'DATETIME',
         'orderby'        => 'meta_value',
         'order'          => 'ASC',
-        'meta_query'     => [['key' => '_lty_lottery_status', 'value' => 'lty_lottery_started']],
+        'meta_query'     => taxi_comps_live_meta_query(),
     ], $extra));
 
     $featured_tax = ['taxonomy' => 'product_visibility', 'field' => 'name', 'terms' => ['featured']];
@@ -64,10 +64,23 @@ function auto_ids(int $count): array
     return array_map('intval', $ids);
 }
 
+function is_live(int $id): bool
+{
+    return (bool) get_posts([
+        'post_type'      => 'product',
+        'post_status'    => 'publish',
+        'post__in'       => [$id],
+        'posts_per_page' => 1,
+        'fields'         => 'ids',
+        'no_found_rows'  => true,
+        'meta_query'     => taxi_comps_live_meta_query(),
+    ]);
+}
+
 function slide(int $id, string $line_default): ?array
 {
     $product = function_exists('wc_get_product') ? wc_get_product($id) : null;
-    if (!$product || get_post_status($id) !== 'publish' || get_post_meta($id, '_lty_lottery_status', true) !== 'lty_lottery_started') {
+    if (!$product || get_post_status($id) !== 'publish' || !is_live($id)) {
         return null;
     }
 
