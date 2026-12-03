@@ -1866,18 +1866,107 @@ body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-c
   color: var(--color-on-primary) !important;
 }
 
-/* The active desktop winners tab sits over a sliding indicator sibling; it paints its own amber ground so the dark ink always has one. */
-body.page-template-winners-template main [data-filter-item][class~="text-white"] {
-  background-color: var(--color-primary);
+/* Listing controls in the card language: square corners, 1px card-border outlines, no lift or shadow. */
+#advanced-filter-competitions div[class~="rounded-2xl"] {
+  border-radius: 0;
+  border-color: var(--color-gray-200);
+  box-shadow: none;
 }
 
-/* Active winners chip and desktop tab indicator: the parent glow is a hard-coded blue (the indicator's comes from an Alpine inline style). */
-body.page-template-winners-template main [data-filter-chip][class~="from-primary"] {
-  box-shadow: var(--shadow-primary);
+#advanced-filter-competitions span[class~="text-[0.6rem]"] {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+#advanced-filter-competitions :is(div[class~="min-h-[44px]"], div.group:has(> select), div:has(> ul[role="listbox"]), select) {
+  border-radius: 0;
+  transform: none;
+}
+
+/* The category trigger keeps its amber border and ring while open. */
+#advanced-filter-competitions div[class~="min-h-[44px]"]:not([class~="border-primary"]) {
+  border-color: var(--color-gray-200);
+  box-shadow: none;
+}
+
+#advanced-filter-competitions :is(div.group:has(> select), div:has(> ul[role="listbox"])) {
+  box-shadow: none;
+}
+
+/* Winners Page tabs: the active tab paints its own amber ground, so the sliding indicator (gradient plus an Alpine inline glow) is hidden; the script only measures the buttons. */
+body.page-template-winners-template main [x-ref="desktopTabs"] {
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
 }
 
 body.page-template-winners-template main [x-ref="desktopTabs"] > div.absolute {
-  box-shadow: var(--shadow-primary) !important;
+  display: none;
+}
+
+body.page-template-winners-template main :is([data-filter-item], [data-filter-chip]) {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+body.page-template-winners-template main :is([data-filter-item][class~="text-white"], [data-filter-chip][class~="from-primary"]) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+body.page-template-winners-template main :is([data-filter-item], [data-filter-chip]) > span:last-child,
+body.page-template-winners-dynamic-template main [role="tab"] > span {
+  border-radius: 0;
+}
+
+/* Winners Dynamic tabs: the parent focus ring is a box-shadow with a white offset, so focus moves to an outline. */
+body.page-template-winners-dynamic-template main [role="tab"] {
+  border-radius: 0;
+  border-color: var(--color-gray-200);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.page-template-winners-dynamic-template main [role="tab"][aria-selected="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+:is(body.page-template-winners-template main :is([data-filter-item], [data-filter-chip]), body.page-template-winners-dynamic-template main [role="tab"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Load More on the shop and both winners pages: the card's outlined button. Outranks the on-primary ink rule above. */
+:is(body.page-template-winners-template main button[class~="from-primary"]:not([data-filter-chip]), body.page-template-winners-dynamic-template main [x-show="hasMore"] > button, #advanced-filter-competitions button[class~="bg-primary"]) {
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.14s ease-out;
+}
+
+:is(body.page-template-winners-template main button[class~="from-primary"]:not([data-filter-chip]), body.page-template-winners-dynamic-template main [x-show="hasMore"] > button, #advanced-filter-competitions button[class~="bg-primary"]):hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-gray-900);
+  box-shadow: none;
+  transform: none;
+}
+
+:is(body.page-template-winners-template main button[class~="from-primary"]:not([data-filter-chip]), body.page-template-winners-dynamic-template main [x-show="hasMore"] > button, #advanced-filter-competitions button[class~="bg-primary"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 /* Closed, finished and failed badges use bg-gray-500, which the flipped gray scale turns light. */
