@@ -1393,6 +1393,184 @@ body .nera-lucky-dip-inline__btn:is(:disabled, [disabled], [aria-disabled='true'
   color: var(--color-gray-500) !important;
 }
 
+/* Product-page overlays (dark pass): Lucky Dip popups, the LTY no-ticket alert, toasts and the postal dialog */
+/* lottery-plugin.css paints the jquery-modal popups with literal whites, slate text and white colour-mixes. */
+body .jquery-modal .modal:is(.nera-lucky-dip-popup, .nera-lucky-dip-regenerate, .lty-ticket-lucky-dip-popup-wrapper, .lty-regenerate-ticket-lucky-dip-popup-wrapper) {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+}
+
+body .nera-lucky-dip-popup__header,
+body .nera-lucky-dip-regenerate__header,
+body :is(.nera-lucky-dip-regenerate--with-qa, .nera-lucky-dip-popup--with-qa) .nera-lucky-dip-regenerate__qa {
+  border-color: var(--color-gray-200);
+}
+
+body :is(.nera-lucky-dip-popup__icon-wrap, .nera-lucky-dip-regenerate__icon-wrap) {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+}
+
+body .nera-lucky-dip-popup__ticket-chip {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+}
+
+body .jquery-modal :is(.lty-lucky-dip-tickets, .lty-regenerate-lucky-dip-tickets) {
+  border-color: var(--color-gray-200);
+  background: var(--color-background-dark);
+}
+
+body .jquery-modal .nera-lucky-dip-popup .lty-lucky-dip-tickets.nera-lucky-dip-popup__tickets:not(.nera-lucky-dip-popup--with-qa *) {
+  background: transparent;
+}
+
+body .jquery-modal .modal a.close-modal {
+  background: var(--color-gray-100);
+  color: var(--color-text-secondary);
+}
+
+body .jquery-modal .modal a.close-modal:hover {
+  background: var(--color-gray-200);
+  color: var(--color-text-primary);
+}
+
+/* The parent sets these button inks with !important. */
+body .nera-lucky-dip-popup__btn--primary {
+  color: var(--color-on-primary) !important;
+}
+
+body .nera-lucky-dip-popup__btn--secondary {
+  border-color: var(--color-gray-300);
+  background: var(--color-gray-100);
+}
+
+body .nera-lucky-dip-popup__btn--secondary:hover {
+  border-color: var(--color-gray-400);
+  background: var(--color-gray-200);
+}
+
+body .nera-lucky-dip-popup__btn:is(:disabled, [disabled], [aria-disabled='true']),
+body .nera-lucky-dip-popup__btn:is(:disabled, [disabled], [aria-disabled='true']):hover {
+  border-color: var(--color-gray-300);
+  background: var(--color-gray-50);
+  color: var(--color-gray-500) !important;
+}
+
+body .nera-lucky-dip-popup__btn:is(:disabled, [disabled], [aria-disabled='true']) .material-symbols-outlined,
+body .nera-lucky-dip-regenerate__gate-note .material-symbols-outlined,
+body .nera-lucky-dip-regenerate__quantity--locked .nera-lucky-dip-regenerate__qty-label {
+  color: var(--color-gray-500);
+}
+
+body .nera-lucky-dip-regenerate__quantity--locked .nera-lucky-dip-inline__qty input:is([type='number'], [type='text']) {
+  border-color: var(--color-gray-300) !important;
+  background: var(--color-gray-50) !important;
+  color: var(--color-gray-500);
+}
+
+body .jquery-modal .nera-lucky-dip-inline__error {
+  color: var(--color-danger-text);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-invalid='yes'] [data-nera-qa-option] > div {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-invalid='yes'] [data-nera-qa-option] span {
+  color: var(--color-danger-text);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-frozen='yes'] [data-nera-qa-option] > div {
+  border-color: var(--color-gray-200);
+  background: var(--color-gray-50);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-frozen='yes'] [data-nera-qa-option] span {
+  color: var(--color-gray-500);
+}
+
+body .nera-lucky-dip-regenerate__qa-message {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+/* LTY no-ticket alert: jquery.alertable.css is white, the parent skin keeps a light rule and white ink on amber. */
+body .alertable.nera-lottery-alert {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+}
+
+body .alertable.nera-lottery-alert .alertable-message {
+  color: var(--color-text-primary);
+}
+
+body .alertable.nera-lottery-alert .alertable-message::before {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+}
+
+body .alertable.nera-lottery-alert .alertable-ok {
+  color: var(--color-on-primary);
+}
+
+/* Toasts: the markup's dark: variants hit the flipped gray scale for OS dark-mode visitors, so pin the default look. */
+body .nera-toast-layer > div {
+  border-color: var(--color-gray-200);
+  background-color: var(--color-surface);
+}
+
+body .nera-toast-layer [x-html] {
+  color: var(--color-gray-800);
+}
+
+body .nera-toast-layer > div button {
+  color: var(--color-gray-400);
+}
+
+body .nera-toast-layer > div button:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-900);
+}
+
+/* Postal entry dialog: white ink on the amber card fails contrast, so it takes the dark card surface. */
+body [data-post-modal] > div.relative {
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+body [data-post-modal] > div.relative [class~='text-white/80'] {
+  color: var(--color-text-secondary);
+}
+
+body [data-post-modal] > div.relative [class~='border-white/20'] {
+  border-color: var(--color-gray-200);
+}
+
+body [data-post-modal] > div.relative button {
+  color: var(--color-text-secondary);
+}
+
+body [data-post-modal] > div.relative button:hover {
+  color: var(--color-text-primary);
+}
+
+body [data-post-modal] > div.relative :is(button, a):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+body [data-post-modal] > div.relative a {
+  color: var(--color-primary);
+}
+
+body [data-post-modal] > div.relative a:hover {
+  color: var(--color-primary-dark);
+}
+
 /* Cart and checkout (dark pass) */
 /* Primary fills in the basket, checkout and the guest login it hands off to carry text-white; the amber needs the dark on-primary ink. */
 body.woocommerce-cart main :is(.btn-checkout, .bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]),
