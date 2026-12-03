@@ -1,7 +1,18 @@
 {#
+  FORKED FROM nera-competitions-standard/Components/cards/CompetitionCard/template.twig @ 1.3.71
+
   CompetitionCard (child view): image, badge and close date, title, card line, progress, price and button.
   Data: the parent's get_data() plus `tc` from the nera_component_data_CompetitionCard filter (inc/cards.php).
-  The root keeps the parent's data-* attributes, x-show and extra attributes: the listing filter and sort read them.
+
+  DIVERGENCE FROM PARENT:
+  - Markup is the design's card: image (or an empty image block), highlight flag, state badge and close
+    date, title, card line, progress bar and sold counter, price with its note, and one button.
+  - Badge, date, line, counts, price, note, button label and URL come from `tc`, not the parent's fields.
+  - Not rendered: the category chips and "+N" tooltip, the Alpine countdown, the category accent colour, the listing card layout and image ratio options, the full and compact button variants. The button is a link, or the
+    AJAX add-to-cart button for buy_tickets in ajax mode.
+  - Kept: the root's data-* attributes, x-show, x-transition and extra attributes, which the listing
+    filter and sort read.
+  Diff against the parent view on each parent release.
 #}
 {% if product_id %}
 {% set tc = tc|default({}) %}

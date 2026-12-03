@@ -2,7 +2,7 @@
 /**
  * Site footer.
  *
- * FORKED FROM nera-competitions-standard/template-parts/footer.php @ v1.3.71
+ * FORKED FROM nera-competitions-standard/template-parts/footer.php @ 1.3.71
  *
  * The parent footer is four widget areas plus a copyright strip and the file has no hooks, so the
  * design's layout (logo and company line, link list, responsible-play line) needs this fork.

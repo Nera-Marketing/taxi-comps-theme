@@ -2,7 +2,7 @@
 /**
  * Site header.
  *
- * FORKED FROM nera-competitions-standard/template-parts/header.php @ v1.3.71
+ * FORKED FROM nera-competitions-standard/template-parts/header.php @ 1.3.71
  *
  * The bar's layout cannot be reached from CSS: the parent prints the Customizer logo capped at
  * 112px wide, switches to the phone layout at its lg breakpoint, has no text Basket button and
