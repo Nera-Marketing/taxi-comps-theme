@@ -65,7 +65,7 @@ function taxi_comps_format_price($price): string
 }
 
 /**
- * Lowest price among published, started competitions.
+ * Lowest price among published, live competitions (see taxi_comps_live_meta_query()).
  */
 function taxi_comps_min_price(): string
 {
@@ -74,11 +74,12 @@ function taxi_comps_min_price(): string
         return $cache;
     }
     global $wpdb;
-    $min = $wpdb->get_var(
-        "SELECT MIN(CAST(pm.meta_value AS DECIMAL(10,2))) FROM {$wpdb->postmeta} pm
-         JOIN {$wpdb->postmeta} s ON s.post_id = pm.post_id AND s.meta_key = '_lty_lottery_status' AND s.meta_value = 'lty_lottery_started'
-         JOIN {$wpdb->posts} p ON p.ID = pm.post_id AND p.post_status = 'publish'
-         WHERE pm.meta_key = '_price' AND pm.meta_value <> ''"
+    $live = (new WP_Meta_Query(taxi_comps_live_meta_query()))->get_sql('post', 'p', 'ID');
+    $min  = $wpdb->get_var(
+        "SELECT MIN(CAST(pm.meta_value AS DECIMAL(10,2))) FROM {$wpdb->posts} p
+         JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_price' AND pm.meta_value <> ''
+         {$live['join']}
+         WHERE p.post_status = 'publish' {$live['where']}"
     );
     $cache = $min === null ? '' : taxi_comps_format_price($min);
     return $cache;
