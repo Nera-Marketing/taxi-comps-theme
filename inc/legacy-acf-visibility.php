@@ -19,7 +19,7 @@ function taxi_comps_hide_legacy_acf_groups(): void {
     if (!is_array($rows) || empty($rows)) {
         return;
     }
-    foreach (['group_contact_page', 'group_nera_listing_trust', 'group_entry_list_listing_page'] as $key) {
+    foreach (['group_contact_page', 'group_nera_listing_trust', 'group_entry_list_listing_page', 'group_winners_page', 'group_winners_dynamic_settings', 'group_closed_prizes_page'] as $key) {
         remove_meta_box('acf-' . $key, 'page', 'normal');
     }
 }
