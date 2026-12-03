@@ -1854,6 +1854,113 @@ body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-c
   --tw-gradient-to: var(--color-gray-50);
 }
 
+/* The postal steps are the div.group cells of the postal section grid. */
+.how-it-works-page :is(.how-it-works-card, [aria-labelledby="hiw-postal-heading"] .grid > div.group) {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+/* The minifier drops a plain translate: none next to transform, so the hover lift is cancelled through its variables. */
+.how-it-works-page :is(.how-it-works-card, [aria-labelledby="hiw-postal-heading"] .grid > div.group) {
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+}
+/* The parent's scroll reveal leaves an inline transform on revealed cards, which only !important beats. */
+.how-it-works-page :is(.how-it-works-card, [aria-labelledby="hiw-postal-heading"] .grid > div.group:hover) {
+  transform: none !important;
+}
+.how-it-works-page .how-it-works-card::before,
+.how-it-works-page .how-it-works-card > div.pointer-events-none.absolute,
+.how-it-works-page [aria-labelledby="hiw-postal-heading"] .grid > div.group > div.absolute.pointer-events-none {
+  display: none;
+}
+
+/* Number badges: the hero badge is the corner div of each step, the postal badge the w-10 circle. */
+.how-it-works-page :is(.how-it-works-step > div.relative > div.absolute.top-0.right-0, [aria-labelledby="hiw-postal-heading"] div.w-10.h-10) {
+  border: 0;
+  border-radius: 3px;
+  rotate: none;
+  background-image: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  box-shadow: none;
+}
+/* The parent's .font-heading is !important, so the postal badge's mono face needs it too. */
+.how-it-works-page [aria-labelledby="hiw-postal-heading"] div.w-10.h-10[class~="font-heading"] {
+  font-family: 'Martian Mono', ui-monospace, monospace !important;
+}
+
+/* The hero tile's absolute w-20 h-20 sibling is the hover ring overlay; a ground on it would cover the icon. */
+.how-it-works-page :is(.how-it-works-card div.w-20.h-20:not(.absolute), [aria-labelledby="hiw-postal-heading"] div.w-14.h-14) {
+  border-radius: 3px;
+  background-image: none;
+  background-color: var(--color-gray-100);
+}
+.how-it-works-page .how-it-works-card div.w-20.h-20.absolute {
+  border-radius: 3px;
+}
+.how-it-works-page .how-it-works-card div.w-20.h-20 > div {
+  color: var(--color-primary);
+}
+
+.how-it-works-page .how-it-works-path-bg {
+  stroke: var(--color-gray-200);
+}
+.how-it-works-page .how-it-works-path-animated {
+  stroke: var(--color-primary);
+}
+.how-it-works-page .flow-dot {
+  fill: var(--color-primary);
+  color: var(--color-primary);
+}
+.how-it-works-page .how-it-works-step > div[class~="lg:hidden"] div[class~="w-0.5"] {
+  background-image: none;
+  background-color: var(--color-gray-200);
+  border-radius: 0;
+}
+
+.how-it-works-page .how-it-works-particles .particle,
+.how-it-works-page [aria-labelledby="hiw-draw-heading"] div[class~="blur-3xl"] {
+  display: none;
+}
+
+/* text-white reads --color-white, so re-pointing it gives the CTA the dark on-primary ink. */
+.how-it-works-page #how-it-works a[class~="from-primary"] {
+  --color-white: var(--color-on-primary);
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 3px;
+  background-image: none;
+  background-color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: background-color 0.14s ease-out;
+}
+/* The parent bundle repeats hover:-translate-y-1 unlayered with !important, so only !important cancels the CTA lift. */
+.how-it-works-page #how-it-works a[class~="from-primary"]:hover {
+  background-color: var(--color-primary-dark);
+  translate: none !important;
+  box-shadow: none;
+}
+.how-it-works-page #how-it-works a[class~="from-primary"]:active {
+  background-color: #e6a30f;
+}
+.how-it-works-page #how-it-works a[class~="from-primary"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .how-it-works-page #how-it-works a[class~="from-primary"] {
+    transition: none;
+  }
+}
+
 /* Listing and results pages (dark pass) */
 /* Parent listing and winners templates put text-white on primary fills and on the active filter tab; the amber needs the dark on-primary ink. */
 :is(body.post-type-archive-product main, body.tax-product_cat main, body.page-template-winners-template main, body.page-template-winners-dynamic-template main, main.nera-closed-prizes-page, main.nera-entry-list-listing) :is(.bg-primary, .bg-accent, [class~="from-primary"], [data-filter-item])[class~="text-white"],
@@ -2015,24 +2122,14 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
 /* Content pages (dark pass): About Us, How It Works, Contact, Blog and the text pages */
 /* White ink on the amber, accent and warning fills fails contrast; text-white reads --color-white, so these fills re-point it to the dark on-primary ink. */
 .nera-about-us-page section[class~="from-primary"],
-.nera-about-us-page a.bg-primary[class~="text-white"],
-.how-it-works-page :is([class~="from-primary"], [class~="from-accent"], [class~="from-warning"])[class~="text-white"] {
+.nera-about-us-page a.bg-primary[class~="text-white"] {
   --color-white: var(--color-on-primary);
 }
 
 /* With dark ink the link's currentColor focus ring vanishes on the dark page, so it takes the amber ring. */
-.nera-about-us-page a.bg-primary[class~="text-white"]:focus-visible,
-.how-it-works-page a[class~="from-primary"][class~="text-white"]:focus-visible {
+.nera-about-us-page a.bg-primary[class~="text-white"]:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-}
-
-/* The success step badge is the literal light green; the dark success triplet keeps the meaning. */
-.how-it-works-page [class~="from-success"][class~="text-white"] {
-  background-image: none;
-  background-color: var(--color-success-bg);
-  border: 1px solid var(--color-success-border);
-  color: var(--color-success-text);
 }
 
 /* Blog card category chip: bg-gray-900/80 assumes a light gray scale, so it turns near white behind white ink. */
