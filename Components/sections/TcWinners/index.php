@@ -34,7 +34,11 @@ function get_data(array $args = []): array
         $won_no_ticket = $text('tc_bay_won_no_ticket', 'Drawn {end_day}.');
         foreach ($entries as $i => $entry) {
             // Filled here, from the win time: the per-competition {end_day} would read a past draw as "Tonight".
-            $line = strtr($entry['ticket'] !== '' ? $won : $won_no_ticket, [
+            $template = $entry['ticket'] !== '' ? $won : $won_no_ticket;
+            if (!$entry['ts']) {
+                $template = taxi_comps_drop_sentence($template, 'end_day');
+            }
+            $line = strtr($template, [
                 '{ticket}'  => $entry['ticket'],
                 '{end_day}' => $entry['ts'] ? wp_date('l j F', $entry['ts']) : '',
             ]);
