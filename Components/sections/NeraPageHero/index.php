@@ -1,0 +1,27 @@
+<?php
+namespace Nera\Components\NeraPageHero;
+
+if (!defined('ABSPATH')) exit;
+
+/**
+ * Inner-page gradient banner: optional eyebrow pill, title, description.
+ *
+ * @param array $args
+ * @return array{
+ *   variant: string,       // 'default' | 'compact'
+ *   eyebrow_label: string, // '' hides the pill
+ *   eyebrow_icon: string,  // Material Symbols name inside the pill
+ *   title: string,         // default the page title
+ *   description: string,   // '' hides the paragraph
+ * }
+ */
+function get_data(array $args = []): array
+{
+    return [
+        'variant'       => taxi_comps_row_field($args, 'variant') === 'compact' ? 'compact' : 'default',
+        'eyebrow_label' => (string) taxi_comps_row_field($args, 'eyebrow_label', ''),
+        'eyebrow_icon'  => (string) taxi_comps_row_field($args, 'eyebrow_icon', ''),
+        'title'         => (string) taxi_comps_row_field($args, 'title', get_the_title()),
+        'description'   => (string) taxi_comps_row_field($args, 'description', ''),
+    ];
+}

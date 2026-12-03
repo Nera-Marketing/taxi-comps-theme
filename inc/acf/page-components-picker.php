@@ -12,7 +12,7 @@ add_filter('acf/load_field/name=page_components', function ($field) {
     if (!is_admin() || empty($field['layouts']) || !is_array($field['layouts'])) {
         return $field;
     }
-    $hidden = ['AboutUsPage'];
+    $hidden = ['AboutUsPage', 'Contact'];
     $field['layouts'] = array_filter(
         $field['layouts'],
         static fn($layout) => !in_array($layout['name'] ?? '', $hidden, true)
