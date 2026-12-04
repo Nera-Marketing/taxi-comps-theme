@@ -2676,7 +2676,7 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
   scale: none;
 }
 
-.nera-blog-home article.post a[href*="/category/"] {
+.nera-blog-home article.post :is(a, span)[class~="bg-gray-900/80"] {
   top: 10px;
   left: 10px;
   padding: 6px 9px 5px;
@@ -2695,7 +2695,7 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
 
 /* Phone size of the competition card badge. */
 @media (max-width: 599px) {
-  .nera-blog-home article.post a[href*="/category/"] {
+  .nera-blog-home article.post :is(a, span)[class~="bg-gray-900/80"] {
     font-size: 10px;
   }
 }
@@ -2887,6 +2887,11 @@ body .tc-about .tc-about__link:hover {
 .tc-legal__card h2:not(:first-child):not(hr + h2) {
   padding-top: 32px;
   border-top: 1px solid var(--color-gray-200);
+}
+
+/* Gutenberg separators draw in currentColor, which is the light body text; the legal card sets its own. */
+body.page-template-text-page-template main#primary hr.wp-block-separator:not(.tc-legal__card hr) {
+  border-color: var(--color-gray-300);
 }
 
 /* Outranks the block library's separator width, thickness and opacity rules. */
