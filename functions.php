@@ -34,11 +34,17 @@ add_action('wp_enqueue_scripts', function () {
     }
 });
 
+// The listing's selected filter tags take the brand colour; unmapped slugs fall back to the parent's blue.
+function taxi_comps_filter_tag_colors(): array {
+    $slugs = get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'fields' => 'slugs']);
+    return is_array($slugs) ? array_fill_keys($slugs, 'var(--color-primary)') : [];
+}
+
 function taxi_comps_category_colors(): array {
     return [];
 }
 add_filter('nera_competition_card_category_colors', 'taxi_comps_category_colors');
-add_filter('nera_advanced_filter_category_colors', 'taxi_comps_category_colors');
+add_filter('nera_advanced_filter_category_colors', 'taxi_comps_filter_tag_colors');
 add_filter('nera_competition_card_fallback_accent', fn() => '#000000');
 
 function taxi_comps_get_parent_vite_css_handle(): ?string {

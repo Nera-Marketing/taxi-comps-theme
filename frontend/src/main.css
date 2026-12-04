@@ -2511,6 +2511,11 @@ body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-c
   box-shadow: none;
 }
 
+/* Selected filter tags sit on the brand fill, so they take the on-primary ink instead of white. */
+#advanced-filter-competitions :is(span, button).rounded-full[style*="background"] {
+  color: var(--color-on-primary);
+}
+
 #advanced-filter-competitions span[class~="text-[0.6rem]"] {
   font-family: 'Martian Mono', ui-monospace, monospace;
   font-size: 11px;
