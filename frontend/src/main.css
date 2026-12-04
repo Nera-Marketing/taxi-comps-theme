@@ -762,16 +762,35 @@ h2.tc-banner__title {
 }
 
 /* Content width of the inner pages: the Live competitions box (1240px, same side padding), shared by the page
-   header and the content wrappers of Contact, About Us and the parent's How It Works sections. */
+   header and the content wrappers of Contact, About Us, the parent's How It Works sections and the listing pages
+   (shop filter bar and grid, winners, closed prizes, entry list). */
 .tc-pagehead,
 .tc-wrap,
 .how-it-works-page section > .max-w-7xl,
-body.single-product main#primary {
+body.single-product main#primary,
+#advanced-filter-competitions > .max-w-\[1400px\],
+:is(.nera-winners-page, .nera-winners-dynamic-page, .nera-closed-prizes-page, .nera-entry-list-listing) section:not(.tc-pagehead) > :is(.max-w-7xl, .max-w-\[1200px\]) {
   box-sizing: border-box;
   width: min(100% - 2 * clamp(12px, 4vw, 40px), 1240px - 2 * clamp(12px, 4vw, 40px));
   max-width: none;
   margin-inline: auto;
   padding-inline: 0;
+}
+
+/* The parent's listing sections pad their sides; the wrapper above must land on the header edges. */
+:is(.nera-winners-page, .nera-winners-dynamic-page, .nera-closed-prizes-page, .nera-entry-list-listing) section:has(> :is(.max-w-7xl, .max-w-\[1200px\])) {
+  padding-inline: 0;
+}
+
+/* Why Choose Us cards in the competition card shell */
+.tc-why__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+}
+
+.tc-why__icon {
+  border-radius: 4px;
 }
 
 /* Inner page header */

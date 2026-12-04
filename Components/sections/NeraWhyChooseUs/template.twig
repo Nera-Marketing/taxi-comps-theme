@@ -1,5 +1,5 @@
 <section class="py-16 md:py-20 bg-surface">
-  <div class="max-w-7xl mx-auto px-4 lg:px-0">
+  <div class="tc-wrap">
 
     {% if title or subtitle %}
     <div class="text-center mb-12">
@@ -19,10 +19,10 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {% for item in items %}
         <div
-          class="text-center p-8 bg-background-light rounded-2xl border border-gray-100 hover:border-primary/20 hover:shadow-lg transition-all duration-300"
+          class="tc-why__card text-center p-8"
           data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
 
-          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary/10 text-primary rounded-2xl mb-5">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary/10 text-primary mb-5 tc-why__icon">
             {{ item.icon|raw }}
           </div>
 
