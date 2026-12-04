@@ -8,7 +8,7 @@
  *   no scroll reveal. The label is a div so the login tab script's `hero.querySelector('p')` finds the intro.
  * - On the lost-password endpoint (form, link sent, reset form) the title is WooCommerce's endpoint title and
  *   the login intro is left out. Elsewhere a blank title falls back to the page title so an h1 always shows;
- *   the parent tab script still hides that fallback after switching Register then Login.
+ *   the parent tab script still hides that fallback on any Login or Register tab click.
  * - Every other call renders the parent file unchanged.
  *
  * @package Taxi_Comps
