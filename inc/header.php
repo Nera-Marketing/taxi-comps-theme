@@ -33,6 +33,10 @@ add_action('customize_register', function ($wp_customize) {
 function taxi_comps_logo(string $setting, string $file, int $width, int $height, int $attachment = 0): array
 {
     foreach ([$attachment, (int) get_theme_mod($setting)] as $id) {
+        // WordPress has no size for an SVG: keep the design size until the file loads.
+        if ($id && get_post_mime_type($id) === 'image/svg+xml' && ($url = wp_get_attachment_url($id))) {
+            return ['src' => $url, 'width' => $width, 'height' => $height];
+        }
         $image = $id ? wp_get_attachment_image_src($id, 'full') : false;
         if ($image) {
             return ['src' => $image[0], 'width' => (int) $image[1], 'height' => (int) $image[2]];
