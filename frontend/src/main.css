@@ -2890,7 +2890,7 @@ body .tc-about .tc-about__link:hover {
 }
 
 /* Gutenberg separators draw in currentColor, which is the light body text; the legal card sets its own. */
-body.page-template-text-page-template main#primary hr.wp-block-separator:not(.tc-legal__card hr) {
+body.page-template-text-page-template main#primary hr.wp-block-separator:not(.has-text-color, .has-background, .tc-legal__card hr) {
   border-color: var(--color-gray-300);
 }
 
