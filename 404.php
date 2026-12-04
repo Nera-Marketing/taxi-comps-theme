@@ -26,7 +26,8 @@ get_header();
 <main id="primary" class="site-main tc-404">
     <section class="tc-pagehead tc-404__head">
 
-        <img class="tc-404__logo" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/taxi-comps-logo-straight-no-domain.svg'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+        <?php $logo = taxi_comps_logo('taxi_comps_header_logo', 'taxi-comps-logo-straight-no-domain.svg', 118, 76); ?>
+        <img class="tc-404__logo" src="<?php echo esc_url($logo['src']); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
 
         <h1 class="tc-pagehead__title tc-fd tc-silver">
             <?php esc_html_e('Page Not Found', 'nera-competitions'); ?>

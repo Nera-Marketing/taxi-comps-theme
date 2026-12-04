@@ -61,8 +61,9 @@ if (!empty($locations['primary-menu'])) {
 <header class="tc-header" id="site-header">
   <div class="tc-header__bar">
     <a href="<?php echo esc_url($site_url); ?>" class="tc-header__brand">
-      <img class="tc-logo tc-lamp" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/taxi-comps-logo-straight-no-domain.svg'); ?>"
-        alt="<?php echo esc_attr($site_name); ?>" width="118" height="76">
+      <?php $logo = taxi_comps_logo('taxi_comps_header_logo', 'taxi-comps-logo-straight-no-domain.svg', 118, 76); ?>
+      <img class="tc-logo tc-lamp" src="<?php echo esc_url($logo['src']); ?>"
+        alt="<?php echo esc_attr($site_name); ?>" width="<?php echo (int) $logo['width']; ?>" height="<?php echo (int) $logo['height']; ?>">
     </a>
 
     <?php if ($nav_items): ?>

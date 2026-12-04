@@ -91,7 +91,7 @@ The `Nera*` layouts read their row fields through the row-field helper in `inc/c
 
 Each fork starts with a `FORKED FROM nera-competitions-standard/<path> @ <version>` docblock and a `DIVERGENCE FROM PARENT` list. Diff each one against the parent file on every parent release.
 
-- `template-parts/header.php`: the design's header bar (logo file, plain menu links, Basket button that always shows the count, phone layout at 860px and below); none of it is reachable from CSS.
+- `template-parts/header.php`: the design's header bar (theme logo file unless one is chosen in the Customizer, plain menu links, Basket button that always shows the count, phone layout at 860px and below); none of it is reachable from CSS.
 - `template-parts/footer.php`: the design's footer instead of the parent's four widget areas; the parent file has no hooks.
 - `page-templates/contact-template.php`: owns the page's `<main>` when the Contact page has rows.
 - `page-templates/entry-list-listing-template.php`: reads the rows from the entry-list page, because the template serves a product archive.

@@ -98,8 +98,9 @@
   display: block;
   height: 76px;
   object-fit: contain;
+  object-position: left center;
   width: auto;
-  max-width: none;
+  max-width: min(240px, 40vw); /* a wide uploaded logo must not push the header buttons */
 }
 
 .tc-lamp {
@@ -253,7 +254,9 @@
   display: block;
   height: 120px;
   width: auto;
-  max-width: none;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
   margin: 0 0 20px -8px;
 }
 
