@@ -13,7 +13,7 @@
  * - The winner type is a .tc-badge in the card's top row beside the draw date (.tc-badge--live for main
  *   winners, .tc-badge--instant for instant winners, picked from the row type), not a pill over the image.
  * - Competition title as .tc-card__title (still the product link), prize as .tc-card__line, draw date in
- *   the mono face without the "Draw:" label; ticket and winner as mono label/value lines.
+ *   the mono face after the parent's "Draw:" label; ticket and winner as mono label/value lines.
  * - The participants button keeps its link, label and entry-list event, styled as the card's outlined button.
  * Diff against the parent file on each parent release.
  *
@@ -80,7 +80,7 @@ if ($show_participants && $product_id > 0) {
         <span class="tc-badge <?php echo esc_attr($badge_class); ?>"><?php echo esc_html($badge); ?></span>
       <?php endif; ?>
       <?php if ($draw !== '') : ?>
-        <span class="tc-fm tc-card__date"><?php echo esc_html($draw); ?></span>
+        <span class="tc-fm tc-card__date"><?php esc_html_e('Draw', 'nera-competitions'); ?>: <?php echo esc_html($draw); ?></span>
       <?php endif; ?>
     </div>
 
@@ -113,7 +113,7 @@ if ($show_participants && $product_id > 0) {
           href="<?php echo esc_url($entry_list_url); ?>"
           role="button"
           class="tc-alt tc-card__btn"
-          @click.prevent='$dispatch("nera-open-entry-list", { id: <?php echo (int) $product_id; ?>, title: <?php echo wp_json_encode($title); ?> })'
+          @click.prevent="<?php echo esc_attr('$dispatch("nera-open-entry-list", { id: ' . (int) $product_id . ', title: ' . wp_json_encode($title) . ' })'); ?>"
         ><?php echo esc_html($cta_label); ?></a>
       </div>
     <?php endif; ?>
