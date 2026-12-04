@@ -41,6 +41,10 @@ function taxi_comps_card_state(int $product_id): string
         return 'live';
     }
     $status = (string) get_post_meta($product_id, '_lty_lottery_status', true);
+    // A draft has no lottery status until it is first published; it reads as open.
+    if ($status === '' && get_post_status($product_id) === 'draft') {
+        $status = 'lty_lottery_started';
+    }
     if ($status === 'lty_lottery_failed') {
         return 'unmet';
     }

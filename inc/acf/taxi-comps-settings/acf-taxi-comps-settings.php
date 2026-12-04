@@ -233,4 +233,22 @@ add_action('acf/init', function () {
         'location'   => $location,
         'menu_order' => 2,
     ]);
+
+    acf_add_local_field_group([
+        'key'        => 'group_taxi_comps_testing',
+        'title'      => __('Testing', 'taxi-comps'),
+        'fields'     => [
+            [
+                'key'           => 'field_tc_show_drafts',
+                'label'         => __('Show draft competitions on the homepage', 'taxi-comps'),
+                'name'          => 'tc_show_drafts',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => __('For testing only. Must be off on the live site.', 'taxi-comps'),
+            ],
+        ],
+        'location'   => $location,
+        'menu_order' => 3,
+    ]);
 });

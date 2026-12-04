@@ -24,10 +24,11 @@ function get_data(array $args = []): array
     $count = max(1, min(12, (int) $field('tc_draws_count', 4)));
     $show_closed = (bool) $field('tc_draws_show_last_closed', true);
 
+    $drafts = function_exists('taxi_comps_show_drafts') && taxi_comps_show_drafts();
     $closed = $show_closed && function_exists('taxi_comps_last_closed_id') ? taxi_comps_last_closed_id() : 0;
-    $ids = function_exists('taxi_comps_live_ids') ? taxi_comps_live_ids($closed ? $count - 1 : $count) : [];
+    $ids = function_exists('taxi_comps_live_ids') ? taxi_comps_live_ids($closed ? $count - 1 : $count, $drafts) : [];
     // Asked on its own: with one card and the closed one on, no live card is requested above.
-    $is_empty = empty($ids) && (!function_exists('taxi_comps_live_ids') || empty(taxi_comps_live_ids(1)));
+    $is_empty = empty($ids) && (!function_exists('taxi_comps_live_ids') || empty(taxi_comps_live_ids(1, $drafts)));
     if ($closed) {
         $ids[] = $closed;
     }

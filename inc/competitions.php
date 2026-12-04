@@ -5,19 +5,31 @@
 
 if (!defined('ABSPATH')) exit;
 
+/** Whether the homepage lists draft competitions beside published ones (a testing switch in Taxi Comps Settings). */
+function taxi_comps_show_drafts(): bool
+{
+    return (bool) taxi_comps_setting('tc_show_drafts', 0);
+}
+
+/** Post statuses a live competition list reads. */
+function taxi_comps_live_statuses(bool $with_drafts = false): array
+{
+    return $with_drafts ? ['publish', 'draft'] : ['publish'];
+}
+
 /**
  * Live competitions: started, not past their end and with tickets left, soonest to close first.
  *
  * @return list<int>
  */
-function taxi_comps_live_ids(int $limit = 12): array
+function taxi_comps_live_ids(int $limit = 12, bool $with_drafts = false): array
 {
     if ($limit < 1) {
         return [];
     }
     $ids = get_posts([
         'post_type'      => 'product',
-        'post_status'    => 'publish',
+        'post_status'    => taxi_comps_live_statuses($with_drafts),
         'posts_per_page' => $limit,
         'fields'         => 'ids',
         'no_found_rows'  => true,
@@ -25,17 +37,22 @@ function taxi_comps_live_ids(int $limit = 12): array
         'meta_type'      => 'DATETIME',
         'orderby'        => 'meta_value',
         'order'          => 'ASC',
-        'meta_query'     => taxi_comps_live_meta_query(),
+        'meta_query'     => taxi_comps_live_meta_query($with_drafts),
     ]);
     return array_map('intval', $ids);
 }
 
 /** Meta conditions of a live competition: started, not past its end, tickets left. */
-function taxi_comps_live_meta_query(): array
+function taxi_comps_live_meta_query(bool $with_drafts = false): array
 {
+    $started = ['key' => '_lty_lottery_status', 'value' => 'lty_lottery_started'];
+    if ($with_drafts) {
+        // The lottery plugin writes the status only when a competition is published.
+        $started = ['relation' => 'OR', $started, ['key' => '_lty_lottery_status', 'compare' => 'NOT EXISTS']];
+    }
     return [
         'relation' => 'AND',
-        ['key' => '_lty_lottery_status', 'value' => 'lty_lottery_started'],
+        $started,
         ['key' => '_lty_end_date_gmt', 'value' => gmdate('Y-m-d H:i:s'), 'compare' => '>', 'type' => 'DATETIME'],
         ['key' => '_stock_status', 'value' => 'instock'],
     ];

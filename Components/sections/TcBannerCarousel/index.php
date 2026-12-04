@@ -13,13 +13,14 @@ function get_data(array $args = []): array
 {
     $field = fn(string $key, $default) => nera_component_field($args, $key, $key, $default);
 
+    $drafts = taxi_comps_show_drafts();
     $picked = $field('tc_banner_products', []);
     $ids = is_array($picked) && $picked
         ? array_map(fn($p) => (int) (is_object($p) ? $p->ID : $p), $picked)
-        : auto_ids(max(1, (int) $field('tc_banner_count', 3)));
+        : auto_ids(max(1, (int) $field('tc_banner_count', 3)), $drafts);
 
     $line_default = (string) $field('tc_banner_line_default', '{max} tickets | {price} each | {cash_alternative} cash alternative');
-    $slides = array_values(array_filter(array_map(fn($id) => slide($id, $line_default), $ids)));
+    $slides = array_values(array_filter(array_map(fn($id) => slide($id, $line_default, $drafts), $ids)));
 
     return [
         'slides'      => $slides,
@@ -38,11 +39,11 @@ function get_data(array $args = []): array
 }
 
 /** Live competitions: featured first, then the rest, each closing soonest first. */
-function auto_ids(int $count): array
+function auto_ids(int $count, bool $with_drafts = false): array
 {
     $query = fn(array $extra) => get_posts(array_merge([
         'post_type'      => 'product',
-        'post_status'    => 'publish',
+        'post_status'    => taxi_comps_live_statuses($with_drafts),
         'posts_per_page' => $count,
         'fields'         => 'ids',
         'no_found_rows'  => true,
@@ -50,7 +51,7 @@ function auto_ids(int $count): array
         'meta_type'      => 'DATETIME',
         'orderby'        => 'meta_value',
         'order'          => 'ASC',
-        'meta_query'     => taxi_comps_live_meta_query(),
+        'meta_query'     => taxi_comps_live_meta_query($with_drafts),
     ], $extra));
 
     $featured_tax = ['taxonomy' => 'product_visibility', 'field' => 'name', 'terms' => ['featured']];
@@ -64,23 +65,24 @@ function auto_ids(int $count): array
     return array_map('intval', $ids);
 }
 
-function is_live(int $id): bool
+function is_live(int $id, bool $with_drafts = false): bool
 {
     return (bool) get_posts([
         'post_type'      => 'product',
-        'post_status'    => 'publish',
+        'post_status'    => taxi_comps_live_statuses($with_drafts),
         'post__in'       => [$id],
         'posts_per_page' => 1,
         'fields'         => 'ids',
         'no_found_rows'  => true,
-        'meta_query'     => taxi_comps_live_meta_query(),
+        'meta_query'     => taxi_comps_live_meta_query($with_drafts),
     ]);
 }
 
-function slide(int $id, string $line_default): ?array
+function slide(int $id, string $line_default, bool $with_drafts = false): ?array
 {
     $product = function_exists('wc_get_product') ? wc_get_product($id) : null;
-    if (!$product || get_post_status($id) !== 'publish' || !is_live($id)) {
+    $statuses = taxi_comps_live_statuses($with_drafts);
+    if (!$product || !in_array(get_post_status($id), $statuses, true) || !is_live($id, $with_drafts)) {
         return null;
     }
 
