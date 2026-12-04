@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 add_action('customize_register', function ($wp_customize) {
     $controls = [
         'taxi_comps_header_logo' => [__('Header logo', 'taxi-comps'), __('Header and not-found page. Leave empty for the theme logo.', 'taxi-comps')],
-        'taxi_comps_footer_logo' => [__('Footer logo', 'taxi-comps'), __('Footer. Leave empty for the theme logo.', 'taxi-comps')],
+        'taxi_comps_footer_logo' => [__('Footer logo', 'taxi-comps'), __('Footer. Theme Settings → Taxi Comps → Footer logo wins when set. Leave empty for the theme logo.', 'taxi-comps')],
     ];
     foreach ($controls as $id => [$label, $description]) {
         $wp_customize->add_setting($id, ['default' => 0, 'sanitize_callback' => 'absint']);
@@ -25,15 +25,18 @@ add_action('customize_register', function ($wp_customize) {
 });
 
 /**
- * The image chosen for a logo setting, else the theme file at its design size.
+ * The first image found: the given attachment, then the one chosen for the Customizer setting, else the
+ * theme file at its design size.
  *
  * @return array{src: string, width: int, height: int}
  */
-function taxi_comps_logo(string $setting, string $file, int $width, int $height): array
+function taxi_comps_logo(string $setting, string $file, int $width, int $height, int $attachment = 0): array
 {
-    $image = wp_get_attachment_image_src((int) get_theme_mod($setting), 'full');
-    if ($image) {
-        return ['src' => $image[0], 'width' => (int) $image[1], 'height' => (int) $image[2]];
+    foreach ([$attachment, (int) get_theme_mod($setting)] as $id) {
+        $image = $id ? wp_get_attachment_image_src($id, 'full') : false;
+        if ($image) {
+            return ['src' => $image[0], 'width' => (int) $image[1], 'height' => (int) $image[2]];
+        }
     }
     return ['src' => get_stylesheet_directory_uri() . '/assets/images/' . $file, 'width' => $width, 'height' => $height];
 }

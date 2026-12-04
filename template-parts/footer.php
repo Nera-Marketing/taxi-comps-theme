@@ -48,7 +48,7 @@ $bottom_right = function_exists('get_field') ? get_field('footer_bottom_right', 
     <div class="tc-footer__inner">
 
       <div class="tc-footer__brand">
-        <?php $logo = taxi_comps_logo('taxi_comps_footer_logo', 'taxi-comps-logo.svg', 202, 120); ?>
+        <?php $logo = taxi_comps_logo('taxi_comps_footer_logo', 'taxi-comps-logo.svg', 202, 120, (int) taxi_comps_setting('tc_footer_logo', 0)); ?>
         <img class="tc-footer__logo" src="<?php echo esc_url($logo['src']); ?>"
           alt="<?php echo esc_attr($site_name); ?>" width="<?php echo (int) $logo['width']; ?>" height="<?php echo (int) $logo['height']; ?>">
         <?php if ($brand_text !== ''): ?>

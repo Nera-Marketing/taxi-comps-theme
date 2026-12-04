@@ -76,6 +76,24 @@ add_action('acf/init', function () {
     ]);
 
     acf_add_local_field_group([
+        'key'      => 'group_taxi_comps_footer_logo',
+        'title'    => __('Footer', 'taxi-comps'),
+        'fields'   => [
+            [
+                'key'           => 'field_tc_footer_logo',
+                'label'         => __('Footer logo', 'taxi-comps'),
+                'name'          => 'tc_footer_logo',
+                'type'          => 'image',
+                'return_format' => 'id',
+                'preview_size'  => 'medium',
+                'instructions'  => __('Leave empty to use the Customizer footer logo, or the theme logo when that is empty too.', 'taxi-comps'),
+            ],
+        ],
+        'location' => $location,
+        'menu_order' => 0,
+    ]);
+
+    acf_add_local_field_group([
         'key'      => 'group_taxi_comps_company',
         'title'    => __('Company', 'taxi-comps'),
         'fields'   => [
