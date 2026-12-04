@@ -1,0 +1,6 @@
+<div class="tc-legal">
+  {% if note %}<p class="tc-legal__locknote">{{ note|e('html') }}</p>{% endif %}
+  <div class="tc-legal__card">
+    {{ content|raw }}
+  </div>
+</div>

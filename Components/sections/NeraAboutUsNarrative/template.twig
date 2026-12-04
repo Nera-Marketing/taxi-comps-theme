@@ -1,0 +1,23 @@
+{#
+  NeraAboutUsNarrative — view data (index.php get_data())
+  narrative_label        string, screen-reader label
+  narrative              string, wp_kses_post HTML, may be empty
+  narrative_placeholder  string, shown while narrative is empty
+#}
+  <section class="py-16 lg:py-24 border-y border-gray-200 bg-surface" aria-labelledby="about-us-narrative">
+    <div class="tc-wrap">
+      <div id="about-us-narrative" class="sr-only">{{ narrative_label|e }}</div>
+      <div data-aos="fade-up">
+        {% if narrative %}
+          <div
+            class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-text-primary prose-p:text-text-secondary prose-a:text-primary prose-strong:text-text-primary">
+            {{ narrative|raw }}
+          </div>
+        {% else %}
+          <p class="text-center italic text-text-secondary/70">
+            {{ narrative_placeholder|e }}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </section>

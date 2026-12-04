@@ -62,4 +62,22 @@
   --nera-bg: var(--color-background-light);
   --nera-surface: var(--color-surface);
   --nera-border: var(--color-gray-200);
+
+  /* Order-received result overlay (lty-result-screens) */
+  --lty-rs-win-accent: var(--color-primary);
+  --lty-rs-win-accent-light: var(--color-primary-dark);
+  --lty-rs-win-accent-glow: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  --lty-rs-win-bg: var(--color-gray-100);
+  --lty-rs-win-stripe: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  --lty-rs-no-win-accent: var(--color-accent);
+  --lty-rs-no-win-bg: var(--color-surface);
+  --lty-rs-draw-accent: var(--color-primary);
+  --lty-rs-draw-bg: var(--color-surface);
+  --lty-rs-stw-accent: var(--color-primary);
+  --lty-rs-stw-bg: var(--color-surface);
 }
+
+/* The html margin-top bump sits above the document, so moving the bar with a transform causes no reflow. */
+#wpadminbar { transition: transform .25s ease; }
+#wpadminbar.nera-adminbar--hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { #wpadminbar { transition: none; } }

@@ -1,0 +1,66 @@
+{#
+  FORKED FROM nera-competitions-standard/Components/cards/CompetitionCard/template.twig @ 1.3.71
+
+  CompetitionCard (child view): image, badge and close date, title, card line, progress, price and button.
+  Data: the parent's get_data() plus `tc` from the nera_component_data_CompetitionCard filter (inc/cards.php).
+
+  DIVERGENCE FROM PARENT:
+  - Markup is the design's card: image (or an empty image block), highlight flag, state badge and close
+    date, title, card line, progress bar and sold counter, price with its note, and one button.
+  - Badge, date, line, counts, price, note, button label and URL come from `tc`, not the parent's fields.
+  - Not rendered: the category chips and "+N" tooltip, the Alpine countdown, the category accent colour, the listing card layout and image ratio options, the full and compact button variants. The button is a link, or the
+    AJAX add-to-cart button for buy_tickets in ajax mode.
+  - Kept: the root's data-* attributes, x-show, x-transition and extra attributes, which the listing
+    filter and sort read.
+  Diff against the parent view on each parent release.
+#}
+{% if product_id %}
+{% set tc = tc|default({}) %}
+<article class="tc-card ncs-product-card{% if tc.closed %} tc-card--closed{% endif %}"
+  data-price="{{ data_attrs.price|e('html_attr') }}"
+  data-end-date="{{ data_attrs.end_date|e('html_attr') }}"
+  data-posted-date="{{ data_attrs.posted_date|e('html_attr') }}"
+  data-popularity="{{ data_attrs.popularity|e('html_attr') }}"
+  data-menu-order="{{ data_attrs.menu_order|e('html_attr') }}"
+  data-featured="{{ data_attrs.featured|e('html_attr') }}"
+  data-categories="{{ data_attrs.categories|e('html_attr') }}"
+  {% if extra_attributes %}{{ extra_attributes|raw }}{% endif %}
+  {% if x_show %}x-show="{{ x_show }}"{% endif %}
+  x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-90"
+  x-transition:enter-end="opacity-100 scale-100">
+  {% if image_url %}
+    <img class="tc-card__img" src="{{ image_url|e('html_attr') }}" alt="{{ tc.image_alt|e('html_attr') }}" loading="lazy">
+  {% else %}
+    <div class="tc-card__img tc-card__img--empty" aria-hidden="true"></div>
+  {% endif %}
+  {% if highlight_badge %}<span class="tc-card__flag">{{ highlight_badge|e }}</span>{% endif %}
+  <div class="tc-card__body">
+    <div class="tc-card__top">
+      {% if tc.badge %}<span class="tc-badge tc-badge--{{ tc.state|e('html_attr') }}">{{ tc.badge|e }}</span>{% endif %}
+      {% if tc.date %}<span class="tc-fm tc-card__date">{{ tc.date|e }}</span>{% endif %}
+    </div>
+    <h3 class="tc-card__title"><a href="{{ permalink|e('html_attr') }}">{{ title|e }}</a></h3>
+    {% if tc.line %}<p class="tc-card__line">{{ tc.line|e }}</p>{% endif %}
+    {% if show_bar or show_counter %}
+    <div class="tc-card__prog">
+      {% if show_bar %}
+      <div class="tc-card__track" role="img" aria-label="{{ (show_counter ? tc.label : tc.label_pct)|e('html_attr') }}"><div class="tc-card__fill" style="width: {{ tc.pct }}%"></div></div>
+      {% endif %}
+      {% if show_counter %}
+      <div class="tc-fm tc-card__pct"><span>{{ tc.sold }} of {{ tc.max }}</span><span>{{ tc.pct }}%</span></div>
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="tc-card__buy">
+      <div class="tc-card__price"><span class="tc-fm tc-card__amount">{{ tc.price|e }}</span>{% if tc.note %}<span class="tc-card__note">{{ tc.note|e }}</span>{% endif %}</div>
+      {% if tc.closed %}
+        <a class="tc-alt tc-card__btn" href="{{ tc.url|e('html_attr') }}">{{ tc.button|e }}</a>
+      {% elseif button_variant == 'buy_tickets' and button_mode == 'ajax' %}
+        <button type="button" class="tc-go tc-card__btn add-to-cart-btn" data-product-id="{{ product_id }}" data-quantity="1">{{ tc.button|e }}</button>
+      {% else %}
+        <a class="tc-go tc-card__btn" href="{{ tc.url|e('html_attr') }}">{{ tc.button|e }}</a>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endif %}

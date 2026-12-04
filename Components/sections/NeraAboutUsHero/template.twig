@@ -1,0 +1,19 @@
+{#
+  NeraAboutUsHero — view data (index.php get_data())
+  hero_eyebrow, title, hero_tagline   string
+  hero_image_url, hero_image_alt      string, empty url renders no image
+#}
+<section class="tc-pagehead{{ hero_image_url ? ' tc-pagehead--media' }}" aria-labelledby="about-us-hero-heading">
+  {% if hero_image_url %}<div class="tc-pagehead__body">{% endif %}
+  {% if hero_eyebrow %}
+    <p class="tc-pagehead__label tc-fm">{{ hero_eyebrow|e }}</p>
+  {% endif %}
+  <h1 id="about-us-hero-heading" class="tc-pagehead__title tc-fd tc-silver">{{ title|e }}</h1>
+  {% if hero_tagline %}
+    <p class="tc-pagehead__intro">{{ hero_tagline|e }}</p>
+  {% endif %}
+  {% if hero_image_url %}
+    </div>
+    <img class="tc-pagehead__media" src="{{ hero_image_url|e }}" alt="{{ hero_image_alt|e }}" loading="eager" decoding="async" />
+  {% endif %}
+</section>

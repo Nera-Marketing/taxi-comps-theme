@@ -1,0 +1,21 @@
+{#
+  TcLiveCompetitions: heading, link to all competitions and the card grid.
+  Cards are direct children of the grid.
+#}
+<section class="tc-draws">
+  <div class="tc-draws__head">
+    {% if title %}<h2 class="tc-fd tc-silver">{{ title|e }}</h2>{% endif %}
+    {% if link_text %}<a href="{{ link_url|e('html_attr') }}">{{ link_text|e }}</a>{% endif %}
+  </div>
+  {% if is_empty and (empty_title or empty_text) %}
+  <div class="tc-draws__empty">
+    {% if empty_title %}<h3 class="tc-fd">{{ empty_title|e }}</h3>{% endif %}
+    {% if empty_text %}<p>{{ empty_text|e }}</p>{% endif %}
+  </div>
+  {% endif %}
+  {% if ids|length %}
+  <div class="tc-draws__grid">
+    {% for id in ids %}{{ renderComponent('CompetitionCard', {product_id: id}) }}{% endfor %}
+  </div>
+  {% endif %}
+</section>

@@ -3,3 +3,3340 @@
 @source "../../**/*.php";
 @source "../../../nera-competitions-standard/**/*.php";
 @source "../assets/**/*.js";
+@source "../../Components/**/*.twig";
+
+.tc-fd {
+  font-family: var(--font-heading);
+  font-stretch: 112%;
+  font-weight: 800;
+}
+
+.tc-fm {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-fr {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gradient held in a custom property so the minifier keeps the explicit 0% and 100% stops. */
+.tc-silver {
+  --tc-silver: linear-gradient(180deg, #ffffff 0%, #e6e8eb 46%, #aeb3b9 100%);
+  background: var(--tc-silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tc-go {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  transition: background-color 0.14s ease-out;
+}
+
+.tc-go:hover {
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+}
+
+.tc-go:active {
+  background: #e6a30f;
+}
+
+.tc-alt {
+  border: 1px solid var(--color-gray-500);
+  color: var(--color-text-primary);
+  transition: border-color 0.14s ease-out;
+}
+
+.tc-alt:hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-gray-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-go,
+  .tc-alt {
+    transition: none;
+  }
+}
+
+/* Site header */
+.tc-header {
+  position: static;
+  border-bottom: 1px solid var(--color-gray-200);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.tc-header__bar {
+  height: 88px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tc-header__brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Outranks WooCommerce's `.woocommerce img` height/object-fit on shop, product, cart and account pages. */
+.tc-header .tc-logo {
+  display: block;
+  height: 76px;
+  object-fit: contain;
+  object-position: left center;
+  width: auto;
+  max-width: min(240px, 40vw); /* a wide uploaded logo must not push the header buttons */
+}
+
+.tc-lamp {
+  animation: tc-lampon 0.9s linear 1 both;
+}
+
+@keyframes tc-lampon {
+  0%,
+  38% {
+    opacity: 0.22;
+  }
+  44% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  58%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.tc-nav {
+  display: flex;
+  gap: 30px;
+  font-size: 16px;
+}
+
+.tc-navl {
+  text-decoration: none;
+  color: var(--color-gray-700);
+}
+
+.tc-navl:hover {
+  color: var(--color-gray-900);
+}
+
+.tc-header__actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Kept out of the flex flow so the bar lays out as the design does without it. */
+.tc-account {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+}
+
+.tc-basket {
+  height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.tc-basket-count {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.tc-menu-btn {
+  display: none;
+  height: 44px;
+  width: 44px;
+  padding: 0;
+  background: transparent;
+  border-radius: 3px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tc-header a:focus-visible,
+.tc-header button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .tc-nav {
+    display: none;
+  }
+  .tc-menu-btn {
+    display: inline-flex;
+  }
+  .tc-header__bar {
+    height: 76px;
+  }
+  .tc-header .tc-logo {
+    height: 64px;
+  }
+}
+
+@media (min-width: 861px) {
+  .tc-mobile-menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-lamp {
+    animation: none;
+  }
+}
+
+/* Site footer */
+.tc-footer {
+  --ncs-footer-bg: var(--color-background-light);
+  --ncs-footer-text: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tc-footer__main {
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.tc-footer__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px clamp(16px, 4vw, 40px) 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 72px;
+}
+
+.tc-footer__brand {
+  flex: 1.3 1 320px;
+  min-width: 0;
+}
+
+/* Outranks WooCommerce's `.woocommerce img` height/object-fit on shop, product, cart and account pages. */
+.tc-footer .tc-footer__logo {
+  display: block;
+  height: 120px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  margin: 0 0 20px -8px;
+}
+
+.tc-footer__company {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--color-text-secondary);
+}
+
+.tc-footer__nav {
+  flex: 1 1 380px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 4px 24px;
+  align-content: start;
+}
+
+/* The menu's links are the grid's cells, like the email after them. */
+.tc-footer__menu,
+.tc-footer__menu li {
+  display: contents;
+}
+
+.tc-footer__nav a,
+.tc-footer__email {
+  padding: 8px 0;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tc-footer__legal {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-gray-200);
+  color: var(--color-text-secondary);
+}
+
+.tc-footer__legal a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tc-footer a:hover {
+  color: var(--color-primary-dark);
+}
+
+.tc-footer__bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Phones: the copyright wraps short of the fixed back-to-top button. */
+@media (max-width: 860px) {
+  .tc-footer__bar {
+    padding-right: 88px;
+  }
+}
+
+.tc-footer__bar a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Banner carousel */
+.tc-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-background-dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.tc-banner *,
+.tc-banner *::before,
+.tc-banner *::after {
+  box-sizing: border-box;
+}
+
+.tc-banner__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.tc-banner__track::-webkit-scrollbar {
+  display: none;
+}
+
+.tc-banner__slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  height: min(520px, calc(100svh - 172px));
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tc-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* Scrim held in a custom property so the minifier keeps every stop. */
+.tc-banner__slide::after {
+  --tc-banner-scrim: linear-gradient(0deg, rgba(12, 12, 11, 0.96) 0%, rgba(12, 12, 11, 0.8) 34%, rgba(12, 12, 11, 0.15) 64%, rgba(12, 12, 11, 0) 80%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tc-banner-scrim);
+}
+
+.tc-banner__in {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  padding: 0 20px 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tc-banner__clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tc-banner__clock-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+:root {
+  --tc-cd-ground: rgba(12, 12, 11, 0.88);
+  --tc-cd-line: rgba(242, 241, 236, 0.2);
+}
+
+.tc-cd {
+  display: flex;
+  gap: 6px;
+}
+
+.tc-cd__u {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+  padding: 6px 6px 5px;
+  background: var(--tc-cd-ground);
+  border: 1px solid var(--tc-cd-line);
+  border-radius: 4px;
+}
+
+.tc-cd__u b {
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.tc-cd__u small {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.tc-banner__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 3.6vw + 0.6rem, 3.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--color-text-primary);
+}
+
+.tc-banner__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Later slides show the silver gradient through a transparent heading; the first slide's h1 keeps solid text. */
+h2.tc-banner__title {
+  color: transparent;
+}
+
+.tc-banner__line {
+  margin: 0 0 18px;
+  font-size: clamp(15px, 0.6vw + 13px, 20px);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.tc-banner__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  width: min(100%, 340px);
+  border-radius: 3px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.tc-banner__post {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tc-banner__post:hover {
+  color: var(--color-primary-dark);
+}
+
+.tc-banner__arrow {
+  position: absolute;
+  top: 26%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(12, 12, 11, 0.5);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tc-banner__arrow:hover {
+  background: rgba(12, 12, 11, 0.8);
+}
+
+.tc-banner__prev {
+  left: 10px;
+}
+
+.tc-banner__next {
+  right: 10px;
+}
+
+.tc-banner__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.tc-banner__dot {
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.tc-banner__dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(242, 241, 236, 0.4);
+  transition: width 0.2s ease-out;
+}
+
+.tc-banner__dot[aria-current="true"]::before {
+  width: 22px;
+  background: var(--color-primary);
+}
+
+.tc-banner a:focus-visible,
+.tc-banner button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (min-width: 860px) {
+  .tc-banner__slide {
+    height: clamp(480px, 38vw, 580px);
+  }
+
+  .tc-banner__in {
+    padding-bottom: 58px;
+  }
+
+  .tc-banner__arrow {
+    top: 40%;
+    width: 52px;
+    height: 52px;
+  }
+
+  .tc-banner__prev {
+    left: 24px;
+  }
+
+  .tc-banner__next {
+    right: 24px;
+  }
+
+  .tc-banner__slide::after {
+    --tc-banner-scrim: linear-gradient(0deg, rgba(12, 12, 11, 0.95) 0%, rgba(12, 12, 11, 0.8) 38%, rgba(12, 12, 11, 0.3) 62%, rgba(12, 12, 11, 0) 80%);
+  }
+
+  .tc-cd__u {
+    min-width: 68px;
+    padding: 8px 8px 6px;
+  }
+
+  .tc-cd__u b {
+    font-size: 30px;
+  }
+
+  .tc-cd__u small {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-banner__track {
+    scroll-behavior: auto;
+  }
+
+  .tc-banner__dot::before {
+    transition: none;
+  }
+}
+
+/* Trust bar */
+.tc-trust {
+  background: var(--color-surface);
+  border-bottom: 3px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.tc-trust ul {
+  box-sizing: border-box;
+  list-style: none;
+  margin: 0 auto;
+  max-width: 1240px;
+  padding: 12px clamp(10px, 4vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px 12px;
+}
+
+.tc-trust li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.tc-trust svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.tc-trust strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+  /* Gradient held in a custom property so the minifier keeps the explicit 0% and 100% stops. */
+  --tc-silver: linear-gradient(180deg, #ffffff 0%, #e6e8eb 46%, #aeb3b9 100%);
+  background: var(--tc-silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tc-trust small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 599px) {
+  .tc-trust.n4 ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 600px) {
+  .tc-trust ul {
+    padding: 20px 40px;
+  }
+
+  .tc-trust li {
+    flex-direction: row;
+    justify-content: center;
+    text-align: left;
+    gap: 12px;
+  }
+
+  .tc-trust svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tc-trust strong {
+    font-size: 20px;
+  }
+
+  .tc-trust small {
+    font-size: 14px;
+  }
+}
+
+/* Live competitions */
+.tc-draws {
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(12px, 4vw, 40px) clamp(48px, 8vw, 88px);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tc-draws__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: clamp(16px, 3vw, 32px);
+}
+
+.tc-draws__head h2 {
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tc-draws__head a {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tc-draws__head a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.tc-draws__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 20px;
+}
+
+.tc-draws__empty {
+  box-sizing: border-box;
+  padding: clamp(28px, 5vw, 48px) 20px;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+}
+
+.tc-draws__empty h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.tc-draws__empty p {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+}
+
+.tc-draws__empty + .tc-draws__grid {
+  margin-top: 20px;
+}
+
+@media (max-width: 599px) {
+  .tc-draws__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Content width of the inner pages: the Live competitions box (1240px, same side padding), shared by the page
+   header and the content wrappers of Contact, About Us, the parent's How It Works sections and the listing pages
+   (shop filter bar and grid, winners, closed prizes, entry list). */
+.tc-pagehead,
+.tc-wrap,
+.how-it-works-page section > .max-w-7xl,
+body.single-product main#primary,
+#advanced-filter-competitions > .max-w-\[1400px\],
+:is(.nera-winners-page, .nera-winners-dynamic-page, .nera-closed-prizes-page, .nera-entry-list-listing) section:not(.tc-pagehead) > :is(.max-w-7xl, .max-w-\[1200px\]) {
+  box-sizing: border-box;
+  width: min(100% - 2 * clamp(12px, 4vw, 40px), 1240px - 2 * clamp(12px, 4vw, 40px));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* The parent's listing sections pad their sides; the wrapper above must land on the header edges. */
+:is(.nera-winners-page, .nera-winners-dynamic-page, .nera-closed-prizes-page, .nera-entry-list-listing) section:has(> :is(.max-w-7xl, .max-w-\[1200px\])) {
+  padding-inline: 0;
+}
+
+/* Why Choose Us cards in the competition card shell */
+.tc-why__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+}
+
+.tc-why__icon {
+  border-radius: 4px;
+}
+
+/* Inner page header */
+.tc-pagehead {
+  margin-block: 0;
+  padding-block: 48px 24px;
+  border-bottom: 1px solid var(--color-gray-200);
+  font-family: var(--font-body);
+  text-align: left;
+}
+
+.tc-pagehead__label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.tc-pagehead .tc-pagehead__title {
+  display: block;
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tc-pagehead__intro {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Header with an image (About Us): image under the text, beside it from lg. */
+.tc-pagehead--media {
+  display: grid;
+  gap: 20px;
+}
+
+.tc-pagehead__media {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+}
+
+@media (min-width: 1024px) {
+  .tc-pagehead--media {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+/* Competition card */
+.tc-card,
+.nera-blog-home article.post,
+body.single-product main#primary {
+  --tc-card-s3: #272723;
+}
+
+.tc-card {
+  --ncs-product-card-bg: var(--color-surface);
+  --ncs-product-card-border: var(--color-gray-200);
+  --ncs-product-card-border-hover: var(--color-gray-200);
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+/* Outranks WooCommerce's `.woocommerce img` rules on shop and product pages. */
+.tc-card .tc-card__img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tc-card__img--empty {
+  background: var(--color-gray-100);
+}
+
+.tc-card__flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 9px 5px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tc-card__body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.tc-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  margin-bottom: 12px;
+}
+
+.tc-badge {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  border-radius: 8px 8px 2px 2px;
+  white-space: nowrap;
+}
+
+.tc-badge--live {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 6px 9px 5px;
+}
+
+.tc-badge--closing {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  padding: 5px 8px 4px;
+}
+
+.tc-badge--instant {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: 5px 8px 4px;
+}
+
+.tc-badge--sold_out,
+.tc-badge--drawn {
+  background: var(--tc-card-s3);
+  color: var(--color-text-secondary);
+  padding: 6px 9px 5px;
+}
+
+.tc-badge--unmet {
+  border: 1px solid var(--color-gray-500);
+  color: var(--color-text-secondary);
+  padding: 5px 8px 4px;
+}
+
+.tc-card__date {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card .tc-card__title {
+  margin: 0 0 2px;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.tc-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tc-card:hover .tc-card__title a {
+  color: var(--color-gray-900);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tc-card__line {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card__prog {
+  margin-top: auto;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tc-card__track {
+  height: 4px;
+  background: var(--tc-card-s3);
+}
+
+.tc-card__fill {
+  height: 4px;
+  background: var(--color-primary);
+}
+
+.tc-card__pct {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card__buy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tc-card__price {
+  display: flex;
+  flex-direction: column;
+}
+
+.tc-card__amount {
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.tc-card__note {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.tc-card__btn {
+  height: 44px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tc-card a:focus-visible,
+.tc-card button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.tc-card--closed .tc-card__img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.tc-card--closed .tc-card__title,
+.tc-card--closed .tc-card__amount {
+  color: var(--color-text-secondary);
+}
+
+/* Motion on open competition cards and the trust bar's live draw dot; none under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .tc-card:not(.tc-card--closed, .tc-winner) .tc-card__fill {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tc-card:not(.tc-card--closed, .tc-winner) .tc-card__fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.55) 50%, rgb(255 255 255 / 0) 100%);
+    transform: translateX(-100%);
+    pointer-events: none;
+    animation: tc-sweep 3s ease-in-out infinite;
+  }
+
+  .tc-card:not(.tc-card--closed, .tc-winner) :is(.tc-badge--live, .tc-badge--closing, .tc-badge--instant) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  /* Behind the text (z-index -1 inside the isolated badge), above the badge's own background. */
+  .tc-card:not(.tc-card--closed, .tc-winner) :is(.tc-badge--live, .tc-badge--closing, .tc-badge--instant)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgb(255 255 255 / 0) 20%, rgb(255 255 255 / 0.22) 50%, rgb(255 255 255 / 0) 80%);
+    transform: translateX(-100%);
+    pointer-events: none;
+    animation: tc-shimmer 4.5s ease-in-out infinite;
+  }
+
+  /* Outlined badges show accent text on the dark card: a fainter band keeps that text at 4.5:1 or more. */
+  .tc-card:not(.tc-card--closed, .tc-winner) :is(.tc-badge--closing, .tc-badge--instant)::after {
+    background: linear-gradient(100deg, rgb(255 255 255 / 0) 20%, rgb(255 255 255 / 0.07) 50%, rgb(255 255 255 / 0) 80%);
+  }
+
+  .tc-trust__dot {
+    animation: tc-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes tc-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  70%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tc-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  65%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.tc-card--closed .tc-card__fill {
+  background: var(--color-gray-500);
+}
+
+/* Compact two-up phone card. */
+@media (max-width: 599px) {
+  .tc-draws__grid .tc-card__body {
+    padding: 10px 10px 12px;
+  }
+
+  .tc-draws__grid .tc-card__top {
+    margin-bottom: 8px;
+  }
+
+  .tc-draws__grid .tc-badge,
+  .tc-draws__grid .tc-card__date,
+  .tc-draws__grid .tc-card__pct {
+    font-size: 10px;
+  }
+
+  .tc-draws__grid .tc-card .tc-card__title {
+    font-size: 15px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .tc-draws__grid .tc-card__line {
+    display: none;
+  }
+
+  .tc-draws__grid .tc-card__prog {
+    margin-bottom: 10px;
+  }
+
+  .tc-draws__grid .tc-card__buy {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .tc-draws__grid .tc-card__amount {
+    font-size: 20px;
+  }
+
+  .tc-draws__grid .tc-card__note {
+    font-size: 11px;
+  }
+
+  .tc-draws__grid .tc-card__btn {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+}
+
+/* Winner card: the competition card's shell on the winners grid. */
+.tc-winner {
+  height: 100%;
+}
+
+.tc-winner .tc-winner__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.tc-winner__empty svg {
+  width: 40px;
+  height: 40px;
+}
+
+.tc-winner__quote {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-gray-200);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+/* Automatic winners card: product link around the image, ticket and winner lines, participants button. */
+.tc-winner__media {
+  display: block;
+}
+
+.tc-winner__meta {
+  margin: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tc-winner__meta > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tc-winner__meta dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.tc-winner__meta dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+.tc-winner__cta {
+  margin-top: 16px;
+}
+
+.tc-winner__cta .tc-card__btn {
+  width: 100%;
+}
+
+/* Entry list card: the competition card's shell on the Giveaway Entry List grid. */
+.tc-entry__media {
+  display: block;
+}
+
+.tc-entry .tc-card__title {
+  margin-bottom: 18px;
+}
+
+.tc-entry__cta .tc-card__btn {
+  width: 100%;
+}
+
+/* Free entry by post */
+.tc-postal {
+  border-top: 1px solid var(--color-gray-200);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.tc-postal__in {
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 88px) clamp(16px, 4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 72px;
+}
+
+.tc-postal__lead {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.tc-postal__side {
+  flex: 1.4 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tc-postal h2 {
+  display: inline-block;
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tc-postal__lead p {
+  margin: 0 0 24px;
+  max-width: 40ch;
+  color: var(--color-text-secondary);
+}
+
+.tc-postal__btn {
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tc-postal__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.tc-postal h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tc-postal__address p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+.tc-postal__point p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Winners */
+.tc-winners {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-gray-200);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.tc-winners__in {
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 88px) clamp(16px, 4vw, 40px) 96px;
+}
+
+.tc-winners h2 {
+  display: inline-block;
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tc-winners__intro {
+  margin: 0 0 36px;
+  max-width: 56ch;
+  color: var(--color-text-secondary);
+}
+
+/* At most three per row, and fewer than three bays keep their column width. */
+.tc-winners__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(max(260px, (100% - 32px) / 3), 100%), 1fr));
+  gap: 16px;
+}
+
+.tc-winners__bay {
+  border: 2px dashed var(--color-gray-500);
+  border-radius: 2px;
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tc-winners__bay--won {
+  border: 2px solid var(--color-primary);
+}
+
+.tc-winners__num {
+  margin-bottom: 14px;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--color-gray-500);
+}
+
+.tc-winners__bay--won .tc-winners__num {
+  color: var(--color-primary);
+}
+
+.tc-winners__name,
+.tc-winners__prize {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tc-winners__bay--won .tc-winners__prize {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.tc-winners__line {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
+
+
+/* Single product page frame: the panels take the competition card's shell, the title the site heading type and
+   the tabs the listing controls. */
+body.single-product main#primary div.product > :is(nav, section:has(.related-competitions), div[class~="rounded-2xl"]),
+body.single-product main#primary div.product > section :is(.order-1[class~="bg-surface"], .order-3[class~="bg-surface"], [class~="shadow-xl"][class~="bg-surface"]) {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  box-shadow: none;
+}
+
+/* From lg the parent joins the gallery and tabs into one panel; they stand as two cards here. */
+@media (min-width: 1024px) {
+  body.single-product main#primary div.product > section .order-1[class~="bg-surface"] {
+    padding-bottom: 24px;
+  }
+
+  body.single-product main#primary div.product > section .order-3[class~="bg-surface"] {
+    margin-top: 20px;
+    padding-top: 24px;
+  }
+}
+
+/* The details_first layout splits the purchase panel into a header and a body segment that meet as one card, and
+   below lg puts the gallery between them. The parent's unified-mobile segment rules carry !important, so these do too. */
+body.single-product main#primary [data-ncs-unified-mobile] .ncs-unified-mobile-seg--header {
+  border: 1px solid var(--color-gray-200) !important;
+  border-bottom-width: 0 !important;
+  border-radius: 6px 6px 0 0 !important;
+  box-shadow: none !important;
+}
+
+body.single-product main#primary [data-ncs-unified-mobile] .ncs-unified-mobile-seg--body {
+  border: 1px solid var(--color-gray-200) !important;
+  border-top-width: 0 !important;
+  border-radius: 0 0 6px 6px !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 1023px) {
+  body.single-product main#primary [data-ncs-unified-mobile] .ncs-unified-mobile-seg--gallery {
+    border-right: 1px solid var(--color-gray-200) !important;
+    border-left: 1px solid var(--color-gray-200) !important;
+    border-radius: 0 !important;
+  }
+}
+
+body.single-product main#primary div.product :is(h1, .related-competitions h2) {
+  font-family: var(--font-heading);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+body.single-product main#primary [data-product-tabs] > div:first-child {
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 0;
+}
+
+body.single-product main#primary [data-product-tabs] .tab-btn {
+  margin-bottom: 0;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+body.single-product main#primary [data-product-tabs] .tab-btn[class~="border-primary"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+body.single-product main#primary [data-product-tabs] .tab-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Single product page (dark pass) */
+/* Parent templates put text-white on primary fills; the amber needs the dark on-primary ink. */
+body.single-product main#primary .bg-primary[class~="text-white"],
+body.single-product main#primary .bg-primary [class~="text-white"],
+body.single-product main#primary .lty-participate-now-button {
+  color: var(--color-on-primary);
+}
+
+/* Purchase panel controls in the card language: banner countdown units, the card meter, mono prices, square controls. */
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.competition-countdown, [class~="grid-cols-4"]) > .text-center > :is(.bg-primary, [class~="bg-primary/40"]) {
+  padding: 8px 6px 7px;
+  background: var(--tc-cd-ground);
+  border: 1px solid var(--tc-cd-line);
+  border-radius: 4px;
+}
+
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.competition-countdown, [class~="grid-cols-4"]) > .text-center > :is(.bg-primary, [class~="bg-primary/40"]) > span {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.competition-countdown, [class~="grid-cols-4"]) > .text-center > span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Closed and no-date countdowns (no live timer) read muted: digits and labels. */
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] [class~="grid-cols-4"]:not(.competition-countdown) > .text-center > span,
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] [class~="grid-cols-4"]:not(.competition-countdown) > .text-center > div > span {
+  color: var(--color-text-secondary);
+}
+
+/* The live countdown digits carry an !important utility, so this sits in the same layer with higher specificity. */
+@layer utilities {
+  body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] .competition-countdown .bg-primary > span {
+    color: var(--color-primary) !important;
+  }
+}
+
+body.single-product main#primary .ncs-progress__track {
+  height: 4px;
+  border-radius: 0;
+  background: var(--tc-card-s3);
+  box-shadow: none;
+}
+
+body.single-product main#primary .ncs-progress__fill {
+  border-radius: 0;
+  background: var(--color-primary);
+}
+
+body.single-product main#primary .ncs-progress__fill::after {
+  content: none;
+  animation: none;
+}
+
+body.single-product main#primary .ncs-ticket-price span:has(> [data-ticket-price-unit]),
+body.single-product main#primary [data-ticket-price-total] {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+body.single-product main#primary .ncs-ticket-price span:has(> [data-ticket-price-unit]) {
+  border-radius: 3px;
+}
+
+body.single-product main#primary :is(div:has(> [data-quantity-minus]), button[data-quantity-add], .nera-ticket-trigger, .nera-ticket-picker__count-badge, .lty-participate-now-button, div:has(> h1) > span[class~="rounded-full"]) {
+  border-radius: 3px;
+}
+
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.skill-challenge-wrapper, [class~="bg-background-light"][class~="rounded-xl"]) {
+  border-radius: 6px;
+}
+
+body.single-product main#primary .skill-challenge-wrapper [class~="rounded-xl"] {
+  border-radius: 3px;
+}
+
+body.single-product main#primary :is(button[data-quantity-add], .lty-participate-now-button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* The quantity group clips its overflow, so its controls draw the ring inside their own box. */
+body.single-product main#primary :is([data-quantity-minus], [data-quantity-plus], input.qty):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+body.single-product main#primary .lty-participate-now-button,
+body.single-product main#primary .lty-participate-now-button:hover {
+  box-shadow: none;
+}
+
+/* While the add-to-basket request runs the parent dims the button to half; the spinner on full amber already says it is busy. */
+body.single-product main#primary .lty-participate-now-button[class~="cursor-wait"] {
+  opacity: 1;
+}
+
+/* The parent's hover lift is an unlayered !important utility; zeroing its offsets keeps the button in place. */
+body.single-product main#primary .lty-participate-now-button:hover {
+  --tw-translate-x: 0 !important;
+  --tw-translate-y: 0 !important;
+}
+
+body.single-product main#primary nav li.text-gray-300 {
+  color: var(--color-gray-500);
+}
+
+body.single-product main#primary [class~="text-danger"] {
+  color: var(--color-danger-text);
+}
+
+body.single-product .product-gallery .swiper {
+  background: var(--color-surface);
+}
+
+/* Instant wins and the Spin To Win prizes (the same parent Vue panel): white icons on amber fills, and the panel's literal emerald/amber light tints. */
+body.single-product :is(.instant-wins-section, .spin-to-win-prizes-section) :is([class*="from-warning"], [class*="from-yellow-"]) > [class~="text-white"] {
+  color: var(--color-on-primary);
+}
+
+/* The prize badge circles: a token amber fill in place of the literal yellow and dark-to-orange gradients. */
+body.single-product :is(#instant-wins-root, #spin-to-win-prizes-root) .rounded-full:is([class*="from-yellow-400"], [class*="from-warning-bg"]) {
+  background-image: linear-gradient(to bottom right, var(--color-primary), var(--color-primary-dark));
+}
+
+body.single-product :is(#instant-wins-root, #spin-to-win-prizes-root) [class~="border-white"] {
+  border-color: var(--color-surface);
+}
+
+body.single-product :is(#instant-wins-root, #spin-to-win-prizes-root) [class~="bg-emerald-50"] {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+}
+
+body.single-product :is(#instant-wins-root, #spin-to-win-prizes-root) :is([class~="text-emerald-600"], [class~="text-emerald-700"]) {
+  color: var(--color-success-text);
+}
+
+body.single-product :is(#instant-wins-root, #spin-to-win-prizes-root) :is([class~="bg-amber-50"], [class~="bg-amber-100"], [class~="from-amber-50"]) {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+}
+
+body.single-product :is(#instant-wins-root, #spin-to-win-prizes-root) [class~="from-amber-100/50"] {
+  background: transparent;
+}
+
+body.single-product :is(#instant-wins-root, #spin-to-win-prizes-root) :is([class~="text-amber-600"], [class~="text-amber-700"]) {
+  color: var(--color-warning-text);
+}
+
+/* The prize panel's loading skeleton ships literal #f3f4f6/#e5e7eb shimmer bars; re-point them to the dark surface scale so the panel never flashes light while the prizes load. */
+body.single-product :is(.instant-wins-section, .spin-to-win-prizes-section) [class*="f3f4f6"] {
+  background-image: linear-gradient(90deg, var(--color-gray-100) 25%, var(--color-gray-200) 50%, var(--color-gray-100) 75%);
+}
+
+/* A prize with no image shows a gift icon in text-gray-300 on the gray-100/200 tile: too faint on the dark scale. */
+body.single-product #spin-to-win-prizes-root [class*="from-gray-100"] > [class~="text-gray-300"] {
+  color: var(--color-text-secondary);
+}
+
+/* The toggle ships focus:outline-none and a ring offset on a white band; draw the site's focus ring instead. */
+body.single-product #spin-to-win-prizes-toggle-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  --tw-ring-offset-color: var(--color-background-light);
+}
+
+/* Spin To Win wheel page (the plugin's template): the plugin pins its surfaces and text light and mixes white into
+   its soft fills and pale buttons. Its React styles are CSS modules hashed per build, so they are matched by name.
+   The hero sits outside #nera-spin-root, where the --stw-* variables are not defined. */
+body.nera-spin-to-win-page .stw-page {
+  background: linear-gradient(to bottom, var(--color-secondary), var(--color-background-light));
+}
+body.nera-spin-to-win-page .stw-page-bg {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent);
+}
+body.nera-spin-to-win-page :is(.stw-page-blob-left, .stw-root-blob-right) {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+body.nera-spin-to-win-page .stw-hero-badge {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+body.nera-spin-to-win-page .stw-hero-badge-dot {
+  background: var(--color-accent);
+}
+body.nera-spin-to-win-page .stw-hero-divider {
+  background: linear-gradient(to right, transparent, var(--color-primary), transparent);
+}
+body.nera-spin-to-win-page .stw-login-card {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+body.nera-spin-to-win-page .stw-login-btn {
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root {
+  --stw-accent-soft: color-mix(in srgb, var(--stw-accent) 16%, var(--color-surface));
+  --stw-surface: var(--color-surface);
+  --stw-text: var(--color-text-primary);
+  --stw-text-muted: var(--color-text-secondary);
+  --stw-danger: var(--color-danger-text);
+  --stw-success: var(--color-success-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-primary);
+  font-family: var(--font-body);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_card_"], [class*="_prizeCard_"], [class*="_row_"]) {
+  border-color: var(--color-gray-200);
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_card_"]:has([class*="_grid_"]) {
+  background: linear-gradient(to bottom right, var(--color-surface), color-mix(in srgb, var(--stw-accent) 6%, var(--color-surface)));
+  box-shadow: none;
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_row_"] {
+  background: var(--color-gray-100);
+  box-shadow: none;
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_empty_"] {
+  background: transparent;
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_label_"], [class*="_prizeLabel_"]) {
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_turboItem_"] + [class*="_turboItem_"] {
+  border-top-color: var(--color-gray-200);
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_cap_"] {
+  border-color: color-mix(in srgb, var(--color-on-primary) 40%, transparent);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_spinBtn_"], [class*="_btnPrimary_"], [class*="_badge_"]),
+body.nera-spin-to-win-page #nera-spin-root [class*="_aside_"]:has(.stw-prize-scroll) [class*="_icon_"] {
+  color: var(--color-on-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_turboBtn_"], [class*="_btnSecondary_"]) {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_turboBtn_"], [class*="_btnSecondary_"]):hover {
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root :is(button, a):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+body.nera-spin-to-win-page #nera-spin-root .stw-side-scrollbar {
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+/* Ticket picker: lottery-plugin.css paints the trigger, dialog, cells and Lucky Dip row with literal whites;
+   its hover rules are (0,2,0) and several are !important, so these match them. */
+body .nera-ticket-trigger {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface));
+  color: var(--color-text-primary);
+}
+
+body .nera-ticket-trigger:hover {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+}
+
+body .nera-ticket-trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+body .nera-ticket-picker__count-badge[data-has-selection="true"],
+body .nera-ticket-dialog__confirm-btn {
+  color: var(--color-on-primary);
+}
+
+body .nera-ticket-dialog,
+body .nera-ticket-dialog__footer {
+  background: var(--color-surface);
+}
+
+body .nera-ticket-dialog::before {
+  background: var(--color-gray-300);
+}
+
+body .nera-ticket-dialog__header {
+  border-bottom-color: var(--color-gray-200);
+}
+
+body .nera-ticket-dialog__footer {
+  border-top-color: var(--color-gray-200);
+}
+
+body .nera-ticket-dialog__close:hover {
+  background: var(--color-gray-100);
+}
+
+body .nera-ticket-dialog__confirm-count {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+body .nera-ticket-picker__dialog-grid {
+  border-color: var(--color-gray-200);
+  background: var(--color-background-dark);
+}
+
+body .nera-range-select-wrap {
+  border-color: var(--color-gray-200);
+  background: var(--color-gray-50);
+}
+
+/* LTY prints its own cell colours inline, and the plugin's cell borders and states are !important. */
+body .lty-lottery-ticket-panel .lty-ticket-number-wrapper ul li.nera-ticket-grid__cell,
+body .lty-lottery-ticket-panel .lty-ticket-number-wrapper ul li.nera-ticket-grid__cell.lty-unselected-ticket {
+  border-color: var(--color-gray-300) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text-primary) !important;
+}
+
+body .lty-lottery-ticket-panel .lty-ticket-number-wrapper ul li.nera-ticket-grid__cell:hover:not(.lty-booked-ticket):not(.lty-processing-ticket):not(.lty-reserved-ticket):not(.lty-selected-ticket) {
+  border-color: var(--color-primary) !important;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)) !important;
+  color: var(--color-primary) !important;
+}
+
+body .lty-lottery-ticket-panel .lty-ticket-number-wrapper ul li.nera-ticket-grid__cell.lty-selected-ticket {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+}
+
+body .lty-lottery-ticket-panel .lty-ticket-number-wrapper ul li.nera-ticket-grid__cell.lty-booked-ticket {
+  border-color: var(--color-gray-200) !important;
+  background: var(--color-gray-50) !important;
+  color: var(--color-gray-500) !important;
+}
+
+body .lty-lottery-ticket-panel .lty-ticket-number-wrapper ul li.nera-ticket-grid__cell.lty-processing-ticket {
+  border-color: var(--color-info-border) !important;
+  background: var(--color-info-bg) !important;
+  color: var(--color-info-text) !important;
+}
+
+body .lty-lottery-ticket-panel .lty-ticket-number-wrapper ul li.nera-ticket-grid__cell.lty-reserved-ticket {
+  border-color: var(--color-warning-border) !important;
+  background: var(--color-warning-bg) !important;
+  color: var(--color-warning-text) !important;
+}
+
+body .nera-ticket-picker__legend-dot {
+  border-color: var(--color-gray-300);
+}
+
+body .nera-ticket-picker__legend-item--available .nera-ticket-picker__legend-dot {
+  background: var(--color-surface);
+  border-color: var(--color-gray-400);
+}
+
+body .nera-ticket-picker__legend-item--sold .nera-ticket-picker__legend-dot {
+  background: var(--color-gray-50);
+  border-color: var(--color-gray-200);
+}
+
+body .nera-ticket-picker__legend-item--cart .nera-ticket-picker__legend-dot {
+  background: var(--color-info-bg);
+  border-color: var(--color-info-border);
+}
+
+body .nera-lucky-dip-inline {
+  border-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-gray-200));
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface));
+}
+
+body .nera-lucky-dip-inline__qty .qty {
+  border-color: var(--color-gray-300) !important;
+  background: var(--color-background-dark) !important;
+  color: var(--color-text-primary);
+}
+
+body .nera-lucky-dip-inline__btn {
+  color: var(--color-on-primary) !important;
+}
+
+body .nera-lucky-dip-inline__btn:is(:disabled, [disabled], [aria-disabled='true']),
+body .nera-lucky-dip-inline__btn:is(:disabled, [disabled], [aria-disabled='true']):hover {
+  border-color: var(--color-gray-300) !important;
+  background: var(--color-gray-50) !important;
+  color: var(--color-gray-500) !important;
+}
+
+/* Product-page overlays (dark pass): Lucky Dip popups, the LTY no-ticket alert, toasts and the postal dialog */
+/* lottery-plugin.css paints the jquery-modal popups with literal whites, slate text and white colour-mixes. */
+body .jquery-modal .modal:is(.nera-lucky-dip-popup, .nera-lucky-dip-regenerate, .lty-ticket-lucky-dip-popup-wrapper, .lty-regenerate-ticket-lucky-dip-popup-wrapper) {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+}
+
+body .nera-lucky-dip-popup__header,
+body .nera-lucky-dip-regenerate__header,
+body :is(.nera-lucky-dip-regenerate--with-qa, .nera-lucky-dip-popup--with-qa) .nera-lucky-dip-regenerate__qa {
+  border-color: var(--color-gray-200);
+}
+
+body :is(.nera-lucky-dip-popup__icon-wrap, .nera-lucky-dip-regenerate__icon-wrap) {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+}
+
+body .nera-lucky-dip-popup__ticket-chip {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+}
+
+body .jquery-modal :is(.lty-lucky-dip-tickets, .lty-regenerate-lucky-dip-tickets) {
+  border-color: var(--color-gray-200);
+  background: var(--color-background-dark);
+}
+
+body .jquery-modal .nera-lucky-dip-popup .lty-lucky-dip-tickets.nera-lucky-dip-popup__tickets:not(.nera-lucky-dip-popup--with-qa *) {
+  background: transparent;
+}
+
+body .jquery-modal .modal a.close-modal {
+  background: var(--color-gray-100);
+  color: var(--color-text-secondary);
+}
+
+body .jquery-modal .modal a.close-modal:hover {
+  background: var(--color-gray-200);
+  color: var(--color-text-primary);
+}
+
+/* The parent sets these button inks with !important. */
+body .nera-lucky-dip-popup__btn--primary {
+  color: var(--color-on-primary) !important;
+}
+
+body .nera-lucky-dip-popup__btn--secondary {
+  border-color: var(--color-gray-300);
+  background: var(--color-gray-100);
+}
+
+body .nera-lucky-dip-popup__btn--secondary:hover {
+  border-color: var(--color-gray-400);
+  background: var(--color-gray-200);
+}
+
+body .nera-lucky-dip-popup__btn:is(:disabled, [disabled], [aria-disabled='true']),
+body .nera-lucky-dip-popup__btn:is(:disabled, [disabled], [aria-disabled='true']):hover {
+  border-color: var(--color-gray-300);
+  background: var(--color-gray-50);
+  color: var(--color-gray-500) !important;
+}
+
+body .nera-lucky-dip-popup__btn:is(:disabled, [disabled], [aria-disabled='true']) .material-symbols-outlined,
+body .nera-lucky-dip-regenerate__gate-note .material-symbols-outlined,
+body .nera-lucky-dip-regenerate__quantity--locked .nera-lucky-dip-regenerate__qty-label {
+  color: var(--color-gray-500);
+}
+
+body .nera-lucky-dip-regenerate__quantity--locked .nera-lucky-dip-inline__qty input:is([type='number'], [type='text']) {
+  border-color: var(--color-gray-300) !important;
+  background: var(--color-gray-50) !important;
+  color: var(--color-gray-500);
+}
+
+body .jquery-modal .nera-lucky-dip-inline__error {
+  color: var(--color-danger-text);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-invalid='yes'] [data-nera-qa-option] > div {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-invalid='yes'] [data-nera-qa-option] span {
+  color: var(--color-danger-text);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-frozen='yes'] [data-nera-qa-option] > div {
+  border-color: var(--color-gray-200);
+  background: var(--color-gray-50);
+}
+
+body .nera-lucky-dip-regenerate__qa[data-nera-qa-frozen='yes'] [data-nera-qa-option] span {
+  color: var(--color-gray-500);
+}
+
+body .nera-lucky-dip-regenerate__qa-message {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+/* LTY no-ticket alert: jquery.alertable.css is white, the parent skin keeps a light rule and white ink on amber. */
+body .alertable.nera-lottery-alert {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+}
+
+body .alertable.nera-lottery-alert .alertable-message {
+  color: var(--color-text-primary);
+}
+
+body .alertable.nera-lottery-alert .alertable-message::before {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+}
+
+body .alertable.nera-lottery-alert .alertable-ok {
+  color: var(--color-on-primary);
+}
+
+/* Toasts: the markup's dark: variants hit the flipped gray scale for OS dark-mode visitors, so pin the default look. */
+body .nera-toast-layer > div {
+  border-color: var(--color-gray-200);
+  background-color: var(--color-surface);
+}
+
+body .nera-toast-layer [x-html] {
+  color: var(--color-gray-800);
+}
+
+body .nera-toast-layer > div button {
+  color: var(--color-gray-400);
+}
+
+body .nera-toast-layer > div button:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-900);
+}
+
+/* Postal entry dialog: white ink on the amber card fails contrast, so it takes the dark card surface. */
+body [data-post-modal] > div.relative {
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+body [data-post-modal] > div.relative [class~='text-white/80'] {
+  color: var(--color-text-secondary);
+}
+
+body [data-post-modal] > div.relative [class~='border-white/20'] {
+  border-color: var(--color-gray-200);
+}
+
+body [data-post-modal] > div.relative button {
+  color: var(--color-text-secondary);
+}
+
+body [data-post-modal] > div.relative button:hover {
+  color: var(--color-text-primary);
+}
+
+body [data-post-modal] > div.relative :is(button, a):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+body [data-post-modal] > div.relative a {
+  color: var(--color-primary);
+}
+
+body [data-post-modal] > div.relative a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Cart and checkout (dark pass) */
+/* Primary fills in the basket, checkout and the guest login it hands off to carry text-white; the amber needs the dark on-primary ink. */
+body.woocommerce-cart main :is(.btn-checkout, .bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]),
+body.woocommerce-checkout main :is(.btn-checkout, .bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]),
+body.woocommerce-account main :is(.bg-primary[class~="text-white"], [class~="from-primary"][class~="text-white"]):not(.ncs-order-status, .ncs-order-status *) {
+  color: var(--color-on-primary);
+}
+
+/* Links: the parent forces a.text-white to white with !important, so the ink needs it too. */
+body.woocommerce-cart main a:is(.btn-checkout, [class~="from-primary"][class~="text-white"]),
+body.woocommerce-checkout main a.btn-checkout,
+body.woocommerce-account main a[class~="from-primary"][class~="text-white"] {
+  color: var(--color-on-primary) !important;
+}
+
+/* The parent's danger red is a light-theme value; on the dark surface errors and required marks use the danger text token. */
+body:is(.woocommerce-cart, .woocommerce-checkout, .woocommerce-account) main :is([class~="text-danger"], .form-row .required, .form-row.woocommerce-invalid label) {
+  color: var(--color-danger-text);
+}
+
+body.woocommerce-checkout main .form-row.woocommerce-validated :is(input, select) {
+  border-color: var(--color-success-border);
+}
+
+/* Checkout progress: done step in the success tint, pending step lifted off the flipped gray scale. */
+body.woocommerce-checkout main .bg-success[class~="text-white"] {
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+body.woocommerce-checkout main .bg-gray-200[class~="text-gray-400"],
+body.woocommerce-checkout main span[class~="text-gray-400"] {
+  color: var(--color-gray-500);
+}
+
+/* Payment methods: the parent paints the list, rows and boxes #fff with !important, so these need it too. */
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_methods {
+  background: transparent !important;
+}
+
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_methods li,
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_method,
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .wc_payment_method:is(:hover, .active) {
+  background: var(--color-surface) !important;
+}
+
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .payment_box {
+  background-color: var(--color-secondary) !important;
+}
+
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout-payment .payment_box .nera-wallet-gateway-description {
+  background-color: var(--color-surface) !important;
+}
+
+/* Empty basket: the parent's state card takes the competition card's shell and the site button; its stripe, blurred
+   blobs, icon glow and button shine are hidden, and every icon tile is an amber tint. */
+body.woocommerce-cart .nera-cart-empty-state {
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.woocommerce-cart .nera-cart-empty-state > .absolute,
+body.woocommerce-cart .nera-cart-empty-state :is(.group, a) > .absolute {
+  display: none;
+}
+
+body.woocommerce-cart .nera-cart-empty-state h2 {
+  font-family: var(--font-heading);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+body.woocommerce-cart .nera-cart-empty-state :is([class~="animate-float"], [class~="group-hover:scale-110"]) {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--color-primary);
+  animation: none;
+}
+
+body.woocommerce-cart .nera-cart-empty-state [class~="group-hover:scale-110"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+body.woocommerce-cart .nera-cart-empty-state [class~="animate-float"] span {
+  background: none;
+  color: var(--color-primary);
+}
+
+body.woocommerce-cart .nera-cart-empty-state [class~="border-t"] {
+  border-color: var(--color-gray-200);
+}
+
+body.woocommerce-cart .nera-cart-empty-state a {
+  min-height: 52px;
+  justify-content: center;
+  background: var(--color-primary);
+  border-radius: 3px;
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  /* The parent's hover lift is !important. */
+  translate: none !important;
+  transition: background-color 0.14s ease-out;
+}
+
+body.woocommerce-cart .nera-cart-empty-state a:hover {
+  background: var(--color-primary-dark);
+}
+
+body.woocommerce-cart .nera-cart-empty-state a:active {
+  background: #e6a30f;
+}
+
+body.woocommerce-cart .nera-cart-empty-state a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  body.woocommerce-cart .nera-cart-empty-state {
+    padding: 32px 16px;
+  }
+
+  body.woocommerce-cart .nera-cart-empty-state a {
+    align-self: stretch;
+    padding-inline: 10px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.woocommerce-cart .nera-cart-empty-state a {
+    transition: none;
+  }
+}
+
+/* Account and login (dark pass) */
+/* Account headers and icon tiles are bright fills with text-white inside; they need the dark on-primary ink. Status chips inside them keep their own status colours. */
+body.woocommerce-account.logged-in main :is(.bg-primary, [class~="from-primary"], [class~="from-warning"], [class~="from-success"], [class~="from-accent"]) [class~="text-white"]:not(.ncs-order-status, .ncs-order-status *) {
+  color: var(--color-on-primary);
+}
+
+/* Logged-out account screens (login and register, lost password): the page title is already in the page header,
+   and the login card, its tabs, fields and buttons take the competition card's language. */
+body.woocommerce-account:not(.logged-in) main article > header {
+  display: none;
+}
+
+body.woocommerce-account:not(.logged-in) main :is(div:has(> div > #tab-login), form.lost_reset_password) {
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+body.woocommerce-account:not(.logged-in) main form.lost_reset_password {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 24px;
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account:not(.logged-in) main form.lost_reset_password label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account:not(.logged-in) main [role="tab"] {
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account:not(.logged-in) main [role="tab"]:hover {
+  background: var(--color-gray-100);
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account:not(.logged-in) main [role="tab"][aria-selected="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+body.woocommerce-account:not(.logged-in) main :is(div:has(> div > #tab-login), form.lost_reset_password) :is(input.input-text, input[type="text"], input[type="email"], input[type="password"], select) {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  background-color: var(--color-gray-50);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+body.woocommerce-account:not(.logged-in) main form.lost_reset_password input.input-text {
+  width: 100%;
+  padding: 12px 16px;
+}
+
+body.woocommerce-account:not(.logged-in) main input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0;
+  background-color: var(--color-gray-50);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+body.woocommerce-account:not(.logged-in) main input[type="checkbox"]:checked {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+body.woocommerce-account:not(.logged-in) main input[type="checkbox"]:checked::before {
+  content: "";
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border: solid var(--color-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+body.woocommerce-account:not(.logged-in) main :is(button[name="login"], button[name="register"], form.lost_reset_password .woocommerce-Button) {
+  border: 0;
+  border-radius: 3px;
+  background: var(--color-primary);
+  background-image: none;
+  box-shadow: none;
+  color: var(--color-on-primary);
+  font-weight: 700;
+  opacity: 1;
+  transition: background-color 0.14s ease-out;
+}
+
+body.woocommerce-account:not(.logged-in) main form.lost_reset_password .woocommerce-Button {
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+body.woocommerce-account:not(.logged-in) main :is(button[name="login"], button[name="register"], form.lost_reset_password .woocommerce-Button):hover {
+  background: var(--color-primary-dark);
+  box-shadow: none;
+  opacity: 1;
+}
+
+body.woocommerce-account:not(.logged-in) main :is(input, select, button, a, [role="tab"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.woocommerce-account:not(.logged-in) main :is(button[name="login"], button[name="register"], form.lost_reset_password .woocommerce-Button) {
+    transition: none;
+  }
+}
+
+/* TeraWallet's My Wallet screen paints its cards, tabs and text with literal light-theme colours. */
+body.woocommerce-account .woo-wallet-my-wallet-container {
+  --wallet-primary-color: var(--color-primary);
+  --wallet-text-color: var(--color-text-primary);
+  --wallet-bg-color: var(--color-background-dark);
+  --wallet-border-color: var(--color-gray-200);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-header h2,
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-section-title, .woo-wallet-stat-card__value, .woo-wallet-form-wrapper label, .woo-wallet-referral-link-card h3) {
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-header p,
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card__label, .ww-txn-empty, .ww-txn-table .ww-txn-cell)::before,
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card__label, .ww-txn-empty) {
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-top-section, .woo-wallet-content-area, .woo-wallet-stat-card, .woo-wallet-section-title, .woo-wallet-transactions-list, .woo-wallet-referral-link-card, .ww-txn-table .ww-txn-row, .ww-txn-table .ww-txn-row:not(.ww-txn-row--head):hover) {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-balance-card, .woo-wallet-balance-card h3, .woo-wallet-balance-card .woo-wallet-price, .woo-wallet-form-wrapper input[type=submit], .woo-wallet-copy-btn) {
+  color: var(--color-on-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-nav-tabs, .woo-wallet-nav-tab, .woo-wallet-submenu) {
+  border-color: var(--color-gray-200);
+  background: var(--color-gray-100);
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-nav-tab:hover, .woo-wallet-nav-tab:focus, .woo-wallet-nav-tab:active, .woo-wallet-nav-tab.active, .woo-wallet-submenu .woo-wallet-submenu-item:hover) {
+  background: var(--color-gray-200);
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-submenu .woo-wallet-submenu-item {
+  border-color: var(--color-gray-200);
+  color: var(--color-text-secondary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-form-wrapper :is(input[type=number], input[type=text], select, textarea, .select2-container .select2-selection--single) {
+  border-color: var(--color-gray-200);
+  background-color: var(--color-gray-50);
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .woo-wallet-stat-card .woo-wallet-stat-card__icon,
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-badge {
+  border-color: var(--color-gray-200);
+  background: var(--color-gray-100);
+  color: var(--color-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--success .woo-wallet-stat-card__icon, .woo-wallet-stat-card--teal .woo-wallet-stat-card__icon, .ww-txn-badge--success, .ww-txn-badge--teal) {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--danger .woo-wallet-stat-card__icon, .ww-txn-badge--danger) {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--info .woo-wallet-stat-card__icon, .ww-txn-badge--info) {
+  border-color: var(--color-info-border);
+  background: var(--color-info-bg);
+  color: var(--color-info-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container :is(.woo-wallet-stat-card--warning .woo-wallet-stat-card__icon, .ww-txn-badge--warning) {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-head {
+  border-color: var(--color-gray-200);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-head .ww-txn-title {
+  color: var(--color-text-primary);
+}
+
+body.woocommerce-account .woo-wallet-my-wallet-container .ww-txn-table .ww-txn-cell--amount.debit {
+  color: var(--color-danger-text);
+}
+
+/* How It Works */
+/* The page renders through the parent's HowItWorks* components: its headings take the homepage display weight and
+   width, and the hero keeps a flat gray-50 ground instead of fading to the canvas. */
+.how-it-works-page :is(#how-it-works h2, #hiw-draw-heading, #hiw-postal-heading, #hiw-trans-heading) {
+  font-stretch: 112%;
+  font-weight: 800;
+}
+.how-it-works-page #how-it-works > .bg-gradient-to-b {
+  --tw-gradient-from: var(--color-gray-50);
+  --tw-gradient-to: var(--color-gray-50);
+}
+
+/* The postal steps are the div.group cells of the postal section grid. */
+.how-it-works-page :is(.how-it-works-card, [aria-labelledby="hiw-postal-heading"] .grid > div.group) {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+/* The minifier drops a plain translate: none next to transform, so the hover lift is cancelled through its variables. */
+.how-it-works-page :is(.how-it-works-card, [aria-labelledby="hiw-postal-heading"] .grid > div.group) {
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+}
+/* The parent's scroll reveal leaves an inline transform on revealed cards, which only !important beats. */
+.how-it-works-page :is(.how-it-works-card, [aria-labelledby="hiw-postal-heading"] .grid > div.group:hover) {
+  transform: none !important;
+}
+.how-it-works-page .how-it-works-card::before,
+.how-it-works-page .how-it-works-card > div.pointer-events-none.absolute,
+.how-it-works-page [aria-labelledby="hiw-postal-heading"] .grid > div.group > div.absolute.pointer-events-none {
+  display: none;
+}
+
+/* Number badges: the hero badge is the corner div of each step, the postal badge the w-10 circle. */
+.how-it-works-page :is(.how-it-works-step > div.relative > div.absolute.top-0.right-0, [aria-labelledby="hiw-postal-heading"] div.w-10.h-10) {
+  border: 0;
+  border-radius: 3px;
+  rotate: none;
+  background-image: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  box-shadow: none;
+}
+/* The parent's .font-heading is !important, so the postal badge's mono face needs it too. */
+.how-it-works-page [aria-labelledby="hiw-postal-heading"] div.w-10.h-10[class~="font-heading"] {
+  font-family: 'Martian Mono', ui-monospace, monospace !important;
+}
+
+/* The hero tile's absolute w-20 h-20 sibling is the hover ring overlay; a ground on it would cover the icon. */
+.how-it-works-page :is(.how-it-works-card div.w-20.h-20:not(.absolute), [aria-labelledby="hiw-postal-heading"] div.w-14.h-14) {
+  border-radius: 3px;
+  background-image: none;
+  background-color: var(--color-gray-100);
+}
+.how-it-works-page .how-it-works-card div.w-20.h-20.absolute {
+  border-radius: 3px;
+}
+.how-it-works-page .how-it-works-card div.w-20.h-20 > div {
+  color: var(--color-primary);
+}
+
+.how-it-works-page .how-it-works-path-bg {
+  stroke: var(--color-gray-200);
+}
+.how-it-works-page .how-it-works-path-animated {
+  stroke: var(--color-primary);
+}
+.how-it-works-page .flow-dot {
+  fill: var(--color-primary);
+  color: var(--color-primary);
+}
+.how-it-works-page .how-it-works-step > div[class~="lg:hidden"] div[class~="w-0.5"] {
+  background-image: none;
+  background-color: var(--color-gray-200);
+  border-radius: 0;
+}
+
+.how-it-works-page .how-it-works-particles .particle,
+.how-it-works-page [aria-labelledby="hiw-draw-heading"] div[class~="blur-3xl"] {
+  display: none;
+}
+
+/* text-white reads --color-white, so re-pointing it gives the CTA the dark on-primary ink. */
+.how-it-works-page #how-it-works a[class~="from-primary"] {
+  --color-white: var(--color-on-primary);
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 3px;
+  background-image: none;
+  background-color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: background-color 0.14s ease-out;
+}
+/* The parent bundle repeats hover:-translate-y-1 unlayered with !important, so only !important cancels the CTA lift. */
+.how-it-works-page #how-it-works a[class~="from-primary"]:hover {
+  background-color: var(--color-primary-dark);
+  translate: none !important;
+  box-shadow: none;
+}
+.how-it-works-page #how-it-works a[class~="from-primary"]:active {
+  background-color: #e6a30f;
+}
+.how-it-works-page #how-it-works a[class~="from-primary"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .how-it-works-page #how-it-works a[class~="from-primary"] {
+    transition: none;
+  }
+}
+
+/* Listing and results pages (dark pass) */
+/* Parent listing and winners templates put text-white on primary fills and on the active filter tab; the amber needs the dark on-primary ink. */
+:is(body.post-type-archive-product main, body.tax-product_cat main, body.page-template-winners-template main, body.page-template-winners-dynamic-template main, main.nera-closed-prizes-page, main.nera-entry-list-listing) :is(.bg-primary, .bg-accent, [class~="from-primary"], [data-filter-item])[class~="text-white"],
+:is(body.post-type-archive-product main, body.tax-product_cat main, body.page-template-winners-template main, body.page-template-winners-dynamic-template main, main.nera-closed-prizes-page, main.nera-entry-list-listing) :is(.bg-primary, .bg-accent, [class~="from-primary"], [data-filter-item][class~="text-white"]) [class~="text-white"] {
+  color: var(--color-on-primary);
+}
+
+/* The parent forces a.text-white to white with !important, so link buttons need it too. */
+:is(body.post-type-archive-product main, body.tax-product_cat main, body.page-template-winners-template main, body.page-template-winners-dynamic-template main, main.nera-closed-prizes-page, main.nera-entry-list-listing) a:is(.bg-primary, [class~="from-primary"])[class~="text-white"] {
+  color: var(--color-on-primary) !important;
+}
+
+/* Listing controls in the card language: square corners, 1px card-border outlines, no lift or shadow. */
+#advanced-filter-competitions div[class~="rounded-2xl"] {
+  border-radius: 0;
+  border-color: var(--color-gray-200);
+  box-shadow: none;
+}
+
+/* Selected filter tags sit on the brand fill, so they take the on-primary ink instead of white. */
+#advanced-filter-competitions :is(span, button).rounded-full[style*="background"] {
+  color: var(--color-on-primary);
+}
+
+#advanced-filter-competitions span[class~="text-[0.6rem]"] {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+#advanced-filter-competitions :is(div[class~="min-h-[44px]"], div.group:has(> select), div:has(> ul[role="listbox"]), select) {
+  border-radius: 0;
+  transform: none;
+}
+
+/* The category trigger keeps its amber border and ring while open. */
+#advanced-filter-competitions div[class~="min-h-[44px]"]:not([class~="border-primary"]) {
+  border-color: var(--color-gray-200);
+  box-shadow: none;
+}
+
+#advanced-filter-competitions :is(div.group:has(> select), div:has(> ul[role="listbox"])) {
+  box-shadow: none;
+}
+
+/* Winners Page tabs: the active tab paints its own amber ground, so the sliding indicator (gradient plus an Alpine inline glow) is hidden; the script only measures the buttons. */
+body.page-template-winners-template main [x-ref="desktopTabs"] {
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+body.page-template-winners-template main [x-ref="desktopTabs"] > div.absolute {
+  display: none;
+}
+
+body.page-template-winners-template main :is([data-filter-item], [data-filter-chip]) {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+body.page-template-winners-template main :is([data-filter-item][class~="text-white"], [data-filter-chip][class~="from-primary"]) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+body.page-template-winners-template main :is([data-filter-item], [data-filter-chip]) > span:last-child,
+body.page-template-winners-dynamic-template main [role="tab"] > span {
+  border-radius: 0;
+}
+
+/* Winners Dynamic tabs: the parent focus ring is a box-shadow with a white offset, so focus moves to an outline. */
+body.page-template-winners-dynamic-template main [role="tab"] {
+  border-radius: 0;
+  border-color: var(--color-gray-200);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.page-template-winners-dynamic-template main [role="tab"][aria-selected="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+:is(body.page-template-winners-template main :is([data-filter-item], [data-filter-chip]), body.page-template-winners-dynamic-template main [role="tab"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Load More on the shop and both winners pages: the card's outlined button. Outranks the on-primary ink rule above. */
+:is(body.page-template-winners-template main button[class~="from-primary"]:not([data-filter-chip]), body.page-template-winners-dynamic-template main [x-show="hasMore"] > button, #advanced-filter-competitions button[class~="bg-primary"]) {
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.14s ease-out;
+}
+
+:is(body.page-template-winners-template main button[class~="from-primary"]:not([data-filter-chip]), body.page-template-winners-dynamic-template main [x-show="hasMore"] > button, #advanced-filter-competitions button[class~="bg-primary"]):hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-gray-900);
+  box-shadow: none;
+  transform: none;
+}
+
+:is(body.page-template-winners-template main button[class~="from-primary"]:not([data-filter-chip]), body.page-template-winners-dynamic-template main [x-show="hasMore"] > button, #advanced-filter-competitions button[class~="bg-primary"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Closed, finished and failed badges use bg-gray-500, which the flipped gray scale turns light. */
+:is(main.nera-closed-prizes-page, main.nera-entry-list-listing) .bg-gray-500[class~="text-white"] {
+  background-color: var(--color-gray-300);
+}
+
+/* Started badges use the literal success green with white text; the dark success triplet keeps the meaning. */
+:is(main.nera-closed-prizes-page, main.nera-entry-list-listing) .bg-success[class~="text-white"] {
+  color: var(--color-success-text);
+  background-color: var(--color-success-bg);
+}
+
+/* Category archive: the default WooCommerce loop carries LTY's light timer box and status chips. */
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper {
+  background: var(--color-gray-100);
+}
+
+/* LTY prints the timer digits black with !important on ID selectors. */
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper,
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper *,
+body.tax-product_cat main.site-main .lty-shop-timer-wrapper :is(#lty_lottery_days, #lty_lottery_hours, #lty_lottery_minutes, #lty_lottery_seconds) {
+  color: var(--color-text-primary) !important;
+}
+
+body.tax-product_cat main.site-main .lty_lottery_started_status span {
+  color: var(--color-success-text);
+  background: var(--color-success-bg);
+}
+
+body.tax-product_cat main.site-main .lty_lottery_closed_status span {
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+}
+
+body.tax-product_cat main.site-main .lty_lottery_finished_status span {
+  color: var(--color-info-text);
+  background: var(--color-info-bg);
+}
+
+body.tax-product_cat main.site-main .lty_lottery_failed_status span {
+  color: var(--color-danger-text);
+  background: var(--color-danger-bg);
+}
+
+/* Content pages (dark pass): About Us, How It Works, Contact, Blog and the text pages */
+/* White ink on the amber, accent and warning fills fails contrast; text-white reads --color-white, so these fills re-point it to the dark on-primary ink. */
+.nera-about-us-page section[class~="from-primary"],
+.nera-about-us-page a.bg-primary[class~="text-white"] {
+  --color-white: var(--color-on-primary);
+}
+
+/* With dark ink the link's currentColor focus ring vanishes on the dark page, so it takes the amber ring. */
+.nera-about-us-page a.bg-primary[class~="text-white"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Blog cards in the competition card's shell: the parent post card markup stays, the rules re-dress it. */
+.nera-blog-home article.post {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+/* The competition card has no image zoom on hover. */
+.nera-blog-home article.post .wp-post-image {
+  scale: none;
+}
+
+.nera-blog-home article.post :is(a, span)[class~="bg-gray-900/80"] {
+  top: 10px;
+  left: 10px;
+  padding: 6px 9px 5px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--tc-card-s3);
+  /* The parent forces a.text-white to white with !important. */
+  color: var(--color-text-secondary) !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Phone size of the competition card badge. */
+@media (max-width: 599px) {
+  .nera-blog-home article.post :is(a, span)[class~="bg-gray-900/80"] {
+    font-size: 10px;
+  }
+}
+
+/* The author row and the date line are block siblings; a two-column grid puts them on one line. */
+.nera-blog-home article.post > div:last-child {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 8px;
+  padding: 16px 16px 18px;
+}
+
+.nera-blog-home article.post > div:last-child > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child,
+.nera-blog-home article.post > div:last-child > p {
+  margin: 0 0 12px;
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child img {
+  display: none;
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child span,
+.nera-blog-home article.post > div:last-child > p {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.nera-blog-home article.post > div:last-child > div:first-child span::after {
+  content: "\2022" / "";
+  margin-left: 8px;
+}
+
+.nera-blog-home article.post h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.nera-blog-home article.post:hover h2 a {
+  color: var(--color-gray-900);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Sits at the top of the stretching row so the clamp box never grows past three lines. */
+.nera-blog-home article.post > div:last-child > div.line-clamp-3 {
+  align-self: start;
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.nera-blog-home article.post a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.nera-contact-page h2 {
+  font-stretch: 112%;
+  font-weight: 800;
+}
+
+/* Fluent Forms paints its fields from its own light-theme variables and a white focus fill. */
+.nera-contact-page .fluentform {
+  --fluentform-primary: var(--color-primary);
+  --fluentform-secondary: var(--color-text-primary);
+  --fluentform-border-color: var(--color-gray-300);
+}
+/* The plugin sets a system font stack on its fields. */
+.nera-contact-page .fluentform :is(input, textarea, select) {
+  font-family: var(--font-body);
+}
+.nera-contact-page .fluentform .ff-el-form-control:focus {
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/* About Us reading blocks: one reading column under the page header, left edge on its title. */
+.tc-about {
+  padding-block: 40px 72px;
+}
+
+.tc-about__col {
+  max-width: 720px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.tc-about__block + .tc-about__block {
+  margin-top: 40px;
+}
+
+.tc-about__title {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tc-about__col p {
+  margin: 0 0 1em;
+}
+
+.tc-about__col p:last-child {
+  margin-bottom: 0;
+}
+
+/* !important: the parent's .text-text-primary a rule on the About Us main is !important. */
+body .tc-about .tc-about__link {
+  color: var(--color-primary) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body .tc-about .tc-about__link:hover {
+  color: var(--color-primary-dark) !important;
+}
+
+.tc-about__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Text pages: the legal text in one card, left edge on the page header title. */
+.tc-legal {
+  box-sizing: border-box;
+  width: min(100% - 2 * clamp(12px, 4vw, 40px), 1240px - 2 * clamp(12px, 4vw, 40px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.tc-legal__card {
+  box-sizing: border-box;
+  max-width: 840px;
+  padding: clamp(24px, 5vw, 48px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.tc-legal__card > :first-child {
+  margin-top: 0;
+}
+
+.tc-legal__card > :last-child {
+  margin-bottom: 0;
+}
+
+.tc-legal__card p {
+  margin: 0 0 1em;
+}
+
+.tc-legal__card h2 {
+  margin: 32px 0 12px;
+  font-family: var(--font-heading);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+/* A section without an editor separator above it takes the same rule as a border. */
+.tc-legal__card h2:not(:first-child):not(hr + h2) {
+  padding-top: 32px;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+/* Gutenberg separators draw in currentColor, which is the light body text; the legal card sets its own. */
+body.page-template-text-page-template main#primary hr.wp-block-separator:not(.has-text-color, .has-background, .tc-legal__card hr) {
+  border-color: var(--color-gray-300);
+}
+
+/* Outranks the block library's separator width, thickness and opacity rules. */
+.tc-legal__card hr,
+.tc-legal__card hr.wp-block-separator:not(.is-style-dots) {
+  width: 100%;
+  height: 0;
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--color-gray-200);
+  background: none;
+  opacity: 1;
+}
+
+.tc-legal__card hr + h2 {
+  margin-top: 0;
+}
+
+.tc-legal__card h3 {
+  margin: 20px 0 6px;
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+}
+
+.tc-legal__card :is(strong, b) {
+  color: var(--color-text-primary);
+}
+
+.tc-legal__card a:not([class]) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tc-legal__card a:not([class]):hover {
+  color: var(--color-primary-dark);
+}
+
+.tc-legal__card a:not([class]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.tc-legal__card ul {
+  margin: 0 0 1em;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.tc-legal__card ol {
+  margin: 0 0 1em;
+  padding-left: 1.5em;
+  list-style: decimal;
+}
+
+.tc-legal__card li {
+  margin-bottom: 0.4em;
+}
+
+.tc-legal__card li::marker {
+  color: var(--color-gray-500);
+}
+
+/* Shown to editors above the text of a page locked for visitors. */
+.tc-legal__locknote {
+  box-sizing: border-box;
+  max-width: 840px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-left: 3px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.tc-legal:has(> .tc-legal__locknote:only-child) {
+  padding-bottom: 0;
+}
+
+/* Order received (dark pass). The result-screens bundle loads only on this page and ships unlayered
+   Tailwind v3 utilities and preflight (literal grays, *{border-color:#e5e7eb}), which beat the layered
+   v4 utilities: re-point the ones the thank-you templates use. The overlay keeps its own rules below. */
+body.woocommerce-order-received :is([class~="border"], [class~="border-t"], [class~="border-b"], [class~="border-2"]):not(.lty-rs-overlay *) {
+  border-color: var(--color-gray-200);
+}
+body.woocommerce-order-received [class~="border-gray-100"]:not(.lty-rs-overlay *) { border-color: var(--color-gray-100); }
+body.woocommerce-order-received [class~="border-gray-200"]:not(.lty-rs-overlay *) { border-color: var(--color-gray-200); }
+body.woocommerce-order-received [class~="border-primary"]:not(.lty-rs-overlay *) { border-color: var(--color-primary); }
+body.woocommerce-order-received [class~="border-primary/25"]:not(.lty-rs-overlay *) { border-color: color-mix(in srgb, var(--color-primary) 25%, transparent); }
+body.woocommerce-order-received [class~="border-primary/20"]:not(.lty-rs-overlay *) { border-color: color-mix(in srgb, var(--color-primary) 20%, transparent); }
+body.woocommerce-order-received [class~="border-info-bg"]:not(.lty-rs-overlay *) { border-color: var(--color-info-bg); }
+body.woocommerce-order-received [class~="text-gray-500"]:not(.lty-rs-overlay *) { color: var(--color-gray-500); }
+body.woocommerce-order-received [class~="text-gray-600"]:not(.lty-rs-overlay *) { color: var(--color-gray-600); }
+body.woocommerce-order-received [class~="text-gray-700"]:not(.lty-rs-overlay *) { color: var(--color-gray-700); }
+body.woocommerce-order-received [class~="text-gray-900"]:not(.lty-rs-overlay *) { color: var(--color-gray-900); }
+body.woocommerce-order-received [class~="bg-success"]:not([class~="h-px"], .lty-rs-overlay *) {
+  background-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+body.woocommerce-order-received [class~="bg-success"] [class~="text-white"]:not(.lty-rs-overlay *) { color: var(--color-success-text); }
+
+body .lty-rs-overlay :is([class~="text-gray-900"], [class~="text-gray-800"]) { color: var(--color-text-primary); }
+body .lty-rs-overlay :is([class~="text-gray-400"], [class~="text-[#5a5a6a]"]) { color: var(--color-text-secondary); }
+body .lty-rs-overlay .lty-rs-btn:is(.lty-rs-btn-win, .lty-rs-btn-draw, .lty-rs-btn-no-win) { color: var(--color-on-primary); }
+body .lty-rs-overlay .lty-rs-copy-code { background: var(--color-surface); color: var(--color-text-primary); }
+body .lty-rs-overlay .lty-rs-pager__btn { color: var(--color-text-secondary); }
+body .lty-rs-overlay .lty-rs-pager__dot:not(.lty-rs-pager__dot--active) { background: var(--color-gray-500); }
+/* The spin button's own red gradient becomes the primary button; its wheel icon keeps contrast on amber. */
+body .lty-rs-overlay .lty-rs-btn-spin {
+  --spin-gold: var(--color-on-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-primary);
+}
+body .lty-rs-overlay .lty-rs-btn-spin:hover { box-shadow: var(--shadow-primary); }
+body .lty-rs-overlay .lty-rs-btn-stw-dismiss { color: var(--color-text-secondary); }
+body .lty-rs-overlay .lty-rs-btn-stw-dismiss:hover { color: var(--color-text-primary); }
+/* !important only to beat the parent's !important hover colours, which are dark-on-light. */
+body .lty-rs-overlay .lty-rs-close-x:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--color-text-primary) !important;
+}
+/* The overlay bundle's `all: unset` on links and buttons removes the focus outline. */
+body .lty-rs-overlay :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Spin To Win call to action after purchase (plugin markup on order received and view-order): the parent forces
+   `a.text-white` to --color-white, unreadable on amber, and the card's bg-secondary/80 is in no built stylesheet. */
+body [class~="bg-secondary/80"]:has(> div > a[href*="/spin-to-win/product/"]) {
+  background-color: color-mix(in srgb, var(--color-secondary) 80%, transparent);
+}
+body a[href*="/spin-to-win/product/"][class~="bg-primary"] { --color-white: var(--color-on-primary); }
+
+/* Giveaway dashboard (Instant Win and the other LTY tabs): LTY's frontend.css paints a white panel, a light
+   table head, light row stripes and cell rules. The tab bar and panel frame colours are LTY settings. */
+body .lty-dashboard-wrapper :is(.lty-frontend-table, .lty-frontend-table td) { border-color: var(--color-gray-200); }
+body .lty-dashboard-wrapper .lty-dashboard-contents { background: var(--color-surface); }
+body .lty-dashboard-wrapper .lty-dashboard-contents h3 { color: var(--color-text-primary); }
+body .lty-dashboard-wrapper .lty-frontend-table :is(thead, thead th) {
+  background: var(--color-gray-100);
+  color: var(--color-text-primary);
+}
+body .lty-dashboard-wrapper .lty-frontend-table tbody tr:nth-child(2n) { background: var(--color-gray-100); }
+body .lty-dashboard-wrapper .lty-frontend-table tbody td { color: var(--color-text-secondary); }
+body .lty-dashboard-wrapper .lty-frontend-table tbody td a { color: var(--color-primary); }
+
+/* FAQ: the parent accordion in the card language, aligned with the inner page header. */
+.tc-faq {
+  box-sizing: border-box;
+  width: min(100% - 2 * clamp(12px, 4vw, 40px), 1240px - 2 * clamp(12px, 4vw, 40px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+  font-family: var(--font-body);
+  text-align: left;
+}
+
+.tc-faq__title {
+  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.tc-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 880px;
+}
+
+.tc-faq__item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+}
+
+.tc-faq__item .faq-item__question {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--color-text-primary);
+}
+
+.tc-faq__item .faq-item__question:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.tc-faq__q {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.tc-faq__item .faq-item__icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.tc-faq__a {
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.tc-faq__more {
+  margin: 32px 0 0;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.tc-faq__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.tc-faq__more a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+/* 404 page: the inner page header, centred, with the site logo and buttons. */
+.tc-404 {
+  padding-bottom: 64px;
+}
+
+.tc-pagehead.tc-404__head {
+  padding-block: 56px 48px;
+  text-align: center;
+}
+
+.tc-404__logo {
+  display: block;
+  height: 76px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 28px;
+  object-fit: contain;
+}
+
+.tc-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.tc-404__btn {
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tc-404__btn.tc-alt {
+  background-color: transparent;
+}
+
+.tc-404__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

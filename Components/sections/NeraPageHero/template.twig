@@ -1,0 +1,9 @@
+<section class="tc-pagehead">
+  {% if eyebrow_label %}
+    <p class="tc-pagehead__label tc-fm">{{ eyebrow_label|e('html') }}</p>
+  {% endif %}
+  <h1 class="tc-pagehead__title tc-fd tc-silver">{{ title|e('html') }}</h1>
+  {% if description %}
+    <p class="tc-pagehead__intro">{{ description|e('html') }}</p>
+  {% endif %}
+</section>

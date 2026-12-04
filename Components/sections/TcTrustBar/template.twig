@@ -1,0 +1,24 @@
+{#
+  TcTrustBar: up to four trust items, each a drawn icon, big text and small text.
+#}
+{% macro icon(name) %}
+<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#FFB81C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+{%- if name == 'live' -%}<circle class="tc-trust__dot" cx="16" cy="16" r="3.2" fill="#FFB81C" stroke="none"></circle><path d="M10.3 10.3a8 8 0 0 0 0 11.4M21.7 10.3a8 8 0 0 1 0 11.4M6.1 6.1a14 14 0 0 0 0 19.8M25.9 6.1a14 14 0 0 1 0 19.8"></path>
+{%- elseif name == 'list' -%}<path d="M9 5h14v22H9z"></path><path d="M13 11h6M13 16h6M13 21h4"></path>
+{%- elseif name == 'company' -%}<path d="M5 27h22M7 27V13M25 27V13M16 4 4 11h24z"></path><path d="M12 27v-9M16 27v-9M20 27v-9"></path>
+{%- elseif name == 'post' -%}<path d="M4 8h24v17H4z"></path><path d="m4 9 12 9 12-9"></path>
+{%- elseif name == 'ticket' -%}<path d="M4 9h24v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6z"></path><path d="M19 9v14" stroke-dasharray="2 3"></path>
+{%- elseif name == 'cash' -%}<path d="M3 9h26v15H3z"></path><circle cx="16" cy="16.5" r="3.5"></circle><path d="M7 13v7M25 13v7"></path>
+{%- else -%}<circle cx="11" cy="11" r="4"></circle><circle cx="22" cy="12" r="3"></circle><path d="M4 26c0-4 3-7 7-7s7 3 7 7M18 21c1-1.6 2.4-2.5 4-2.5 3 0 5.5 2.5 5.5 6"></path>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+{% if items|length %}
+<div class="tc-trust n{{ count }}">
+  <ul>
+    {% for item in items %}
+    <li>{{ _self.icon(item.icon) }}<span>{% if item.value %}<strong>{{ item.value|e }}</strong>{% endif %}{% if item.label %}<small>{{ item.label|e }}</small>{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
