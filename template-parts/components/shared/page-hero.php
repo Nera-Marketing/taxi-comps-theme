@@ -6,6 +6,9 @@
  * - The logged-out account header (the call that passes section_attr "data-nera-account-hero") prints the
  *   inner page header: label, title and intro on the page ground with a bottom rule, no amber hero, no pill,
  *   no scroll reveal. The label is a div so the login tab script's `hero.querySelector('p')` finds the intro.
+ * - On the lost-password endpoint (form, link sent, reset form) the title is WooCommerce's endpoint title and
+ *   the login intro is left out. Elsewhere a blank title falls back to the page title so an h1 always shows;
+ *   the parent tab script still hides that fallback after switching Register then Login.
  * - Every other call renders the parent file unchanged.
  *
  * @package Taxi_Comps
@@ -26,6 +29,16 @@ $tc_title = (string) ($tc_hero_args['title'] ?? '');
 $tc_description = (string) ($tc_hero_args['description'] ?? '');
 $tc_label = (string) ($tc_hero_args['eyebrow_label'] ?? '');
 $tc_keep_empty = !empty($tc_hero_args['keep_empty']);
+
+if (function_exists('is_wc_endpoint_url') && is_wc_endpoint_url('lost-password')) {
+  // The reset form's title depends on the action Woo carries over in the query string.
+  $tc_action = isset($_GET['action']) ? sanitize_key(wp_unslash($_GET['action'])) : '';
+  $tc_title = WC()->query->get_endpoint_title('lost-password', $tc_action);
+  $tc_description = '';
+  $tc_keep_empty = false;
+} elseif ($tc_title === '') {
+  $tc_title = get_the_title();
+}
 ?>
 <section class="tc-pagehead" data-nera-account-hero>
   <?php if ($tc_label !== '') : ?>
