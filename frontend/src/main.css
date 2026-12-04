@@ -1740,6 +1740,93 @@ body.single-product #spin-to-win-prizes-toggle-btn:focus-visible {
   --tw-ring-offset-color: var(--color-background-light);
 }
 
+/* Spin To Win wheel page (the plugin's template): the plugin pins its surfaces and text light and mixes white into
+   its soft fills and pale buttons. Its React styles are CSS modules hashed per build, so they are matched by name.
+   The hero sits outside #nera-spin-root, where the --stw-* variables are not defined. */
+body.nera-spin-to-win-page .stw-page {
+  background: linear-gradient(to bottom, var(--color-secondary), var(--color-background-light));
+}
+body.nera-spin-to-win-page .stw-page-bg {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent);
+}
+body.nera-spin-to-win-page :is(.stw-page-blob-left, .stw-root-blob-right) {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+body.nera-spin-to-win-page .stw-hero-badge {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+body.nera-spin-to-win-page .stw-hero-badge-dot {
+  background: var(--color-accent);
+}
+body.nera-spin-to-win-page .stw-hero-divider {
+  background: linear-gradient(to right, transparent, var(--color-primary), transparent);
+}
+body.nera-spin-to-win-page .stw-login-card {
+  border-color: var(--color-gray-200);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+body.nera-spin-to-win-page .stw-login-btn {
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root {
+  --stw-accent-soft: color-mix(in srgb, var(--stw-accent) 16%, var(--color-surface));
+  --stw-surface: var(--color-surface);
+  --stw-text: var(--color-text-primary);
+  --stw-text-muted: var(--color-text-secondary);
+  --stw-danger: var(--color-danger-text);
+  --stw-success: var(--color-success-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-primary);
+  font-family: var(--font-body);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_card_"], [class*="_prizeCard_"], [class*="_row_"]) {
+  border-color: var(--color-gray-200);
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_card_"]:has([class*="_grid_"]) {
+  background: linear-gradient(to bottom right, var(--color-surface), color-mix(in srgb, var(--stw-accent) 6%, var(--color-surface)));
+  box-shadow: none;
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_row_"] {
+  background: var(--color-gray-100);
+  box-shadow: none;
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_empty_"] {
+  background: transparent;
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_label_"], [class*="_prizeLabel_"]) {
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_turboItem_"] + [class*="_turboItem_"] {
+  border-top-color: var(--color-gray-200);
+}
+body.nera-spin-to-win-page #nera-spin-root [class*="_cap_"] {
+  border-color: color-mix(in srgb, var(--color-on-primary) 40%, transparent);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_spinBtn_"], [class*="_btnPrimary_"], [class*="_badge_"]),
+body.nera-spin-to-win-page #nera-spin-root [class*="_aside_"]:has(.stw-prize-scroll) [class*="_icon_"] {
+  color: var(--color-on-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_turboBtn_"], [class*="_btnSecondary_"]) {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root :is([class*="_turboBtn_"], [class*="_btnSecondary_"]):hover {
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+body.nera-spin-to-win-page #nera-spin-root :is(button, a):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+body.nera-spin-to-win-page #nera-spin-root .stw-side-scrollbar {
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
 /* Ticket picker: lottery-plugin.css paints the trigger, dialog, cells and Lucky Dip row with literal whites;
    its hover rules are (0,2,0) and several are !important, so these match them. */
 body .nera-ticket-trigger {
