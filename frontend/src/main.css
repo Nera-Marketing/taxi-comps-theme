@@ -3058,6 +3058,24 @@ body .lty-rs-overlay .lty-rs-close-x:hover {
   background: rgba(255, 255, 255, 0.08) !important;
   color: var(--color-text-primary) !important;
 }
+/* The overlay bundle's `all: unset` on links and buttons removes the focus outline. */
+body .lty-rs-overlay :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Giveaway dashboard (Instant Win and the other LTY tabs): LTY's frontend.css paints a white panel, a light
+   table head, light row stripes and cell rules. The tab bar and panel frame colours are LTY settings. */
+body .lty-dashboard-wrapper :is(.lty-frontend-table, .lty-frontend-table td) { border-color: var(--color-gray-200); }
+body .lty-dashboard-wrapper .lty-dashboard-contents { background: var(--color-surface); }
+body .lty-dashboard-wrapper .lty-dashboard-contents h3 { color: var(--color-text-primary); }
+body .lty-dashboard-wrapper .lty-frontend-table :is(thead, thead th) {
+  background: var(--color-gray-100);
+  color: var(--color-text-primary);
+}
+body .lty-dashboard-wrapper .lty-frontend-table tbody tr:nth-child(2n) { background: var(--color-gray-100); }
+body .lty-dashboard-wrapper .lty-frontend-table tbody td { color: var(--color-text-secondary); }
+body .lty-dashboard-wrapper .lty-frontend-table tbody td a { color: var(--color-primary); }
 
 /* FAQ: the parent accordion in the card language, aligned with the inner page header. */
 .tc-faq {
