@@ -26,6 +26,22 @@ function get_acf_layout(): array {
                 'instructions'  => __('Links to the All Competitions page. Leave empty to hide the link.', 'taxi-comps'),
             ],
             [
+                'key'           => 'field_tc_draws_empty_title',
+                'label'         => __('Empty state title', 'taxi-comps'),
+                'name'          => 'tc_draws_empty_title',
+                'type'          => 'text',
+                'default_value' => 'No competitions found',
+                'instructions'  => __('Shown when no competition is live. Leave empty to hide it.', 'taxi-comps'),
+            ],
+            [
+                'key'           => 'field_tc_draws_empty_text',
+                'label'         => __('Empty state text', 'taxi-comps'),
+                'name'          => 'tc_draws_empty_text',
+                'type'          => 'text',
+                'default_value' => 'Check back soon for new amazing prizes!',
+                'instructions'  => __('Shown when no competition is live. Leave empty to hide it.', 'taxi-comps'),
+            ],
+            [
                 'key'           => 'field_tc_draws_count',
                 'label'         => __('How many cards', 'taxi-comps'),
                 'name'          => 'tc_draws_count',

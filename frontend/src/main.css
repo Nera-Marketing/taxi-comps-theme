@@ -761,6 +761,32 @@ h2.tc-banner__title {
   gap: 20px;
 }
 
+.tc-draws__empty {
+  box-sizing: border-box;
+  padding: clamp(28px, 5vw, 48px) 20px;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+}
+
+.tc-draws__empty h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.tc-draws__empty p {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+}
+
+.tc-draws__empty + .tc-draws__grid {
+  margin-top: 20px;
+}
+
 @media (max-width: 599px) {
   .tc-draws__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
