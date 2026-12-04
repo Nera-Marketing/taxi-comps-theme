@@ -1433,9 +1433,10 @@ body.single-product main#primary {
   color: var(--color-text-secondary);
 }
 
+/* At most three per row, and fewer than three bays keep their column width. */
 .tc-winners__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(max(260px, (100% - 32px) / 3), 100%), 1fr));
   gap: 16px;
 }
 
