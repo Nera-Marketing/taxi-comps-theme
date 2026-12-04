@@ -3152,6 +3152,16 @@ body .lty-rs-overlay .lty-rs-btn:is(.lty-rs-btn-win, .lty-rs-btn-draw, .lty-rs-b
 body .lty-rs-overlay .lty-rs-copy-code { background: var(--color-surface); color: var(--color-text-primary); }
 body .lty-rs-overlay .lty-rs-pager__btn { color: var(--color-text-secondary); }
 body .lty-rs-overlay .lty-rs-pager__dot:not(.lty-rs-pager__dot--active) { background: var(--color-gray-500); }
+/* The spin button's own red gradient becomes the primary button; its wheel icon keeps contrast on amber. */
+body .lty-rs-overlay .lty-rs-btn-spin {
+  --spin-gold: var(--color-on-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-primary);
+}
+body .lty-rs-overlay .lty-rs-btn-spin:hover { box-shadow: var(--shadow-primary); }
+body .lty-rs-overlay .lty-rs-btn-stw-dismiss { color: var(--color-text-secondary); }
+body .lty-rs-overlay .lty-rs-btn-stw-dismiss:hover { color: var(--color-text-primary); }
 /* !important only to beat the parent's !important hover colours, which are dark-on-light. */
 body .lty-rs-overlay .lty-rs-close-x:hover {
   background: rgba(255, 255, 255, 0.08) !important;
@@ -3162,6 +3172,13 @@ body .lty-rs-overlay :is(a, button, [tabindex]):focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
+
+/* Spin To Win call to action after purchase (plugin markup on order received and view-order): the parent forces
+   `a.text-white` to --color-white, unreadable on amber, and the card's bg-secondary/80 is in no built stylesheet. */
+body [class~="bg-secondary/80"]:has(> div > a[href*="/spin-to-win/product/"]) {
+  background-color: color-mix(in srgb, var(--color-secondary) 80%, transparent);
+}
+body a[href*="/spin-to-win/product/"][class~="bg-primary"] { --color-white: var(--color-on-primary); }
 
 /* Giveaway dashboard (Instant Win and the other LTY tabs): LTY's frontend.css paints a white panel, a light
    table head, light row stripes and cell rules. The tab bar and panel frame colours are LTY settings. */

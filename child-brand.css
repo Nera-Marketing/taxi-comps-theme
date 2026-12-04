@@ -73,6 +73,8 @@
   --lty-rs-no-win-bg: var(--color-surface);
   --lty-rs-draw-accent: var(--color-primary);
   --lty-rs-draw-bg: var(--color-surface);
+  --lty-rs-stw-accent: var(--color-primary);
+  --lty-rs-stw-bg: var(--color-surface);
 }
 
 /* The html margin-top bump sits above the document, so moving the bar with a transform causes no reflow. */
