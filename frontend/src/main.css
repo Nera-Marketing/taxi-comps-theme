@@ -760,7 +760,8 @@ h2.tc-banner__title {
    header and the content wrappers of Contact, About Us and the parent's How It Works sections. */
 .tc-pagehead,
 .tc-wrap,
-.how-it-works-page section > .max-w-7xl {
+.how-it-works-page section > .max-w-7xl,
+body.single-product main#primary {
   box-sizing: border-box;
   width: min(100% - 2 * clamp(12px, 4vw, 40px), 1240px - 2 * clamp(12px, 4vw, 40px));
   max-width: none;
@@ -1422,6 +1423,83 @@ h2.tc-banner__title {
   color: var(--color-text-secondary);
 }
 
+
+/* Single product page frame: the panels take the competition card's shell, the title the site heading type and
+   the tabs the listing controls. */
+body.single-product main#primary div.product > :is(nav, section:has(.related-competitions), div[class~="rounded-2xl"]),
+body.single-product main#primary div.product > section :is(.order-1[class~="bg-surface"], .order-3[class~="bg-surface"], [class~="shadow-xl"][class~="bg-surface"]) {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  box-shadow: none;
+}
+
+/* From lg the parent joins the gallery and tabs into one panel; they stand as two cards here. */
+@media (min-width: 1024px) {
+  body.single-product main#primary div.product > section .order-1[class~="bg-surface"] {
+    padding-bottom: 24px;
+  }
+
+  body.single-product main#primary div.product > section .order-3[class~="bg-surface"] {
+    margin-top: 20px;
+    padding-top: 24px;
+  }
+}
+
+/* The details_first layout splits the purchase panel into a header and a body segment that meet as one card, and
+   below lg puts the gallery between them. The parent's unified-mobile segment rules carry !important, so these do too. */
+body.single-product main#primary [data-ncs-unified-mobile] .ncs-unified-mobile-seg--header {
+  border: 1px solid var(--color-gray-200) !important;
+  border-bottom-width: 0 !important;
+  border-radius: 6px 6px 0 0 !important;
+  box-shadow: none !important;
+}
+
+body.single-product main#primary [data-ncs-unified-mobile] .ncs-unified-mobile-seg--body {
+  border: 1px solid var(--color-gray-200) !important;
+  border-top-width: 0 !important;
+  border-radius: 0 0 6px 6px !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 1023px) {
+  body.single-product main#primary [data-ncs-unified-mobile] .ncs-unified-mobile-seg--gallery {
+    border-right: 1px solid var(--color-gray-200) !important;
+    border-left: 1px solid var(--color-gray-200) !important;
+    border-radius: 0 !important;
+  }
+}
+
+body.single-product main#primary div.product :is(h1, .related-competitions h2) {
+  font-family: var(--font-heading);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+body.single-product main#primary [data-product-tabs] > div:first-child {
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 0;
+}
+
+body.single-product main#primary [data-product-tabs] .tab-btn {
+  margin-bottom: 0;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+body.single-product main#primary [data-product-tabs] .tab-btn[class~="border-primary"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+body.single-product main#primary [data-product-tabs] .tab-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
 
 /* Single product page (dark pass) */
 /* Parent templates put text-white on primary fills; the amber needs the dark on-primary ink. */
