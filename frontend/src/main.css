@@ -2770,6 +2770,55 @@ body.tax-product_cat main.site-main .lty_lottery_failed_status span {
   box-shadow: 0 0 0 1px var(--color-primary);
 }
 
+/* About Us reading blocks: one reading column under the page header, left edge on its title. */
+.tc-about {
+  padding-block: 40px 72px;
+}
+
+.tc-about__col {
+  max-width: 720px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.tc-about__block + .tc-about__block {
+  margin-top: 40px;
+}
+
+.tc-about__title {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tc-about__col p {
+  margin: 0 0 1em;
+}
+
+.tc-about__col p:last-child {
+  margin-bottom: 0;
+}
+
+/* !important: the parent's .text-text-primary a rule on the About Us main is !important. */
+body .tc-about .tc-about__link {
+  color: var(--color-primary) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body .tc-about .tc-about__link:hover {
+  color: var(--color-primary-dark) !important;
+}
+
+.tc-about__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* Text pages: the legal text in one card, left edge on the page header title. */
 .tc-legal {
   box-sizing: border-box;

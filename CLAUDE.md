@@ -77,7 +77,7 @@ Pages are composed from Page Components: editors add rows to a page's `page_comp
 Child layouts (`Components/sections/<Name>/`):
 - Homepage: `TcBannerCarousel`, `TcTrustBar`, `TcLiveCompetitions`, `TcPostalEntry`, `TcWinners`.
 - Inner page hero, shared by Contact, the listings and the winners pages: `NeraPageHero` (a `variant` field picks the look).
-- About Us: `NeraAboutUsHero`, `NeraAboutUsNarrative`, `NeraAboutUsColumns`, `NeraAboutUsCta`.
+- About Us: `NeraAboutUsHero`, `TcAboutSections` (titled text blocks); also `NeraAboutUsNarrative`, `NeraAboutUsColumns`, `NeraAboutUsCta`.
 - Contact: `NeraContact`.
 - Competition listings (Shop, Giveaway Entry List): `NeraCompetitionsList`, `NeraEntryList`, `NeraWhyChooseUs`.
 - Winners pages: `NeraWinnersListManual`, `NeraWinnersListDynamic`, `NeraClosedPrizesList`.
@@ -85,7 +85,7 @@ Child layouts (`Components/sections/<Name>/`):
 - Text pages (Terms, Privacy, Responsible play): `NeraLegalHead`, `NeraLegalBody`.
 - How It Works uses the parent's `HowItWorks*` layouts; it has no child layouts.
 
-The `Nera*` layouts read their row fields through the row-field helper in `inc/components.php`; the homepage `Tc*` layouts use `nera_component_field()`. Parent layouts hidden from the Add Component picker are listed in `inc/acf/page-components-picker.php`.
+The `Nera*` layouts read their row fields through the row-field helper in `inc/components.php`; the homepage `Tc*` layouts use `nera_component_field()`, except `TcAboutSections`, which uses the row-field helper. Parent layouts hidden from the Add Component picker are listed in `inc/acf/page-components-picker.php`.
 
 ### Forks
 

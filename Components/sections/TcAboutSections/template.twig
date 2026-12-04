@@ -1,0 +1,20 @@
+{#
+  TcAboutSections
+  sections  list<{title: string, paragraphs: list<string>}>  paragraphs are escaped HTML
+#}
+{% if sections %}
+<section class="tc-about" aria-label="{{ __('About us', 'taxi-comps')|e('html_attr') }}">
+  <div class="tc-wrap">
+    <div class="tc-about__col">
+      {% for section in sections %}
+        <section class="tc-about__block">
+          {% if section.title %}<h2 class="tc-about__title tc-fd tc-silver">{{ section.title|e }}</h2>{% endif %}
+          {% for paragraph in section.paragraphs %}
+            <p>{{ paragraph|raw }}</p>
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
