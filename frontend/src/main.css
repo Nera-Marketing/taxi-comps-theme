@@ -1856,6 +1856,103 @@ body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce-checkout
   background-color: var(--color-surface) !important;
 }
 
+/* Empty basket: the parent's state card takes the competition card's shell and the site button; its stripe, blurred
+   blobs, icon glow and button shine are hidden, and every icon tile is an amber tint. */
+body.woocommerce-cart .nera-cart-empty-state {
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.woocommerce-cart .nera-cart-empty-state > .absolute,
+body.woocommerce-cart .nera-cart-empty-state :is(.group, a) > .absolute {
+  display: none;
+}
+
+body.woocommerce-cart .nera-cart-empty-state h2 {
+  font-family: var(--font-heading);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+body.woocommerce-cart .nera-cart-empty-state :is([class~="animate-float"], [class~="group-hover:scale-110"]) {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--color-primary);
+  animation: none;
+}
+
+body.woocommerce-cart .nera-cart-empty-state [class~="group-hover:scale-110"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+body.woocommerce-cart .nera-cart-empty-state [class~="animate-float"] span {
+  background: none;
+  color: var(--color-primary);
+}
+
+body.woocommerce-cart .nera-cart-empty-state [class~="border-t"] {
+  border-color: var(--color-gray-200);
+}
+
+body.woocommerce-cart .nera-cart-empty-state a {
+  min-height: 52px;
+  justify-content: center;
+  background: var(--color-primary);
+  border-radius: 3px;
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  /* The parent's hover lift is !important. */
+  translate: none !important;
+  transition: background-color 0.14s ease-out;
+}
+
+body.woocommerce-cart .nera-cart-empty-state a:hover {
+  background: var(--color-primary-dark);
+}
+
+body.woocommerce-cart .nera-cart-empty-state a:active {
+  background: #e6a30f;
+}
+
+body.woocommerce-cart .nera-cart-empty-state a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  body.woocommerce-cart .nera-cart-empty-state {
+    padding: 32px 16px;
+  }
+
+  body.woocommerce-cart .nera-cart-empty-state a {
+    align-self: stretch;
+    padding-inline: 10px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.woocommerce-cart .nera-cart-empty-state a {
+    transition: none;
+  }
+}
+
 /* Account and login (dark pass) */
 /* Account headers and icon tiles are bright fills with text-white inside; they need the dark on-primary ink. Status chips inside them keep their own status colours. */
 body.woocommerce-account.logged-in main :is(.bg-primary, [class~="from-primary"], [class~="from-warning"], [class~="from-success"], [class~="from-accent"]) [class~="text-white"]:not(.ncs-order-status, .ncs-order-status *) {
