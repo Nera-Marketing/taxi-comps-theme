@@ -405,6 +405,11 @@
   color: var(--color-text-secondary);
 }
 
+:root {
+  --tc-cd-ground: rgba(12, 12, 11, 0.88);
+  --tc-cd-line: rgba(242, 241, 236, 0.2);
+}
+
 .tc-cd {
   display: flex;
   gap: 6px;
@@ -416,8 +421,8 @@
   align-items: center;
   min-width: 54px;
   padding: 6px 6px 5px;
-  background: rgba(12, 12, 11, 0.88);
-  border: 1px solid rgba(242, 241, 236, 0.2);
+  background: var(--tc-cd-ground);
+  border: 1px solid var(--tc-cd-line);
   border-radius: 4px;
 }
 
@@ -827,7 +832,8 @@ body.single-product main#primary {
 
 /* Competition card */
 .tc-card,
-.nera-blog-home article.post {
+.nera-blog-home article.post,
+body.single-product main#primary {
   --tc-card-s3: #272723;
 }
 
@@ -1509,11 +1515,108 @@ body.single-product main#primary .lty-participate-now-button {
   color: var(--color-on-primary);
 }
 
-/* The countdown digits carry an !important utility, so this sits in the same layer with higher specificity. */
+/* Purchase panel controls in the card language: banner countdown units, the card meter, mono prices, square controls. */
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.competition-countdown, [class~="grid-cols-4"]) > .text-center > :is(.bg-primary, [class~="bg-primary/40"]) {
+  padding: 8px 6px 7px;
+  background: var(--tc-cd-ground);
+  border: 1px solid var(--tc-cd-line);
+  border-radius: 4px;
+}
+
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.competition-countdown, [class~="grid-cols-4"]) > .text-center > :is(.bg-primary, [class~="bg-primary/40"]) > span {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.competition-countdown, [class~="grid-cols-4"]) > .text-center > span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Closed and no-date countdowns (no live timer) read muted: digits and labels. */
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] [class~="grid-cols-4"]:not(.competition-countdown) > .text-center > span,
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] [class~="grid-cols-4"]:not(.competition-countdown) > .text-center > div > span {
+  color: var(--color-text-secondary);
+}
+
+/* The live countdown digits carry an !important utility, so this sits in the same layer with higher specificity. */
 @layer utilities {
-  body.single-product main#primary .competition-countdown .bg-primary > span {
-    color: var(--color-on-primary) !important;
+  body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] .competition-countdown .bg-primary > span {
+    color: var(--color-primary) !important;
   }
+}
+
+body.single-product main#primary .ncs-progress__track {
+  height: 4px;
+  border-radius: 0;
+  background: var(--tc-card-s3);
+  box-shadow: none;
+}
+
+body.single-product main#primary .ncs-progress__fill {
+  border-radius: 0;
+  background: var(--color-primary);
+}
+
+body.single-product main#primary .ncs-progress__fill::after {
+  content: none;
+  animation: none;
+}
+
+body.single-product main#primary .ncs-ticket-price span:has(> [data-ticket-price-unit]),
+body.single-product main#primary [data-ticket-price-total] {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+body.single-product main#primary .ncs-ticket-price span:has(> [data-ticket-price-unit]) {
+  border-radius: 3px;
+}
+
+body.single-product main#primary :is(div:has(> [data-quantity-minus]), button[data-quantity-add], .nera-ticket-trigger, .nera-ticket-picker__count-badge, .lty-participate-now-button, div:has(> h1) > span[class~="rounded-full"]) {
+  border-radius: 3px;
+}
+
+body.single-product main#primary [class~="shadow-xl"][class~="bg-surface"] :is(.skill-challenge-wrapper, [class~="bg-background-light"][class~="rounded-xl"]) {
+  border-radius: 6px;
+}
+
+body.single-product main#primary .skill-challenge-wrapper [class~="rounded-xl"] {
+  border-radius: 3px;
+}
+
+body.single-product main#primary :is(button[data-quantity-add], .lty-participate-now-button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* The quantity group clips its overflow, so its controls draw the ring inside their own box. */
+body.single-product main#primary :is([data-quantity-minus], [data-quantity-plus], input.qty):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+body.single-product main#primary .lty-participate-now-button,
+body.single-product main#primary .lty-participate-now-button:hover {
+  box-shadow: none;
+}
+
+/* While the add-to-basket request runs the parent dims the button to half; the spinner on full amber already says it is busy. */
+body.single-product main#primary .lty-participate-now-button[class~="cursor-wait"] {
+  opacity: 1;
+}
+
+/* The parent's hover lift is an unlayered !important utility; zeroing its offsets keeps the button in place. */
+body.single-product main#primary .lty-participate-now-button:hover {
+  --tw-translate-x: 0 !important;
+  --tw-translate-y: 0 !important;
 }
 
 body.single-product main#primary nav li.text-gray-300 {
