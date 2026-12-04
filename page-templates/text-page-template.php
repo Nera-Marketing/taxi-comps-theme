@@ -12,6 +12,9 @@
  * - Dropped: the logged-out account hero, the cart/checkout and front-page conditionals, the featured
  *   image block and the comments block. A text page is none of those pages, has no featured image
  *   and takes no comments.
+ * - A page locked for visitors (inc/text-page-lock.php) shows only its title (its NeraLegalHead rows, or
+ *   the page header) and its message in the legal card; no other row, the_content() or wp_link_pages()
+ *   is printed. Editors see the page as usual, with a lock note above the text.
  *
  * @package Taxi_Comps
  */
@@ -30,7 +33,32 @@ get_header();
 
         <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
-            <?php if (!(function_exists('nera_render_page_components') && nera_render_page_components())): ?>
+            <?php if (taxi_comps_page_lock_hides(get_the_ID())):
+              $heads = 0;
+              $rows = function_exists('get_field') ? get_field('page_components') : null;
+              foreach (is_array($rows) ? $rows : [] as $row) {
+                if (($row['acf_fc_layout'] ?? '') === 'NeraLegalHead' && function_exists('nera_render_component')) {
+                  nera_render_component('NeraLegalHead', ['acf_row' => $row]);
+                  $heads++;
+                }
+              } ?>
+
+                <?php if (!$heads): ?>
+                <header class="mb-8">
+                    <?php the_title(
+                      '<h1 class="text-4xl md:text-5xl font-bold text-text-primary">',
+                      '</h1>',
+                    ); ?>
+                </header>
+                <?php endif; ?>
+
+                <div class="tc-legal">
+                    <div class="tc-legal__card">
+                        <p><?php echo esc_html(taxi_comps_page_lock_message(get_the_ID())); ?></p>
+                    </div>
+                </div>
+
+            <?php elseif (!(function_exists('nera_render_page_components') && nera_render_page_components())): ?>
 
                 <header class="mb-8">
                     <?php the_title(
@@ -38,6 +66,12 @@ get_header();
                       '</h1>',
                     ); ?>
                 </header>
+
+                <?php if (taxi_comps_page_locked(get_the_ID())): ?>
+                    <div class="tc-legal">
+                        <p class="tc-legal__locknote"><?php echo esc_html(taxi_comps_page_lock_note(get_the_ID())); ?></p>
+                    </div>
+                <?php endif; ?>
 
                 <?php the_content(); ?>
 

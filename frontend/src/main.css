@@ -2971,6 +2971,25 @@ body.page-template-text-page-template main#primary hr.wp-block-separator:not(.ha
   color: var(--color-gray-500);
 }
 
+/* Shown to editors above the text of a page locked for visitors. */
+.tc-legal__locknote {
+  box-sizing: border-box;
+  max-width: 840px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+  border-left: 3px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.tc-legal:has(> .tc-legal__locknote:only-child) {
+  padding-bottom: 0;
+}
+
 /* Order received (dark pass). The result-screens bundle loads only on this page and ships unlayered
    Tailwind v3 utilities and preflight (literal grays, *{border-color:#e5e7eb}), which beat the layered
    v4 utilities: re-point the ones the thank-you templates use. The overlay keeps its own rules below. */
