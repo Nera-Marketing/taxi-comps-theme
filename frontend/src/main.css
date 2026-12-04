@@ -1723,6 +1723,11 @@ body.single-product #instant-wins-root :is([class~="text-amber-600"], [class~="t
   color: var(--color-warning-text);
 }
 
+/* The prize panel's loading skeleton ships literal #f3f4f6/#e5e7eb shimmer bars; re-point them to the dark surface scale so the panel never flashes light while the prizes load. */
+body.single-product .instant-wins-section [class*="f3f4f6"] {
+  background-image: linear-gradient(90deg, var(--color-gray-100) 25%, var(--color-gray-200) 50%, var(--color-gray-100) 75%);
+}
+
 /* Ticket picker: lottery-plugin.css paints the trigger, dialog, cells and Lucky Dip row with literal whites;
    its hover rules are (0,2,0) and several are !important, so these match them. */
 body .nera-ticket-trigger {
