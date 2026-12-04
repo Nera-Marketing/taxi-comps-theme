@@ -237,7 +237,7 @@
 .tc-footer__inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 56px clamp(16px, 4vw, 40px) 40px;
+  padding: 56px clamp(16px, 4vw, 40px) 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 36px 72px;
@@ -313,6 +313,13 @@
   gap: 8px 24px;
   font-size: 14px;
   color: var(--color-text-secondary);
+}
+
+/* Phones: the copyright wraps short of the fixed back-to-top button. */
+@media (max-width: 860px) {
+  .tc-footer__bar {
+    padding-right: 88px;
+  }
 }
 
 .tc-footer__bar a {
