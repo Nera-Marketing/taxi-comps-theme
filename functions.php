@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TAXI_COMPS_VERSION', '1.0.1');
+define('TAXI_COMPS_VERSION', '1.0.2');
 
 // *-cli.php files are WP-CLI entry points that exit outside the CLI: including one would stop the page load.
 foreach (['/inc/*.php', '/inc/*/*.php', '/inc/acf/*/acf-*.php'] as $taxi_comps_glob) {
