@@ -111,3 +111,22 @@ add_action('wp_enqueue_scripts', function () {
         );
     }
 }, 100);
+
+// Ticket bundle tiers on the product page: tier price, struck-through normal price, reached bundle box.
+// Depends on the parent's tier script, so it only loads where the parent enqueued it (lottery product with bundles).
+add_action('wp_enqueue_scripts', function () {
+    if (!wp_script_is('nera-lty-bundle-tier-pricing', 'enqueued')) {
+        return;
+    }
+    $path = get_stylesheet_directory() . '/assets/js/ticket-tier-display.js';
+    if (!is_readable($path)) {
+        return;
+    }
+    wp_enqueue_script(
+        'taxi-comps-ticket-tier-display',
+        get_stylesheet_directory_uri() . '/assets/js/ticket-tier-display.js',
+        ['nera-lty-bundle-tier-pricing'],
+        (string) filemtime($path),
+        true
+    );
+}, 30);
