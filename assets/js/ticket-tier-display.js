@@ -9,7 +9,7 @@
  *
  * This runs after both and, for the current quantity, shows:
  *  - the tier unit price and total (matching the cart);
- *  - "486 (£29.16 £17.50)": normal price struck through, tier price after it, plus the saving;
+ *  - "486 (£29.16 £17.50)": normal price struck through, tier price after it, no chip, the bundle boxes already carry the %;
  *  - the highest reached bundle box in gold (data-tier-active). Display only: the real selection,
  *    the hidden bundle inputs and the cart payload are never touched.
  */
@@ -78,12 +78,10 @@
       var was = cfg.basePrice * qty;
       var now = rate * qty;
       if (hit && was - now > 0.004) {
-        var pct = Math.round((1 - rate / cfg.basePrice) * 100);
         live.innerHTML =
           '<span class="tc-tier__sr">Normal price ' + money(was) + ', your price ' + money(now) + '. </span>' +
           '<span class="tc-tier" aria-hidden="true">(<del class="tc-tier__was">' + money(was) + '</del> ' +
-          '<ins class="tc-tier__now">' + money(now) + '</ins>)</span>' +
-          (pct > 0 ? '<span class="tc-tier__save" aria-hidden="true">Save ' + pct + '%</span>' : '');
+          '<ins class="tc-tier__now">' + money(now) + '</ins>)</span>';
         live.hidden = false;
         live.classList.add('ncs-quantity-slider__live-discount--visible');
       } else if (qty < lowest) {

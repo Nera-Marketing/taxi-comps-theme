@@ -276,16 +276,6 @@
 .tc-tier { white-space: nowrap; }
 .tc-tier__was { font-weight: 500; text-decoration-thickness: 1.5px; color: var(--color-text-secondary); }
 .tc-tier__now { text-decoration: none; font-weight: 800; color: var(--color-primary); font-variant-numeric: tabular-nums; }
-.tc-tier__save {
-  align-self: center;
-  padding: .12rem .45rem;
-  border-radius: 999px;
-  font: 800 .62rem/1.2 var(--font-heading);
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: #0c0c0b;
-  background: linear-gradient(180deg, #eceef1, #a4a8af);
-}
 .tc-tier__sr {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -293,3 +283,16 @@
 
 /* Trust bar icons draw in currentColor, so they follow the brand gold token. */
 .tc-trust svg { color: var(--color-primary); }
+
+/* Ticket icon before the count above the slider (same stub shape as the bundle boxes). */
+.ncs-quantity-slider__display::before {
+  content: '';
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: .15rem;
+  background-color: var(--color-primary);
+  -webkit-mask: var(--tc-ticket-icon) center / contain no-repeat;
+  mask: var(--tc-ticket-icon) center / contain no-repeat;
+  --tc-ticket-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z'/%3E%3Cpath d='M14 6v12' stroke-dasharray='2 2.5'/%3E%3C/svg%3E");
+}
