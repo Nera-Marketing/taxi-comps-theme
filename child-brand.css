@@ -6,15 +6,15 @@
  */
 :root {
   /* Brand */
-  --color-primary: #ffb81c;
-  --color-primary-dark: #ffc94d; /* hover: lighter on a dark shell */
-  --color-primary-gradient-end: #ffc94d;
-  --color-primary-gradient-end-light: #ffb81c;
-  --color-accent: #ff5a3c;
-  --color-accent-dark: #e0472b;
+  --color-primary: #f5a000;
+  --color-primary-dark: #ffb01f; /* hover: lighter on a dark shell */
+  --color-primary-gradient-end: #ffb01f;
+  --color-primary-gradient-end-light: #f5a000;
+  --color-accent: #e1261c;
+  --color-accent-dark: #bf1e16;
   --color-on-primary: #0c0c0b;
   --color-secondary: #1d1d1a;
-  --shadow-primary: 0 10px 20px -10px rgba(255, 184, 28, 0.3);
+  --shadow-primary: 0 10px 20px -10px rgba(245, 160, 0, 0.3);
 
   /* Canvas + surface */
   --color-background-light: #0c0c0b;
@@ -81,3 +81,225 @@
 #wpadminbar { transition: transform .25s ease; }
 #wpadminbar.nera-adminbar--hidden { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { #wpadminbar { transition: none; } }
+
+/* ==========================================================================
+   Ticket bundles — compact "ticket stub" row (view: Components/blocks/TicketBundles)
+   Silver stub strip at rest, gold when selected. One row, equal columns, no sideways scroll.
+   ========================================================================== */
+.ncs-ticket-bundles--stubs {
+  --tb-silver-hi: #eceef1;
+  --tb-silver-lo: #a4a8af;
+  --tb-gold-hi: #ffd978;
+  --tb-gold-lo: var(--color-primary);
+  container-type: inline-size;
+}
+
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__heading {
+  margin: 0 0 .6rem;
+  font: 700 .72rem/1.2 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Six or more packs: wrap to three across instead of squeezing the boxes. */
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__list:has(> li:nth-child(6)) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-columns: auto;
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__item { margin: 0; padding: 0; min-width: 0; }
+
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  background: linear-gradient(180deg, #1c1c19 0%, #121210 100%);
+  border: 1.5px solid color-mix(in srgb, var(--tb-silver-lo) 38%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .9);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .22s ease, background .22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:hover {
+  transform: translateY(-1px);
+  border-color: var(--tb-silver-hi);
+  background: linear-gradient(180deg, #1c1c19 0%, #121210 100%);
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Top strip: the stub. */
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__strip {
+  display: block;
+  min-height: 1.55rem;
+  padding: .42rem .15rem .38rem;
+  font: 800 clamp(.56rem, 2.7cqi, .68rem)/1 var(--font-heading);
+  font-stretch: 100%;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #0c0c0b;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, var(--tb-silver-hi), var(--tb-silver-lo));
+  transition: background .22s ease;
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__strip--empty {
+  background: linear-gradient(180deg, #2a2a26, #1f1f1c);
+}
+
+/* Perforation between stub and body. */
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .32rem;
+  padding: .7rem .2rem .75rem;
+  border-top: 1.5px dashed color-mix(in srgb, #0c0c0b 70%, transparent);
+}
+
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .22rem;
+  color: var(--tb-silver-hi);
+  transition: color .2s ease;
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__icon { flex: none; opacity: .75; }
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__qty {
+  font: 800 clamp(1.05rem, 5.6cqi, 1.4rem)/1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__plus { margin-left: .04em; font-weight: 600; color: var(--color-primary); }
+
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__price {
+  font: 600 clamp(.66rem, 3.2cqi, .82rem)/1 'Martian Mono', ui-monospace, monospace;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  transition: color .2s ease;
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__price .woocommerce-Price-amount { font: inherit; color: inherit; }
+
+/* Selected: the stub turns gold. JS adds --selected and aria-pressed. */
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected,
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected:hover,
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:is([aria-pressed="true"], [data-tier-active="true"]) {
+  transform: translateY(-2px);
+  border-color: var(--tb-gold-lo);
+  background: linear-gradient(180deg, #26200f 0%, #14120a 100%);
+  box-shadow:
+    0 0 0 1px var(--tb-gold-lo),
+    0 12px 26px -10px color-mix(in srgb, var(--tb-gold-lo) 65%, transparent);
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected .ncs-ticket-bundles__strip:not(.ncs-ticket-bundles__strip--empty),
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:is([aria-pressed="true"], [data-tier-active="true"]) .ncs-ticket-bundles__strip:not(.ncs-ticket-bundles__strip--empty) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, var(--tb-gold-hi), var(--tb-gold-lo));
+  animation: tb-sheen .7s ease-out 1;
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected .ncs-ticket-bundles__strip--empty,
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:is([aria-pressed="true"], [data-tier-active="true"]) .ncs-ticket-bundles__strip--empty {
+  background: linear-gradient(180deg, var(--tb-gold-hi), var(--tb-gold-lo));
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected .ncs-ticket-bundles__body,
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:is([aria-pressed="true"], [data-tier-active="true"]) .ncs-ticket-bundles__body {
+  border-top-color: color-mix(in srgb, var(--tb-gold-lo) 55%, #0c0c0b);
+}
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected .ncs-ticket-bundles__count,
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:is([aria-pressed="true"], [data-tier-active="true"]) .ncs-ticket-bundles__count { color: #fff; }
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected .ncs-ticket-bundles__icon,
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:is([aria-pressed="true"], [data-tier-active="true"]) .ncs-ticket-bundles__icon { opacity: 1; color: var(--tb-gold-lo); }
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected .ncs-ticket-bundles__price,
+.ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:is([aria-pressed="true"], [data-tier-active="true"]) .ncs-ticket-bundles__price { color: var(--tb-gold-hi); }
+
+/* Narrow phones: drop the icon before the numbers get cramped. */
+@container (max-width: 330px) {
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__icon { display: none; }
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__list { gap: 5px; }
+}
+
+@keyframes tb-sheen {
+  from { filter: brightness(1.45); }
+  to   { filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__button,
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__strip,
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__count,
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__price { transition: none; }
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__strip { animation: none !important; }
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__button:hover,
+  .ncs-ticket-bundles--stubs .ncs-ticket-bundles__button--selected { transform: none; }
+}
+
+/* Ticket count line: "486 (£29.16 £17.50)" — normal price struck, tier price after it, then the saving. */
+.ncs-quantity-slider__live-discount:has(.tc-tier) {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .15rem .45rem;
+  margin-left: .4rem;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.tc-tier { white-space: nowrap; }
+.tc-tier__was { font-weight: 500; text-decoration-thickness: 1.5px; color: var(--color-text-secondary); }
+.tc-tier__now { text-decoration: none; font-weight: 800; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+.tc-tier__sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Trust bar icons draw in currentColor, so they follow the brand gold token. */
+.tc-trust svg { color: var(--color-primary); }
+
+/* Ticket icon before the count above the slider (same stub shape as the bundle boxes). */
+.ncs-quantity-slider__display::before {
+  content: '';
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: .15rem;
+  background-color: var(--color-primary);
+  -webkit-mask: var(--tc-ticket-icon) center / contain no-repeat;
+  mask: var(--tc-ticket-icon) center / contain no-repeat;
+  --tc-ticket-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z'/%3E%3Cpath d='M14 6v12' stroke-dasharray='2 2.5'/%3E%3C/svg%3E");
+}
+
+/* The word "tickets" beside the count is dropped visually (the icon says it); screen readers still hear it. */
+.ncs-quantity-slider__display > span:not([data-quantity-display]):not([data-quantity-discount-live]) {
+  position: absolute;
+  width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

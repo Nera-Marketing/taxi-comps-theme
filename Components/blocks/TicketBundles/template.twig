@@ -1,0 +1,56 @@
+{#
+  TicketBundles — Taxi Comps child view (overrides the parent's stacked list).
+  Same data contract as the parent (see parent index.php get_data()); only the markup differs.
+
+  Compact "ticket stub" boxes in one row: Save N% / 15+ / £21.23.
+  Styles live in child-brand.css under "Ticket bundles".
+
+  The parent purchase-card Alpine code drives selection through these hooks, so keep them:
+    [data-ticket-bundles]  .ncs-ticket-bundles__button  .ncs-ticket-bundles__button--selected (added by JS)
+    data-bundle-id  data-ticket-quantity  data-per-ticket-amount  aria-pressed
+    [data-bundle-id-input]  [data-per-ticket-amount-input]
+#}
+{% if enabled and buttons|length > 0 %}
+<div
+  class="ncs-ticket-bundles ncs-ticket-bundles--stubs mb-4"
+  data-ticket-bundles
+  data-with-quantity="{{ with_quantity_selector ? 'true' : 'false' }}"
+  data-base-price="{{ base_price }}"
+>
+  {% if heading %}
+    <h3 class="ncs-ticket-bundles__heading">{{ heading|raw }}</h3>
+  {% endif %}
+
+  <ul class="ncs-ticket-bundles__list" role="list">
+    {% for button in buttons %}
+      {# Real % saving versus the normal ticket price, so the strip never depends on the admin's badge wording. #}
+      {% set saving = base_price > 0 ? ((1 - button.per_ticket_amount / base_price) * 100)|round(0) : 0 %}
+      <li class="ncs-ticket-bundles__item">
+        <button
+          type="button"
+          class="ncs-ticket-bundles__button"
+          data-bundle-id="{{ button.id }}"
+          data-ticket-quantity="{{ button.quantity }}"
+          data-per-ticket-amount="{{ button.per_ticket_amount }}"
+          aria-pressed="false"
+          aria-label="{{ button.label_html|striptags|replace({'"': '&quot;'})|raw }}"
+        >
+          <span class="ncs-ticket-bundles__strip{{ show_discount_tag and saving > 0 ? '' : ' ncs-ticket-bundles__strip--empty' }}" aria-hidden="true">
+            {%- if show_discount_tag and saving > 0 %}Save {{ saving }}%{% endif -%}
+          </span>
+          <span class="ncs-ticket-bundles__body" aria-hidden="true">
+            <span class="ncs-ticket-bundles__count">
+              <svg class="ncs-ticket-bundles__icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" focusable="false"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>
+              <span class="ncs-ticket-bundles__qty">{{ button.quantity }}<span class="ncs-ticket-bundles__plus">+</span></span>
+            </span>
+            <span class="ncs-ticket-bundles__price">{{ button.total_amount_html|raw }}</span>
+          </span>
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <input type="hidden" name="lty_predefined_button_id" value="" data-bundle-id-input class="lty-predefined-button-id" />
+  <input type="hidden" name="lty_per_ticket_amount" value="" data-per-ticket-amount-input class="lty-per-ticket-amount" />
+</div>
+{% endif %}
