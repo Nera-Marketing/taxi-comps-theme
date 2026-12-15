@@ -247,6 +247,10 @@ function taxi_comps_relative_day(int $ts, ?int $now = null): string
 /**
  * Replaces {placeholders} in editor text. Unknown placeholders are left as typed.
  *
+ * A line made of "|" separated parts ("{max} tickets | {price} each | {cash_alternative} cash alternative")
+ * drops any part whose placeholder is empty, so a competition without a cash alternative shows
+ * "5,999 tickets | £1.49 each" instead of a dangling "| cash alternative".
+ *
  * @param int|null $now Timestamp "now" for {closes_relative}; defaults to the current time.
  */
 function taxi_comps_fill($text, $product_id = null, $now = null): string
@@ -258,11 +262,36 @@ function taxi_comps_fill($text, $product_id = null, $now = null): string
     $product = $product_id && function_exists('wc_get_product') ? wc_get_product($product_id) : null;
     $now = $now === null ? time() : (int) $now;
 
-    return preg_replace_callback('/\{([a-z_]+)\}/', function ($m) use ($product, $now) {
-        $value = taxi_comps_site_placeholder($m[1]);
-        if ($value === null && $product) {
-            $value = taxi_comps_product_placeholder($m[1], $product, $now);
+    // Fills one piece of text; $blank turns true when a known placeholder came back empty.
+    $replace = function (string $part, &$blank) use ($product, $now): string {
+        return preg_replace_callback('/\{([a-z_]+)\}/', function ($m) use ($product, $now, &$blank) {
+            $value = taxi_comps_site_placeholder($m[1]);
+            if ($value === null && $product) {
+                $value = taxi_comps_product_placeholder($m[1], $product, $now);
+            }
+            if ($value === null) {
+                return $m[0];
+            }
+            $value = (string) $value;
+            if (trim($value) === '') {
+                $blank = true;
+            }
+            return $value;
+        }, $part);
+    };
+
+    if (strpos($text, '|') === false) {
+        $blank = false;
+        return $replace($text, $blank);
+    }
+
+    $kept = [];
+    foreach (explode('|', $text) as $part) {
+        $blank = false;
+        $filled = trim($replace($part, $blank));
+        if (!$blank && $filled !== '') {
+            $kept[] = $filled;
         }
-        return $value === null ? $m[0] : (string) $value;
-    }, $text);
+    }
+    return implode(' | ', $kept);
 }
