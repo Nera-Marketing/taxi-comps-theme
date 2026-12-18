@@ -3340,3 +3340,24 @@ body .lty-dashboard-wrapper .lty-frontend-table tbody td a { color: var(--color-
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
+
+
+/* Ticket slider: bar in the primary, handle in the accent. The parent tints the track with
+   18% of the primary and each engine needs its own pseudo-element rule. */
+.ncs-quantity-slider__range::-webkit-slider-runnable-track {
+  background: var(--color-primary);
+}
+
+.ncs-quantity-slider__range::-moz-range-track {
+  background: var(--color-primary);
+}
+
+.ncs-quantity-slider__range::-webkit-slider-thumb {
+  background: var(--color-accent);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.ncs-quantity-slider__range::-moz-range-thumb {
+  background: var(--color-accent);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
