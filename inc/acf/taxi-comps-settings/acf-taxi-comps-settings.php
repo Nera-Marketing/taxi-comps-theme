@@ -111,6 +111,24 @@ add_action('acf/init', function () {
     ]);
 
     acf_add_local_field_group([
+        'key'      => 'group_taxi_comps_tickets',
+        'title'    => __('Tickets', 'taxi-comps'),
+        'fields'   => [
+            [
+                'key'          => 'field_tc_default_quantity',
+                'label'        => __('Default ticket quantity', 'taxi-comps'),
+                'name'         => 'tc_default_quantity',
+                'type'         => 'number',
+                'min'          => 1,
+                'step'         => 1,
+                'instructions' => __('Where every ticket slider opens. A competition\'s own "Preset(Default) Quantity" (Giveaway tab) wins: clear it there to use this number. Leave both blank to open on 1.', 'taxi-comps'),
+            ],
+        ],
+        'location' => $location,
+        'menu_order' => 1,
+    ]);
+
+    acf_add_local_field_group([
         'key'          => 'group_taxi_comps_cards',
         'title'        => __('Cards', 'taxi-comps'),
         'fields'       => [
