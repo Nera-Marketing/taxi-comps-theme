@@ -1,6 +1,7 @@
 <?php
 /**
- * Opening number of the ticket slider: the competition's "Preset(Default) Quantity".
+ * Opening number of the ticket slider: the competition's own "Preset(Default) Quantity",
+ * else "Default ticket quantity" from Taxi Comps Settings.
  */
 
 if (!defined('ABSPATH')) {
@@ -14,6 +15,9 @@ add_filter('nera_component_data_QuantitySelector', function (array $data): array
     }
     // The raw field: get_preset_tickets() falls back to the minimum when the preset is above the maximum.
     $preset = (int) $product->get_lty_preset_tickets();
+    if ($preset < 1) {
+        $preset = (int) taxi_comps_setting('tc_default_quantity', 0);
+    }
     if ($preset < 1) {
         return $data;
     }
