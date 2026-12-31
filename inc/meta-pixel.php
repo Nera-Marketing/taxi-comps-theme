@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) {
  * Complianz keeps the PixelYourSite scripts from running until the visitor accepts. This file covers what
  * the two plugins do not do on their own:
  * - nothing is tracked when Complianz is missing or switched off;
+ * - the pixel is blocked from the first page view after PixelYourSite is switched on;
  * - an add to basket made without consent is not kept and sent later;
  * - Purchase is sent once per order, and only when the order is paid.
  *
@@ -26,6 +27,18 @@ function taxi_comps_marketing_consent(): bool
 add_filter('pys_disable_by_gdpr', function ($disabled) {
     return $disabled || !function_exists('cmplz_has_consent');
 });
+
+// Complianz keeps its list of scripts to block for 30 minutes. A list made while PixelYourSite was off lets the
+// pixel run without consent, so drop it before the page is rendered and Complianz makes a new one.
+add_action('template_redirect', function () {
+    if (!defined('PYS_FREE_VERSION') || !function_exists('cmplz_get_transient')) {
+        return;
+    }
+    $blocked = cmplz_get_transient('cmplz_blocked_scripts');
+    if (is_array($blocked) && !isset($blocked['pixelyoursite/dist'])) {
+        cmplz_delete_transient('cmplz_blocked_scripts');
+    }
+}, 0);
 
 // Only for background requests: on a page render this would also stop the pixel from starting when the
 // visitor accepts on that page.
