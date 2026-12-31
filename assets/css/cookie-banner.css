@@ -26,7 +26,7 @@
 
 #cmplz-cookiebanner-container .cmplz-cookiebanner.cmplz-dismissed,
 #cmplz-cookiebanner-container .cmplz-cookiebanner.cmplz-hidden,
-#cmplz-cookiebanner-container .cmplz-cookiebanner :is(.cmplz-divider, .cmplz-information, .cmplz-logo, .cmplz-close) {
+#cmplz-cookiebanner-container .cmplz-cookiebanner :is(.cmplz-divider, .cmplz-information, .cmplz-logo) {
   display: none;
 }
 
@@ -59,6 +59,30 @@
   font-size: 15px;
   line-height: 1.5;
   color: var(--cmplz_text_color);
+}
+
+/* The X hides the banner and gives no consent. Tablets hide the header it sits in.
+   No display here: Complianz hides it when its Close button setting is off. */
+#cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 12px;
+  line-height: 1;
+  color: var(--cmplz_text_color);
+}
+
+#cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-close svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+#cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-close:hover {
+  opacity: 0.7;
 }
 
 /* Accept and Deny are the same size, side by side: refusing takes no more effort than accepting. */
@@ -127,7 +151,7 @@
   text-decoration-thickness: 2px;
 }
 
-#cmplz-cookiebanner-container .cmplz-cookiebanner :is(.cmplz-btn, .cmplz-link):focus-visible {
+#cmplz-cookiebanner-container .cmplz-cookiebanner :is(.cmplz-btn, .cmplz-link, .cmplz-close):focus-visible {
   outline: 2px solid var(--cmplz_hyperlink_color);
   outline-offset: 3px;
 }
@@ -177,6 +201,26 @@
   /* Room to scroll the end of the page (footer, Place order) clear of the bar while it is open. */
   body:has(#cmplz-cookiebanner-container .cmplz-cookiebanner:not(.cmplz-hidden, .cmplz-dismissed)) {
     padding-bottom: calc(180px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Phones only: the header comes back for its X, in the corner above the policy link. */
+@media (max-width: 599.98px) {
+  #cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-header {
+    display: contents;
+  }
+
+  #cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-title {
+    display: none;
+  }
+
+  #cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-close {
+    top: 0;
+    right: 4px;
+  }
+
+  #cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-documents {
+    align-self: end;
   }
 }
 
