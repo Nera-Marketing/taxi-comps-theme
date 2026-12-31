@@ -208,3 +208,68 @@ body #cmplz-manage-consent-container.cmplz-manage-consent-container .cmplz-categ
   height: 20px;
   accent-color: var(--color-primary);
 }
+
+/* The "Placed cookies" list on the cookie policy page. Complianz draws it for a light page. */
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown {
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 3px;
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown summary {
+  margin: 0;
+  padding: 10px;
+  background: var(--color-gray-100);
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown summary:hover {
+  background: var(--color-gray-200);
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown summary p {
+  color: var(--color-text-secondary);
+}
+
+/* Black images: the arrow, and the icon after links that open in a new tab. */
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown summary div::after,
+#cmplz-document a[target='_blank']::after {
+  filter: invert(1);
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown :is(.cmplz-service-description, .cmplz-sharing-data) {
+  padding-top: 10px;
+}
+
+/* "Usage" has no text for services that are entered by hand. */
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown .cmplz-service-description:has(p:empty) {
+  display: none;
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown .cookies-per-purpose {
+  margin-bottom: 0;
+  background: var(--color-gray-300);
+  border-color: var(--color-gray-300);
+  border-width: 1px 0 0;
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown .cookies-per-purpose > div {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown .cookies-per-purpose > :is(.name-header, .retention-header, .function-header) {
+  background: var(--color-gray-100);
+  color: var(--color-text-secondary);
+}
+
+#cmplz-document #cmplz-cookies-overview .cmplz-dropdown .cookies-per-purpose .purpose h4 {
+  padding: 0;
+}
