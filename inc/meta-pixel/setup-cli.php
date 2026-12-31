@@ -151,9 +151,9 @@ $banner->default                = true;
 $banner->position               = 'bottom-left';
 $banner->animation              = 'none';
 $banner->use_categories         = 'no';
-$banner->manage_consent_options = 'hide-everywhere'; // the footer links to the cookie policy, which has the switch
+$banner->manage_consent_options = 'hover-hide-mobile'; // on phones the footer link to the cookie policy has the switch
 $banner->use_logo               = 'hide';
-$banner->close_button           = false;
+$banner->close_button           = true; // hides the banner, gives no consent
 if ($first_run) { // later runs keep the wording and colours an admin has edited in Complianz
     $banner->header        = ['text' => 'Cookies', 'show' => true];
     $banner->accept        = 'Accept';
